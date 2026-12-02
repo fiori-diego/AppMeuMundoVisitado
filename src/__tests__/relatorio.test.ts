@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 import paises from '../data/paises.json';
-import { calcularRelatorio, textoRelatorio } from '../relatorio';
+import { calcularRelatorio, paraFala, textoRelatorio } from '../relatorio';
 import { Cidade, Pais } from '../types';
 
 describe('relatório completo', () => {
@@ -29,5 +29,13 @@ describe('relatório completo', () => {
     expect(comTerritorio).toContain('E também: Groenlândia.');
     expect(t).toContain('Maravilhas do Mundo Moderno: 1 de 7 – Cristo Redentor.');
     expect(t).toMatch(/Patrimônios da UNESCO: 3 de \d+ \(0,2%\)\./);
+  });
+});
+
+describe('paraFala', () => {
+  it('tira emojis e marcadores e lê o símbolo de por cento', () => {
+    expect(paraFala('🌍 Meu Mundo Visitado\n\nPor continente:\n• Europa: 3 de 44 (6,8%)\nMaravilhas: 1 de 7 – Cristo.')).toBe(
+      'Meu Mundo Visitado. Por continente: Europa: 3 de 44 (6,8 por cento). Maravilhas: 1 de 7: Cristo.',
+    );
   });
 });

@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { Text } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { COR } from './src/estilo';
+import { BotoesFonte, FonteProvider } from './src/fonte';
 import AdicionarScreen from './src/screens/AdicionarScreen';
 import MapaScreen from './src/screens/MapaScreen';
 import RelatorioScreen from './src/screens/RelatorioScreen';
@@ -16,11 +17,13 @@ const icone = (emoji: string) => () => <Text style={{ fontSize: 24 }}>{emoji}</T
 export default function App() {
   return (
     <SafeAreaProvider>
+      <FonteProvider>
       <VisitadosProvider>
         <NavigationContainer>
           <Abas.Navigator
             screenOptions={{
               headerTitleStyle: { fontSize: 22 },
+              headerRight: () => <BotoesFonte />,
               tabBarActiveTintColor: COR.principal,
               tabBarLabelStyle: { fontSize: 18 },
               tabBarStyle: { height: 80, paddingBottom: 8 },
@@ -33,6 +36,7 @@ export default function App() {
           </Abas.Navigator>
         </NavigationContainer>
       </VisitadosProvider>
+      </FonteProvider>
       <StatusBar style="dark" />
     </SafeAreaProvider>
   );

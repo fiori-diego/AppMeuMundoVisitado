@@ -1,12 +1,14 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 import { alternarVisitado, cidadeProxima, juntarPaises, ufsVisitadas } from './stats';
-import { Cidade } from './types';
+import { apagarFoto } from './fotos';
+import { Cidade, Lembranca } from './types';
 
 const CHAVE_PAISES = '@meumundo/visitados'; // mesma chave do nível Bronze
 const CHAVE_CIDADES = '@meumundo/cidades';
 const CHAVE_UFS = '@meumundo/ufs';
 const CHAVE_LUGARES = '@meumundo/lugares';
+const CHAVE_LEMBRANCAS = '@meumundo/lembrancas';
 
 interface Valor {
   visitados: string[]; // códigos ISO alfa-3
@@ -16,9 +18,12 @@ interface Valor {
   alternarUF: (sigla: string) => void; // desmarcar uma UF também tira as cidades dela
   adicionarUFs: (siglas: string[]) => void; // marca o Brasil
   lugares: string[]; // lugares de coleções marcados, chave "colecao:id"
-  marcarLugar: (chave: string, paisIso: string, cidade?: Omit<Cidade, 'id'>) => boolean; // true se a cidade foi adicionada
+  marcarLugar: (chave: string, paisIso?: string, cidade?: Omit<Cidade, 'id'>) => boolean; // true se a cidade foi adicionada
   desmarcarLugar: (chave: string) => void; // não mexe em cidades nem países
   adicionarLugares: (chaves: string[]) => void;
+  lembrancas: Record<string, Lembranca>; // por alvo: "pais:BRA", "cidade:<id>", "lugar:<chave>"
+  salvarLembranca: (l: Lembranca) => void;
+  apagarLembranca: (alvo: string) => void; // apaga também a foto copiada
   adicionarPaises: (isos: string[]) => void;
   adicionarCidades: (novas: Omit<Cidade, 'id'>[]) => void; // marca o país de cada cidade
   removerCidade: (id: string) => void;
@@ -34,11 +39,13 @@ export function VisitadosProvider({ children }: { children: ReactNode }) {
   const [cidades, setCidades] = useState<Cidade[]>([]);
   const [ufs, setUfs] = useState<string[]>([]);
   const [lugares, setLugares] = useState<string[]>([]);
+  const [lembrancas, setLembrancas] = useState<Record<string, Lembranca>>({});
   const [carregado, setCarregado] = useState(false);
 
   useEffect(() => {
-    AsyncStorage.multiGet([CHAVE_PAISES, CHAVE_CIDADES, CHAVE_UFS, CHAVE_LUGARES])
-      .then(([[, p], [, c], [, u], [, l]]) => {
+    AsyncStorage.multiGet([CHAVE_PAISES, CHAVE_CIDADES, CHAVE_UFS, CHAVE_LUGARES, CHAVE_LEMBRANCAS])
+      .then(([[, p], [, c], [, u], [, l], [, m]]) => {
+        if (m) setLembrancas(JSON.parse(m));
         if (l) setLugares(JSON.parse(l));
         if (p) setVisitados(JSON.parse(p));
         if (c) setCidades(JSON.parse(c));
@@ -62,6 +69,10 @@ export function VisitadosProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (carregado) AsyncStorage.setItem(CHAVE_LUGARES, JSON.stringify(lugares));
   }, [lugares, carregado]);
+
+  useEffect(() => {
+    if (carregado) AsyncStorage.setItem(CHAVE_LEMBRANCAS, JSON.stringify(lembrancas));
+  }, [lembrancas, carregado]);
 
   const valor: Valor = {
     visitados,
@@ -97,7 +108,7 @@ export function VisitadosProvider({ children }: { children: ReactNode }) {
     lugares,
     marcarLugar: (chave, paisIso, cidade) => {
       setLugares((l) => [...new Set([...l, chave])]);
-      setVisitados((v) => juntarPaises(v, [paisIso]));
+      if (paisIso) setVisitados((v) => juntarPaises(v, [paisIso]));
       // Só adiciona a cidade se ainda não houver uma cidade marcada a até 10 km.
       if (!cidade || cidadeProxima(cidades, cidade.lat, cidade.lon, 10)) return false;
       valor.adicionarCidades([cidade]);
@@ -105,6 +116,16 @@ export function VisitadosProvider({ children }: { children: ReactNode }) {
     },
     desmarcarLugar: (chave) => setLugares((l) => l.filter((x) => x !== chave)),
     adicionarLugares: (chaves) => setLugares((l) => [...new Set([...l, ...chaves])]),
+    lembrancas,
+    salvarLembranca: (l) => {
+      const antiga = lembrancas[l.alvo]?.foto;
+      if (antiga && antiga !== l.foto) apagarFoto(antiga); // trocou a foto: apaga a anterior
+      setLembrancas((m) => ({ ...m, [l.alvo]: l }));
+    },
+    apagarLembranca: (alvo) => {
+      apagarFoto(lembrancas[alvo]?.foto);
+      setLembrancas(({ [alvo]: _, ...resto }) => resto);
+    },
   };
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;
 }

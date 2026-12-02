@@ -2,10 +2,11 @@ import { useMemo, useState } from 'react';
 import { FlatList, Text, TextInput, View } from 'react-native';
 import { COLECOES } from '../colecoes';
 import { Botao } from '../componentes';
-import { COR, estilo } from '../estilo';
+import { COR } from '../estilo';
+import { useEstilo } from '../fonte';
 import { cidadePorCoordenada } from '../nominatim';
 import { confirmar, nomeDoPais, PAISES } from '../paises';
-import { chaveLugar, resumoColecao } from '../stats';
+import { chaveLugar, planoMarcacao, resumoColecao } from '../stats';
 import { ItemColecao } from '../types';
 import { useVisitados } from '../VisitadosContext';
 
@@ -14,6 +15,7 @@ const simples = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowe
 
 /** Coleções de lugares: marcar "Já estive aqui" adiciona o país e a cidade do lugar. */
 export default function ColecoesView() {
+  const estilo = useEstilo();
   const { lugares, cidades, marcarLugar, desmarcarLugar } = useVisitados();
   const [colecao, setColecao] = useState(COLECOES[0]);
   const [filtro, setFiltro] = useState('');
@@ -31,23 +33,29 @@ export default function ColecoesView() {
     const chave = chaveLugar(colecao.id, item.id);
     setOcupado(chave);
     setMensagem('');
-    let cidade = null;
-    if (colecao.adicionaCidade !== false) {
+    const plano = planoMarcacao(colecao, item);
+    let cidade = plano.cidade;
+    let paisIso = plano.paisIso;
+    if (plano.geocodificar) {
       try {
         // Descobre a cidade do lugar; o marcador da cidade fica no próprio lugar
         // (a Nominatim devolve o centro do município, que pode estar longe).
         const achou = await cidadePorCoordenada(item.lat, item.lon, PAISES);
-        if (achou) cidade = { ...achou, lat: item.lat, lon: item.lon };
+        if (achou) {
+          cidade = { ...achou, lat: item.lat, lon: item.lon };
+          paisIso = achou.paisIso;
+        }
       } catch {
-        // sem internet: marca só o lugar e o país
+        // sem internet: marca só o lugar (e o país, se for um só)
       }
+      paisIso ??= item.paises[0];
     }
-    const paisIso = cidade?.paisIso ?? item.paises[0];
-    const adicionou = marcarLugar(chave, paisIso, cidade ?? undefined);
-    setMensagem(
-      `${item.nome} foi marcado. ${nomeDoPais(paisIso)} ficou como visitado` +
-        (adicionou && cidade ? ` e ${cidade.nome} entrou nas suas cidades.` : '.'),
-    );
+    const adicionou = marcarLugar(chave, paisIso, cidade);
+    const partes = [`${item.nome} foi marcado.`];
+    if (paisIso) partes.push(`${nomeDoPais(paisIso)} ficou como visitado.`);
+    else partes.push('Como fica em vários países, marque no Mapa os países por onde você passou.');
+    if (adicionou && cidade) partes.push(`${cidade.nome} entrou nas suas cidades.`);
+    setMensagem(partes.join(' '));
     setOcupado('');
   }
 
@@ -78,7 +86,7 @@ export default function ColecoesView() {
               onChangeText={setFiltro}
               placeholder="Procurar por nome ou país"
               accessibilityLabel="Procurar lugar por nome ou país"
-              style={{ fontSize: 20, minHeight: 52, borderWidth: 2, borderColor: COR.principal, borderRadius: 8, paddingHorizontal: 12, marginTop: 12 }}
+              style={[estilo.campo, { marginTop: 12 }]}
             />
           )}
           {!!mensagem && <Text style={[estilo.texto, { marginTop: 12, fontWeight: 'bold' }]}>{mensagem}</Text>}
@@ -91,7 +99,7 @@ export default function ColecoesView() {
         return (
           <View style={{ paddingVertical: 10, borderBottomWidth: 1, borderColor: '#DDD' }}>
             <Text style={[estilo.texto, { fontWeight: 'bold' }]}>{conferido.conta ? '✅ ' : ''}{item.nome}</Text>
-            <Text style={estilo.textoPequeno}>{item.local ?? item.paises.map(nomeDoPais).join(', ')}</Text>
+            <Text style={estilo.textoPequeno}>{item.local ?? [item.cidade, ...item.paises.map(nomeDoPais)].filter(Boolean).join(' – ')}</Text>
             {conferido.conta && !marcado && <Text style={estilo.textoPequeno}>Conta porque você visitou {conferido.motivo}.</Text>}
             <View style={{ marginTop: 6 }}>
               {marcado ? (

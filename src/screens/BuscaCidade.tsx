@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { ActivityIndicator, ScrollView, Text, TextInput, View } from 'react-native';
 import { Botao } from '../componentes';
-import { COR, estilo } from '../estilo';
+import { COR } from '../estilo';
+import { useEstilo } from '../fonte';
 import { buscarLugares, Lugar } from '../nominatim';
 import { nomeDoPais, PAISES } from '../paises';
 import { useVisitados } from '../VisitadosContext';
 
 /** RF03: busca de cidade pelo nome na Nominatim (só quando a pessoa toca em "Buscar"). */
 export default function BuscaCidade() {
+  const estilo = useEstilo();
   const { adicionarCidades } = useVisitados();
   const [texto, setTexto] = useState('');
   const [resultados, setResultados] = useState<Lugar[]>([]);
@@ -46,7 +48,7 @@ export default function BuscaCidade() {
         placeholder="Ex.: Araras"
         returnKeyType="search"
         accessibilityLabel="Nome da cidade"
-        style={{ fontSize: 20, minHeight: 52, borderWidth: 2, borderColor: COR.principal, borderRadius: 8, paddingHorizontal: 12, marginVertical: 12 }}
+        style={[estilo.campo, { marginVertical: 12 }]}
       />
       <Botao texto="🔍 Buscar" onPress={buscar} desabilitado={ocupado} />
       {ocupado && <ActivityIndicator size="large" color={COR.principal} style={{ marginTop: 16 }} />}

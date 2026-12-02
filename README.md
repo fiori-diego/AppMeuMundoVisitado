@@ -1,13 +1,13 @@
-# Meu Mundo Visitado — nível Ouro v2 (implementação de referência)
+# Meu Mundo Visitado — nível Ouro v3 (implementação de referência)
 
 App React Native contendo níveis de acesso para determinação de cidades/países que você já visitou apresentando % de visita ao mundo.
 
 Em React Native + TypeScript (Expo), a pessoa marca no mapa os países e as cidades que já visitou e vê quanto do mundo conhece.
 Atividade desafio de Desenvolvimento de Aplicativos (EGC181), FHO/UNIARARAS.
 
-**Integrantes:** _(nome e R.A.)_ · **Nível alcançado:** Ouro (v2, com Coleções de lugares)
+**Integrantes:** _(nome e R.A.)_ · **Nível alcançado:** Ouro (v3: coleções de lugares, lembranças, linha do tempo e acessibilidade)
 
-As versões de cada nível estão nas tags `bronze`, `prata` e `ouro` (ex.: `git checkout bronze`).
+As versões anteriores estão nas tags `bronze`, `prata`, `ouro` e `v2` (ex.: `git checkout bronze`).
 
 ## O que já funciona
 
@@ -25,6 +25,10 @@ As versões de cada nível estão nas tags `bronze`, `prata` e `ouro` (ex.: `git
 | Ouro — berços da civilização, maravilhas do mundo (Haversine, 50 km), indicador livre (hemisférios) | `src/stats.ts`, `src/data/bercos.json`, `src/data/colecoes/maravilhas.json` |
 | **v2 — Coleções de lugares**: Maravilhas do Mundo Moderno, Maravilhas da Natureza, Sete Cumes e 1.273 Patrimônios da UNESCO. Na aba **Lugares**, o botão **📍 Já estive aqui** marca o lugar, o país e (em patrimônios e maravilhas) a cidade | `src/colecoes.ts`, `src/data/colecoes/`, `src/screens/ColecoesView.tsx` |
 | Ouro — compartilhar o relatório como texto (botão **📤 Compartilhar relatório**) | `textoRelatorio()` em `src/relatorio.ts` |
+| **v3 — Lembranças**: em Minhas viagens, **📷 Lembrança** guarda foto (copiada para a pasta do app), frase e ano de cada país, cidade ou lugar | `src/screens/LembrancaModal.tsx`, `src/fotos.ts` |
+| **v3 — Linha do tempo**: botão **🕰️ Linha do tempo** em Minhas viagens agrupa as viagens por década ("Anos 70"), com fotos e frases | `src/linhaDoTempo.ts`, `src/screens/LinhaDoTempo.tsx` |
+| **v3 — Ouvir relatório**: **🔊 Ouvir relatório** lê o relatório em voz alta em português (`expo-speech`) | `paraFala()` em `src/relatorio.ts` |
+| **v3 — A+/A-**: botões no cabeçalho de todas as telas aumentam ou diminuem as letras (4 tamanhos, fica salvo) | `src/fonte.tsx`, `criarEstilo()` em `src/estilo.ts` |
 | 4 telas em abas: Mapa, Lugares (coleções e busca de cidade), Minhas viagens (com importar/exportar CSV), Relatório | `App.tsx` |
 | RF08 — fonte ≥ 18, botões ≥ 48 dp, alto contraste, ícones sempre com texto, frases simples, confirmação antes de excluir | `src/estilo.ts`, `src/componentes.tsx` |
 
@@ -36,7 +40,7 @@ Pré-requisitos: Node.js 20+ e o app **Expo Go** no celular (mesma rede Wi-Fi do
 npm install
 npx expo start        # leia o QR code com o Expo Go
 npx tsc --noEmit      # checagem de tipos
-npm test              # testes unitários de stats.ts, csv.ts e relatorio.ts (Jest)
+npm test              # testes unitários de stats.ts, csv.ts, relatorio.ts e linhaDoTempo.ts (Jest)
 ```
 
 O mapa e a busca de cidades precisam de internet (tiles do OpenStreetMap, Leaflet e Nominatim vêm da rede).
@@ -67,13 +71,27 @@ Para criar uma coleção nova, basta um JSON nesse formato e uma linha em `src/c
 | 🗿 Maravilhas do Mundo Moderno | 7 | marcada, ou cidade a até 50 km | lista do enunciado |
 | 🌿 Maravilhas da Natureza (2011) | 7 | marcada | lista oficial; coordenadas aproximadas |
 | ⛰️ Sete Cumes | 7 | marcado ("visitei a região", não precisa ter escalado) | lista de Dick Bass (Kosciuszko na Oceania) |
+| 🏔️ Cordilheiras (v3) | 19 | marcada | lista do projeto; coordenadas aproximadas |
+| 🏜️ Desertos (v3) | 17 | marcado | lista do projeto; coordenadas aproximadas |
+| 🖼️ Museus (v3) | 50 | marcado, ou cidade a até 5 km | seleção do projeto; a **cidade vem no próprio JSON** |
 | 🏛️ Patrimônios da UNESCO | 1.273 | marcado, ou cidade a até 10 km | **Wikidata (CC0)** |
 
 - **Já estive aqui:** o app faz uma geocodificação reversa na Nominatim (`/reverse`, `zoom=10`, nível de cidade) para descobrir a cidade e o país do lugar. A cidade é adicionada com o ponto do próprio lugar, porque a Nominatim devolve o centro do município, que pode ficar a dezenas de km. Se já existir uma cidade marcada a até 10 km, nada é duplicado. Sem internet, marca só o lugar e o país.
-- Nos **Sete Cumes** e nas **Maravilhas da Natureza** (`adicionaCidade: false`) não se cria cidade: a "cidade" de uma montanha ou de uma floresta não faz sentido e às vezes nem tem nome em português.
+- O que é marcado ao tocar em **Já estive aqui** é decidido pela função pura `planoMarcacao()` em `stats.ts`:
+  - **Museus** têm `cidade` (e `uf`, no Brasil) no JSON: a cidade entra direto, sem internet;
+  - o **país** só é marcado sozinho quando o lugar fica em um país só. A Cordilheira dos Andes passa por 7 países e o Saara por 10: o app não adivinha por qual a pessoa passou e pede para marcar o país no Mapa. Por isso o Everest (Nepal/China) e as Cataratas do Iguaçu (Brasil/Argentina) também não marcam país sozinhos.
+- Nos **Sete Cumes**, **Maravilhas da Natureza**, **Cordilheiras** e **Desertos** (`adicionaCidade: false`) não se cria cidade: a "cidade" de uma montanha ou de uma floresta não faz sentido e às vezes nem tem nome em português.
 - Desmarcar um lugar não tira cidades nem países.
 - No mapa, os lugares marcados aparecem como marcadores **roxos**; as cidades continuam **azuis**.
 - **Por que Wikidata e não a planilha da UNESCO:** os termos do site da UNESCO (whc.unesco.org) só permitem uso pessoal e não comercial, com autorização, e proíbem redistribuir. O Wikidata é domínio público (CC0) e traz nomes em português. O script `scripts/gerar-unesco.js` (a consulta SPARQL está no topo dele) junta as extensões ("1133bis" → 1133), usa as coordenadas das partes quando o sítio não tem a sua e exclui os sítios retirados da lista (ex.: Dresden, Liverpool). O resultado cobre os 1.273 sítios da lista atual (~120 KB). Os nomes sem tradução ficam em inglês.
+
+## Lembranças e linha do tempo (v3)
+
+- Cada lembrança pertence a um "alvo": `pais:BRA`, `cidade:<id>` ou `lugar:museus:masp`, e fica salva no AsyncStorage (`@meumundo/lembrancas`).
+- A foto é escolhida na galeria (`expo-image-picker`) e **copiada** para `Paths.document/lembrancas/`, para não sumir se for apagada da galeria. Trocar ou apagar a lembrança apaga a cópia.
+- A linha do tempo usa o ano da lembrança; para cidades, usa também o ano do CSV. Itens sem ano aparecem só como contagem, com a dica de como incluí-los.
+- As funções `agruparPorDecada()` e `entradasDaLinhaDoTempo()` são puras e testadas.
+- Limitação: as fotos não vão no CSV exportado (o CSV leva só texto).
 
 ## Cidades (Nominatim) e CSV
 
@@ -133,14 +151,17 @@ src/stats.ts               cálculos puros
 src/csv.ts                 leitura/validação e geração do CSV (puras)
 src/relatorio.ts           junta todos os indicadores e gera o texto para compartilhar
 src/colecoes.ts            lista das coleções (src/data/colecoes/*.json)
+src/linhaDoTempo.ts        linha do tempo por década (pura)
+src/fotos.ts               escolher e guardar fotos das lembranças
+src/fonte.tsx              tamanho de letra (A+/A-) e useEstilo()
 src/exportar.ts            salvar/compartilhar CSV (expo-sharing) e texto (Share)
 src/nominatim.ts           serviço da API Nominatim
 src/componentes.tsx        Botao e Barra (gráfico)
-src/__tests__/             testes de stats.ts, csv.ts e relatorio.ts
+src/__tests__/             testes de stats.ts, csv.ts, relatorio.ts e linhaDoTempo.ts
 src/VisitadosContext.tsx   estado + AsyncStorage
 src/paises.ts              dados dos países + confirmação de remoção
 src/mapaHtml.ts            página do Leaflet
-src/screens/               Mapa, Lugares (ColecoesView, BuscaCidade), Minhas viagens (ImportarExportar), Relatório
+src/screens/               Mapa, Lugares (ColecoesView, BuscaCidade), Minhas viagens (ImportarExportar, LembrancaModal, LinhaDoTempo), Relatório
 exemplo_viagens.csv        CSV de exemplo para a importação
 scripts/                   processamento dos dados (países, UFs, UNESCO)
 ```

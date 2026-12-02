@@ -2,6 +2,7 @@ import {
   Berco,
   Cidade,
   Colecao,
+  ItemColecao,
   Pais,
   Resumo,
   ResumoColecao,
@@ -183,4 +184,23 @@ export function resumoHemisferios(cidades: Cidade[]): ResumoHemisferios {
 export function separarBase(paises: Pais[], visitados: string[]): { base: string[]; fora: string[] } {
   const naBase = new Set(paises.filter((p) => p.base195).map((p) => p.iso));
   return { base: visitados.filter((i) => naBase.has(i)), fora: visitados.filter((i) => !naBase.has(i)) };
+}
+
+/**
+ * O que marcar quando a pessoa toca em "Já estive aqui":
+ * - item com cidade no JSON (museus): adiciona essa cidade, sem internet;
+ * - coleção com adicionaCidade !== false (UNESCO, maravilhas): descobrir a cidade pela Nominatim;
+ * - o país só é marcado direto quando o lugar fica em um país só (a Cordilheira dos Andes
+ *   passa por 7 países: não dá para saber por qual deles a pessoa passou).
+ */
+export function planoMarcacao(colecao: Colecao, item: ItemColecao): {
+  paisIso?: string;
+  cidade?: Omit<Cidade, 'id'>;
+  geocodificar: boolean;
+} {
+  const paisIso = item.paises.length === 1 ? item.paises[0] : undefined;
+  if (item.cidade) {
+    return { paisIso: item.paises[0], cidade: { nome: item.cidade, paisIso: item.paises[0], uf: item.uf, lat: item.lat, lon: item.lon }, geocodificar: false };
+  }
+  return { paisIso, geocodificar: colecao.adicionaCidade !== false };
 }

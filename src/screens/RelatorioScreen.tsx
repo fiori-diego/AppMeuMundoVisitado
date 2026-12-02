@@ -1,14 +1,18 @@
+import * as Speech from 'expo-speech';
+import { useEffect, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { Barra, Botao } from '../componentes';
-import { estilo } from '../estilo';
+import { COR } from '../estilo';
+import { useEstilo } from '../fonte';
 import { compartilharTexto } from '../exportar';
 import { PAISES } from '../paises';
-import { calcularRelatorio, textoRelatorio } from '../relatorio';
+import { calcularRelatorio, paraFala, textoRelatorio } from '../relatorio';
 import { formatarNumero, formatarPercentual as pct } from '../stats';
 import { ItemConferido } from '../types';
 import { useVisitados } from '../VisitadosContext';
 
 function Conferencia({ itens }: { itens: ItemConferido[] }) {
+  const estilo = useEstilo();
   return itens.map((i) => (
     <Text key={i.nome} style={[estilo.texto, { marginBottom: 6 }]}>
       {i.conta ? '✅' : '⬜'} {i.nome}
@@ -18,9 +22,22 @@ function Conferencia({ itens }: { itens: ItemConferido[] }) {
 }
 
 export default function RelatorioScreen() {
+  const estilo = useEstilo();
   const { visitados, cidades, ufs: ufsMarcadas, lugares } = useVisitados();
   const r = calcularRelatorio(PAISES, visitados, cidades, ufsMarcadas, lugares);
   const { mundo, continentes, territorio, populacao, ufs, bercos, colecoes, hemisferios } = r;
+  const [falando, setFalando] = useState(false);
+  useEffect(() => () => void Speech.stop(), []); // para de falar ao sair da tela
+
+  function ouvir() {
+    if (falando) {
+      Speech.stop();
+      return setFalando(false);
+    }
+    setFalando(true);
+    const fim = () => setFalando(false);
+    Speech.speak(paraFala(textoRelatorio(r)), { language: 'pt-BR', rate: 0.9, onDone: fim, onStopped: fim, onError: fim });
+  }
   const titulo = (t: string) => <Text style={[estilo.titulo, { marginTop: 24 }]}>{t}</Text>;
 
   return (
@@ -45,6 +62,9 @@ export default function RelatorioScreen() {
       </Text>
       <View style={{ marginTop: 16 }}>
         <Botao texto="📤 Compartilhar relatório" onPress={() => compartilharTexto(textoRelatorio(r))} />
+      </View>
+      <View style={{ marginTop: 8 }}>
+        <Botao texto={falando ? '⏹️ Parar de ler' : '🔊 Ouvir relatório'} onPress={ouvir} cor={falando ? COR.perigo : COR.visitado} dica={falando ? 'Parar a leitura' : 'Ouvir o relatório em voz alta'} />
       </View>
 
       {titulo('Resumo em barras')}

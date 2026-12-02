@@ -6,7 +6,8 @@ import { lugarPorChave, COLECOES } from '../colecoes';
 import { Botao } from '../componentes';
 import { descreverErros, gerarCsv, interpretarCsv } from '../csv';
 import UFS from '../data/ufs.json';
-import { COR, estilo } from '../estilo';
+import { COR } from '../estilo';
+import { useEstilo } from '../fonte';
 import { exportarCsv } from '../exportar';
 import { buscarLugares } from '../nominatim';
 import { PAISES } from '../paises';
@@ -18,6 +19,7 @@ const CHAVES_VALIDAS = new Set(COLECOES.flatMap((c) => c.itens.map((i) => chaveL
 
 /** RF04 (importar CSV) e exportar CSV, no topo de "Minhas viagens". */
 export default function ImportarExportar() {
+  const estilo = useEstilo();
   const v = useVisitados();
   const [ocupado, setOcupado] = useState('');
   const [mensagem, setMensagem] = useState('');

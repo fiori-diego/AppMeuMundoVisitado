@@ -36,6 +36,8 @@ export interface ItemColecao {
   id: string;
   nome: string;
   local?: string;
+  cidade?: string; // cidade conhecida (museus): ao marcar, entra direto nas cidades, sem internet
+  uf?: string;
   lat: number;
   lon: number;
   paises: string[]; // ISO alfa-3
@@ -106,4 +108,30 @@ export interface ResultadoCsv {
   lugares: string[]; // linhas tipo "lugar" (chave "colecao:id")
   cidades: CidadeCsv[];
   erros: ErroLinha[];
+}
+
+/**
+ * Lembrança de uma viagem: foto, frase e ano. O "alvo" diz a que ela pertence:
+ * "pais:BRA", "cidade:<id da cidade>" ou "lugar:unesco:89".
+ */
+export interface Lembranca {
+  alvo: string;
+  texto?: string;
+  ano?: number;
+  foto?: string; // caminho do arquivo copiado para a pasta do app
+}
+
+/** Um item da linha do tempo. */
+export interface EntradaTempo {
+  alvo: string;
+  titulo: string;
+  ano?: number;
+  texto?: string;
+  foto?: string;
+}
+
+export interface Decada {
+  decada: number; // 1970, 1980...
+  rotulo: string; // "Anos 70", "Anos 2000"
+  itens: EntradaTempo[];
 }

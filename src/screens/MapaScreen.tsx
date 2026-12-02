@@ -4,7 +4,8 @@ import WebView, { WebViewMessageEvent } from 'react-native-webview';
 import { lugarPorChave } from '../colecoes';
 import { Botao } from '../componentes';
 import UFS from '../data/ufs.json';
-import { COR, estilo } from '../estilo';
+import { COR } from '../estilo';
+import { useEstilo } from '../fonte';
 import { MAPA_HTML } from '../mapaHtml';
 import { confirmar, confirmarRemocao, nomeDoPais } from '../paises';
 import { ufsVisitadas } from '../stats';
@@ -16,6 +17,7 @@ const Mapa = WebView<object>;
 const nomeDaUF = (sigla: string) => UFS.find((u) => u.sigla === sigla)?.nome ?? sigla;
 
 export default function MapaScreen() {
+  const estilo = useEstilo();
   const { visitados, cidades, ufs, lugares, alternar, alternarUF } = useVisitados();
   const web = useRef<WebView<object>>(null);
   const [pronto, setPronto] = useState(false);

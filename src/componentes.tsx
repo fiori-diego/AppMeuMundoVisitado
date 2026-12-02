@@ -1,8 +1,10 @@
 import { Pressable, Text, View } from 'react-native';
-import { COR, estilo } from './estilo';
+import { COR } from './estilo';
+import { useEstilo } from './fonte';
 
 /** Botão grande (>= 48 dp) com texto. */
 export function Botao(props: { texto: string; onPress: () => void; cor?: string; desabilitado?: boolean; dica?: string }) {
+  const estilo = useEstilo();
   return (
     <Pressable
       accessibilityRole="button"
@@ -21,6 +23,7 @@ export function Botao(props: { texto: string; onPress: () => void; cor?: string;
 
 /** Barra horizontal de um gráfico de barras: rótulo, valor e barra proporcional. */
 export function Barra({ rotulo, percentual, valor }: { rotulo: string; percentual: number; valor: string }) {
+  const estilo = useEstilo();
   return (
     <View style={{ marginBottom: 14 }} accessible accessibilityLabel={`${rotulo}: ${valor}`}>
       <Text style={estilo.texto}>

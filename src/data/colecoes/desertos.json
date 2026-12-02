@@ -1,0 +1,27 @@
+{
+ "id": "desertos",
+ "titulo": "Desertos",
+ "icone": "🏜️",
+ "descricao": "Grandes desertos do mundo, quentes e frios. Conta quando você marca que esteve lá.",
+ "fonte": "Lista do projeto; coordenadas aproximadas de um ponto central",
+ "adicionaCidade": false,
+ "itens": [
+  {"id":"saara","nome":"Deserto do Saara","local":"Norte da África","lat":23.4,"lon":13.0,"paises":["DZA","LBY","EGY","MAR","MRT","MLI","NER","TCD","SDN","TUN"]},
+  {"id":"atacama","nome":"Deserto do Atacama","local":"Chile","lat":-24.5,"lon":-69.25,"paises":["CHL"]},
+  {"id":"arabico","nome":"Deserto da Arábia (Rub al-Khali)","local":"Península Arábica","lat":20.0,"lon":50.0,"paises":["SAU","OMN","ARE","YEM"]},
+  {"id":"gobi","nome":"Deserto de Gobi","local":"Mongólia e China","lat":42.6,"lon":103.5,"paises":["MNG","CHN"]},
+  {"id":"kalahari","nome":"Deserto do Kalahari","local":"Sul da África","lat":-23.0,"lon":22.0,"paises":["BWA","NAM","ZAF"]},
+  {"id":"namibe","nome":"Deserto do Namibe","local":"Namíbia e Angola","lat":-24.7,"lon":15.3,"paises":["NAM","AGO"]},
+  {"id":"sonora","nome":"Deserto de Sonora","local":"EUA e México","lat":31.8,"lon":-112.9,"paises":["USA","MEX"]},
+  {"id":"mojave","nome":"Deserto de Mojave","local":"EUA","lat":35.0,"lon":-115.5,"paises":["USA"]},
+  {"id":"vitoria","nome":"Grande Deserto de Vitória","local":"Austrália","lat":-29.0,"lon":127.0,"paises":["AUS"]},
+  {"id":"thar","nome":"Deserto de Thar","local":"Índia e Paquistão","lat":27.0,"lon":71.0,"paises":["IND","PAK"]},
+  {"id":"taklamakan","nome":"Deserto de Taklamakan","local":"China","lat":38.9,"lon":82.0,"paises":["CHN"]},
+  {"id":"karakum","nome":"Deserto de Karakum","local":"Turcomenistão","lat":39.0,"lon":60.0,"paises":["TKM"]},
+  {"id":"patagonia","nome":"Deserto da Patagônia","local":"Argentina","lat":-45.0,"lon":-69.0,"paises":["ARG"]},
+  {"id":"sechura","nome":"Deserto de Sechura","local":"Peru","lat":-5.9,"lon":-80.6,"paises":["PER"]},
+  {"id":"sirio","nome":"Deserto da Síria","local":"Oriente Médio","lat":32.5,"lon":39.5,"paises":["SYR","JOR","IRQ","SAU"]},
+  {"id":"dasht-e-kavir","nome":"Dasht-e Kavir","local":"Irã","lat":34.7,"lon":54.5,"paises":["IRN"]},
+  {"id":"antartida","nome":"Deserto Antártico","local":"Antártida","lat":-80.0,"lon":0.0,"paises":["ATA"]}
+ ]
+}

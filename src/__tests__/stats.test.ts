@@ -14,6 +14,7 @@ import {
   cidadeProxima,
   chaveLugar,
   separarBase,
+  planoMarcacao,
   resumoUFs,
   haversine,
 } from '../stats';
@@ -184,5 +185,24 @@ describe('separarBase', () => {
   it('dados reais: Groenlândia, Hong Kong e Antártida ficam fora da base', () => {
     const r = separarBase(paisesReais as Pais[], ['BRA', 'GRL', 'HKG', 'ATA', 'VAT', 'PSE']);
     expect(r).toEqual({ base: ['BRA', 'VAT', 'PSE'], fora: ['GRL', 'HKG', 'ATA'] });
+  });
+});
+
+describe('planoMarcacao', () => {
+  const col = (extra: Partial<Colecao>): Colecao => ({ id: 'x', titulo: '', icone: '', descricao: '', fonte: '', itens: [], ...extra });
+  it('museu: usa a cidade do JSON, sem internet', () => {
+    const masp = { id: 'masp', nome: 'MASP', cidade: 'São Paulo', uf: 'SP', lat: -23.56, lon: -46.65, paises: ['BRA'] };
+    expect(planoMarcacao(col({ raioKm: 5 }), masp)).toEqual({
+      paisIso: 'BRA',
+      cidade: { nome: 'São Paulo', paisIso: 'BRA', uf: 'SP', lat: -23.56, lon: -46.65 },
+      geocodificar: false,
+    });
+  });
+  it('patrimônio: pede geocodificação', () => {
+    expect(planoMarcacao(col({}), { id: '1', nome: 'x', lat: 0, lon: 0, paises: ['EGY'] })).toEqual({ paisIso: 'EGY', geocodificar: true });
+  });
+  it('região em vários países: não marca país nem cidade', () => {
+    const andes = { id: 'andes', nome: 'Andes', lat: 0, lon: 0, paises: ['ARG', 'CHL', 'PER'] };
+    expect(planoMarcacao(col({ adicionaCidade: false }), andes)).toEqual({ paisIso: undefined, geocodificar: false });
   });
 });

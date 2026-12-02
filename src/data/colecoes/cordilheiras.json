@@ -1,0 +1,29 @@
+{
+ "id": "cordilheiras",
+ "titulo": "Cordilheiras",
+ "icone": "🏔️",
+ "descricao": "Grandes cadeias de montanhas do mundo. Conta quando você marca que esteve na região.",
+ "fonte": "Lista do projeto; coordenadas aproximadas de um ponto central",
+ "adicionaCidade": false,
+ "itens": [
+  {"id":"andes","nome":"Cordilheira dos Andes","local":"América do Sul","lat":-20.0,"lon":-67.5,"paises":["ARG","BOL","CHL","COL","ECU","PER","VEN"]},
+  {"id":"himalaia","nome":"Himalaia","local":"Ásia","lat":28.6,"lon":83.9,"paises":["NPL","CHN","IND","BTN","PAK"]},
+  {"id":"alpes","nome":"Alpes","local":"Europa","lat":46.5,"lon":10.0,"paises":["FRA","CHE","ITA","AUT","DEU","SVN","LIE","MCO"]},
+  {"id":"rochosas","nome":"Montanhas Rochosas","local":"América do Norte","lat":44.0,"lon":-110.0,"paises":["USA","CAN"]},
+  {"id":"atlas","nome":"Montes Atlas","local":"Norte da África","lat":31.1,"lon":-7.9,"paises":["MAR","DZA","TUN"]},
+  {"id":"caucaso","nome":"Cáucaso","local":"Entre a Europa e a Ásia","lat":42.7,"lon":44.0,"paises":["RUS","GEO","AZE","ARM"]},
+  {"id":"pirineus","nome":"Pirineus","local":"Entre a Espanha e a França","lat":42.6,"lon":1.0,"paises":["ESP","FRA","AND"]},
+  {"id":"urais","nome":"Montes Urais","local":"Rússia","lat":60.0,"lon":59.5,"paises":["RUS"]},
+  {"id":"carpatos","nome":"Montes Cárpatos","local":"Europa Central e Oriental","lat":47.5,"lon":25.0,"paises":["ROU","UKR","SVK","POL","CZE","HUN","SRB"]},
+  {"id":"apeninos","nome":"Apeninos","local":"Itália","lat":42.5,"lon":13.5,"paises":["ITA"]},
+  {"id":"karakoram","nome":"Karakoram","local":"Ásia","lat":35.9,"lon":76.5,"paises":["PAK","CHN","IND"]},
+  {"id":"tian-shan","nome":"Tian Shan","local":"Ásia Central","lat":42.0,"lon":80.0,"paises":["CHN","KGZ","KAZ","UZB"]},
+  {"id":"apalaches","nome":"Montes Apalaches","local":"América do Norte","lat":37.5,"lon":-80.5,"paises":["USA","CAN"]},
+  {"id":"sierra-madre","nome":"Sierra Madre","local":"México","lat":24.0,"lon":-105.0,"paises":["MEX"]},
+  {"id":"drakensberg","nome":"Montes Drakensberg","local":"Sul da África","lat":-29.3,"lon":29.3,"paises":["ZAF","LSO"]},
+  {"id":"divisoria","nome":"Grande Cordilheira Divisória","local":"Austrália","lat":-30.0,"lon":151.0,"paises":["AUS"]},
+  {"id":"alpes-sul","nome":"Alpes do Sul","local":"Nova Zelândia","lat":-43.6,"lon":170.1,"paises":["NZL"]},
+  {"id":"mantiqueira","nome":"Serra da Mantiqueira","local":"Sudeste do Brasil","lat":-22.5,"lon":-45.0,"paises":["BRA"]},
+  {"id":"serra-do-mar","nome":"Serra do Mar","local":"Litoral Sul e Sudeste do Brasil","lat":-23.7,"lon":-46.0,"paises":["BRA"]}
+ ]
+}

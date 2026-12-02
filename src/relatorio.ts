@@ -58,3 +58,21 @@ export function textoRelatorio(r: Relatorio): string {
     'Base: 195 países (193 da ONU + Vaticano e Palestina). Mapa © OpenStreetMap contributors.',
   ].join('\n');
 }
+
+/**
+ * Prepara o texto do relatório para ser lido em voz alta: tira emojis e marcadores,
+ * troca "%" por "por cento" e junta as linhas com pausas.
+ */
+export function paraFala(texto: string): string {
+  return texto
+    .replace(/\p{Extended_Pictographic}|️/gu, '')
+    .replace(/•/g, '')
+    .replace(/ – /g, ': ')
+    .replace(/%/g, ' por cento')
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .join('. ')
+    .replace(/:\./g, ':')
+    .replace(/\.\./g, '.');
+}
