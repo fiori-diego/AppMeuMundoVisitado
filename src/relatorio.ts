@@ -11,11 +11,24 @@ import {
   resumoSoma,
   resumoUFs,
   separarBase,
+  colecaoAtiva,
+  extremos,
+  formatarNumero,
+  resumoCasa,
 } from './stats';
 import { Cidade, Pais } from './types';
 
 /** Calcula todos os indicadores do relatório de uma vez (função pura). */
-export function calcularRelatorio(paises: Pais[], visitados: string[], cidades: Cidade[], ufsMarcadas: string[], lugares: string[] = []) {
+export function calcularRelatorio(
+  paises: Pais[],
+  visitados: string[],
+  cidades: Cidade[],
+  ufsMarcadas: string[],
+  lugares: string[] = [],
+  expandidas: string[] = [],
+  casaId?: string,
+) {
+  const casa = cidades.find((c) => c.id === casaId);
   const nome = new Map(paises.map((p) => [p.iso, p.nome]));
   return {
     mundo: resumoMundo(paises, visitados),
@@ -25,7 +38,9 @@ export function calcularRelatorio(paises: Pais[], visitados: string[], cidades: 
     populacao: resumoSoma(paises, visitados, 'populacao'),
     ufs: resumoUFs(cidades, UFS, ufsMarcadas),
     bercos: resumoBercos(BERCOS, visitados, (iso) => nome.get(iso) ?? iso),
-    colecoes: COLECOES.map((c) => resumoColecao(c, lugares, cidades)),
+    colecoes: COLECOES.map((c) => resumoColecao(colecaoAtiva(c, expandidas.includes(c.id)), lugares, cidades)),
+    extremos: extremos(cidades),
+    casa: casa ? resumoCasa(casa, cidades) : null,
     hemisferios: resumoHemisferios(cidades),
   };
 }
@@ -54,6 +69,12 @@ export function textoRelatorio(r: Relatorio): string {
         : `${c.titulo}: ${c.visitados} de ${c.base} (${pct(c.percentual)}).`,
     ),
     `Hemisférios: ${r.hemisferios.visitados} de 4.`,
+    ...(r.extremos
+      ? [`Mais ao norte: ${r.extremos.norte.nome}; mais ao sul: ${r.extremos.sul.nome}; mais a leste: ${r.extremos.leste.nome}; mais a oeste: ${r.extremos.oeste.nome}.`]
+      : []),
+    ...(r.casa?.maisLonge
+      ? [`Partindo de ${r.casa.casa.nome}, a viagem mais longe foi ${r.casa.maisLonge.cidade.nome}, a ${formatarNumero(r.casa.maisLonge.km)} km. Somando ida e volta, são ${formatarNumero(r.casa.totalKm)} km.`]
+      : []),
     '',
     'Base: 195 países (193 da ONU + Vaticano e Palestina). Mapa © OpenStreetMap contributors.',
   ].join('\n');

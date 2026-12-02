@@ -53,6 +53,7 @@ export interface Colecao {
   raioKm?: number; // se existir, uma cidade a até raioKm do lugar também faz ele contar
   adicionaCidade?: boolean; // false = marcar o lugar não cria cidade (montanhas, florestas...)
   itens: ItemColecao[];
+  extra?: { rotulo: string; descricao: string; itens: ItemColecao[] }; // itens opcionais (ex.: museus 51 a 100)
 }
 
 /** Item de uma lista de conferência (berço ou maravilha), com o que fez contar. */
@@ -134,4 +135,20 @@ export interface Decada {
   decada: number; // 1970, 1980...
   rotulo: string; // "Anos 70", "Anos 2000"
   itens: EntradaTempo[];
+}
+
+/** Cidades nos extremos do que a pessoa visitou. */
+export interface Extremos {
+  norte: Cidade;
+  sul: Cidade;
+  leste: Cidade;
+  oeste: Cidade;
+}
+
+/** Números a partir de "Minha casa". */
+export interface ResumoCasa {
+  casa: Cidade;
+  maisLonge?: { cidade: Cidade; km: number };
+  totalKm: number; // ida e volta de casa até cada cidade visitada
+  cidades: number;
 }

@@ -2,9 +2,11 @@ import {
   Berco,
   Cidade,
   Colecao,
+  Extremos,
   ItemColecao,
   Pais,
   Resumo,
+  ResumoCasa,
   ResumoColecao,
   ResumoContinente,
   ResumoHemisferios,
@@ -203,4 +205,40 @@ export function planoMarcacao(colecao: Colecao, item: ItemColecao): {
     return { paisIso: item.paises[0], cidade: { nome: item.cidade, paisIso: item.paises[0], uf: item.uf, lat: item.lat, lon: item.lon }, geocodificar: false };
   }
   return { paisIso, geocodificar: colecao.adicionaCidade !== false };
+}
+
+/** Coleção com os itens extras (ex.: "Ver os 100 museus") quando a pessoa escolheu expandir. */
+export function colecaoAtiva(colecao: Colecao, expandida: boolean): Colecao {
+  if (!expandida || !colecao.extra) return colecao;
+  return { ...colecao, itens: [...colecao.itens, ...colecao.extra.itens] };
+}
+
+/** Cidades mais ao norte, sul, leste e oeste entre as visitadas (null se não houver cidades). */
+export function extremos(cidades: Cidade[]): Extremos | null {
+  if (!cidades.length) return null;
+  const pega = (melhor: (a: Cidade, b: Cidade) => boolean) => cidades.reduce((m, c) => (melhor(c, m) ? c : m));
+  return {
+    norte: pega((a, b) => a.lat > b.lat),
+    sul: pega((a, b) => a.lat < b.lat),
+    leste: pega((a, b) => a.lon > b.lon),
+    oeste: pega((a, b) => a.lon < b.lon),
+  };
+}
+
+/**
+ * Minha casa: a cidade visitada mais longe de casa e o total de km somando
+ * ida e volta de casa até cada cidade (distância em linha reta, Haversine).
+ */
+export function resumoCasa(casa: Cidade, cidades: Cidade[]): ResumoCasa {
+  let maisLonge: { cidade: Cidade; km: number } | undefined;
+  let total = 0;
+  let n = 0;
+  for (const c of cidades) {
+    if (c.id === casa.id) continue;
+    const km = haversine(casa.lat, casa.lon, c.lat, c.lon);
+    total += 2 * km;
+    n++;
+    if (!maisLonge || km > maisLonge.km) maisLonge = { cidade: c, km };
+  }
+  return { casa, maisLonge, totalKm: Math.round(total), cidades: n };
 }

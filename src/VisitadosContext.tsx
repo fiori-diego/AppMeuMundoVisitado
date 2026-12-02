@@ -9,6 +9,7 @@ const CHAVE_CIDADES = '@meumundo/cidades';
 const CHAVE_UFS = '@meumundo/ufs';
 const CHAVE_LUGARES = '@meumundo/lugares';
 const CHAVE_LEMBRANCAS = '@meumundo/lembrancas';
+const CHAVE_PREFERENCIAS = '@meumundo/preferencias';
 
 interface Valor {
   visitados: string[]; // códigos ISO alfa-3
@@ -24,6 +25,10 @@ interface Valor {
   lembrancas: Record<string, Lembranca>; // por alvo: "pais:BRA", "cidade:<id>", "lugar:<chave>"
   salvarLembranca: (l: Lembranca) => void;
   apagarLembranca: (alvo: string) => void; // apaga também a foto copiada
+  casaId?: string; // id da cidade "Minha casa"
+  definirCasa: (id?: string) => void;
+  expandidas: string[]; // coleções com os itens extras ligados (ex.: "museus" -> 100 museus)
+  alternarExpansao: (colecaoId: string) => void;
   adicionarPaises: (isos: string[]) => void;
   adicionarCidades: (novas: Omit<Cidade, 'id'>[]) => void; // marca o país de cada cidade
   removerCidade: (id: string) => void;
@@ -40,11 +45,13 @@ export function VisitadosProvider({ children }: { children: ReactNode }) {
   const [ufs, setUfs] = useState<string[]>([]);
   const [lugares, setLugares] = useState<string[]>([]);
   const [lembrancas, setLembrancas] = useState<Record<string, Lembranca>>({});
+  const [prefs, setPrefs] = useState<{ casaId?: string; expandidas: string[] }>({ expandidas: [] });
   const [carregado, setCarregado] = useState(false);
 
   useEffect(() => {
-    AsyncStorage.multiGet([CHAVE_PAISES, CHAVE_CIDADES, CHAVE_UFS, CHAVE_LUGARES, CHAVE_LEMBRANCAS])
-      .then(([[, p], [, c], [, u], [, l], [, m]]) => {
+    AsyncStorage.multiGet([CHAVE_PAISES, CHAVE_CIDADES, CHAVE_UFS, CHAVE_LUGARES, CHAVE_LEMBRANCAS, CHAVE_PREFERENCIAS])
+      .then(([[, p], [, c], [, u], [, l], [, m], [, pr]]) => {
+        if (pr) setPrefs({ expandidas: [], ...JSON.parse(pr) });
         if (m) setLembrancas(JSON.parse(m));
         if (l) setLugares(JSON.parse(l));
         if (p) setVisitados(JSON.parse(p));
@@ -73,6 +80,10 @@ export function VisitadosProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (carregado) AsyncStorage.setItem(CHAVE_LEMBRANCAS, JSON.stringify(lembrancas));
   }, [lembrancas, carregado]);
+
+  useEffect(() => {
+    if (carregado) AsyncStorage.setItem(CHAVE_PREFERENCIAS, JSON.stringify(prefs));
+  }, [prefs, carregado]);
 
   const valor: Valor = {
     visitados,
@@ -126,6 +137,11 @@ export function VisitadosProvider({ children }: { children: ReactNode }) {
       apagarFoto(lembrancas[alvo]?.foto);
       setLembrancas(({ [alvo]: _, ...resto }) => resto);
     },
+    casaId: prefs.casaId,
+    definirCasa: (id) => setPrefs((p) => ({ ...p, casaId: id })),
+    expandidas: prefs.expandidas,
+    alternarExpansao: (id) =>
+      setPrefs((p) => ({ ...p, expandidas: p.expandidas.includes(id) ? p.expandidas.filter((x) => x !== id) : [...p.expandidas, id] })),
   };
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;
 }

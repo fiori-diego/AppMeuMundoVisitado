@@ -15,6 +15,9 @@ import {
   chaveLugar,
   separarBase,
   planoMarcacao,
+  colecaoAtiva,
+  extremos,
+  resumoCasa,
   resumoUFs,
   haversine,
 } from '../stats';
@@ -204,5 +207,34 @@ describe('planoMarcacao', () => {
   it('região em vários países: não marca país nem cidade', () => {
     const andes = { id: 'andes', nome: 'Andes', lat: 0, lon: 0, paises: ['ARG', 'CHL', 'PER'] };
     expect(planoMarcacao(col({ adicionaCidade: false }), andes)).toEqual({ paisIso: undefined, geocodificar: false });
+  });
+});
+
+describe('Minha casa e extremos', () => {
+  const c = (nome: string, lat: number, lon: number): Cidade => ({ id: nome, nome, paisIso: 'BRA', lat, lon });
+  const araras = c('Araras', -22.36, -47.38);
+  const rio = c('Rio', -22.91, -43.17);
+  const roma = c('Roma', 41.9, 12.5);
+  const tokyo = c('Tóquio', 35.68, 139.69);
+
+  it('acha as cidades dos extremos', () => {
+    const e = extremos([araras, rio, roma, tokyo])!;
+    expect([e.norte.nome, e.sul.nome, e.leste.nome, e.oeste.nome]).toEqual(['Roma', 'Rio', 'Tóquio', 'Araras']);
+    expect(extremos([])).toBeNull();
+  });
+
+  it('mais longe de casa e km de ida e volta, sem contar a própria casa', () => {
+    const r = resumoCasa(araras, [araras, rio, tokyo]);
+    expect(r.maisLonge?.cidade.nome).toBe('Tóquio');
+    expect(r.cidades).toBe(2);
+    const esperado = 2 * (r.maisLonge!.km + resumoCasa(araras, [rio]).maisLonge!.km);
+    expect(r.totalKm).toBe(Math.round(esperado));
+  });
+
+  it('expande a coleção só quando pedido', () => {
+    const item = (id: string) => ({ id, nome: id, lat: 0, lon: 0, paises: ['BRA'] });
+    const museus: Colecao = { id: 'm', titulo: '', icone: '', descricao: '', fonte: '', itens: [item('a')], extra: { rotulo: '', descricao: '', itens: [item('b')] } };
+    expect(colecaoAtiva(museus, false).itens.map((i) => i.id)).toEqual(['a']);
+    expect(colecaoAtiva(museus, true).itens.map((i) => i.id)).toEqual(['a', 'b']);
   });
 });

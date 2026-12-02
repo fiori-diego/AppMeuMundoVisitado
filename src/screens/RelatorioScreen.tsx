@@ -1,11 +1,13 @@
 import * as Speech from 'expo-speech';
 import { useEffect, useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { Alert, Modal, ScrollView, Text, View } from 'react-native';
 import { Barra, Botao } from '../componentes';
 import { COR } from '../estilo';
 import { useEstilo } from '../fonte';
-import { compartilharTexto } from '../exportar';
-import { PAISES } from '../paises';
+import { compartilharTexto, exportarAlbum } from '../exportar';
+import { agruparPorDecada, entradasDaLinhaDoTempo } from '../linhaDoTempo';
+import { lugarPorChave } from '../colecoes';
+import { nomeDoPais, PAISES } from '../paises';
 import { calcularRelatorio, paraFala, textoRelatorio } from '../relatorio';
 import { formatarNumero, formatarPercentual as pct } from '../stats';
 import { ItemConferido } from '../types';
@@ -23,8 +25,23 @@ function Conferencia({ itens }: { itens: ItemConferido[] }) {
 
 export default function RelatorioScreen() {
   const estilo = useEstilo();
-  const { visitados, cidades, ufs: ufsMarcadas, lugares } = useVisitados();
-  const r = calcularRelatorio(PAISES, visitados, cidades, ufsMarcadas, lugares);
+  const { visitados, cidades, ufs: ufsMarcadas, lugares, lembrancas, expandidas, casaId, definirCasa } = useVisitados();
+  const r = calcularRelatorio(PAISES, visitados, cidades, ufsMarcadas, lugares, expandidas, casaId);
+  const [escolhendoCasa, setEscolhendoCasa] = useState(false);
+  const [gerando, setGerando] = useState(false);
+
+  async function album() {
+    setGerando(true);
+    try {
+      const nomeDoLugar = (ch: string) => lugarPorChave(ch)?.item.nome ?? ch;
+      const { decadas } = agruparPorDecada(entradasDaLinhaDoTempo(visitados, cidades, lugares, lembrancas, nomeDoPais, nomeDoLugar));
+      await exportarAlbum(r, visitados, decadas);
+    } catch {
+      Alert.alert('Não foi possível criar o álbum', 'Tente de novo daqui a pouco.');
+    } finally {
+      setGerando(false);
+    }
+  }
   const { mundo, continentes, territorio, populacao, ufs, bercos, colecoes, hemisferios } = r;
   const [falando, setFalando] = useState(false);
   useEffect(() => () => void Speech.stop(), []); // para de falar ao sair da tela
@@ -62,6 +79,9 @@ export default function RelatorioScreen() {
       </Text>
       <View style={{ marginTop: 16 }}>
         <Botao texto="📤 Compartilhar relatório" onPress={() => compartilharTexto(textoRelatorio(r))} />
+      </View>
+      <View style={{ marginTop: 8 }}>
+        <Botao texto={gerando ? 'Criando o álbum...' : '📕 Álbum em PDF'} onPress={album} desabilitado={gerando} dica="Criar álbum em PDF para imprimir ou enviar" />
       </View>
       <View style={{ marginTop: 8 }}>
         <Botao texto={falando ? '⏹️ Parar de ler' : '🔊 Ouvir relatório'} onPress={ouvir} cor={falando ? COR.perigo : COR.visitado} dica={falando ? 'Parar a leitura' : 'Ouvir o relatório em voz alta'} />
@@ -111,6 +131,51 @@ export default function RelatorioScreen() {
         ]}
       />
       <Text style={estilo.textoPequeno}>Calculado pelas cidades que você marcou.</Text>
+
+      {titulo('🏠 Minha casa')}
+      {r.casa ? (
+        <Text style={estilo.texto}>
+          Partindo de {r.casa.casa.nome}
+          {r.casa.maisLonge
+            ? `, a viagem mais longe foi ${r.casa.maisLonge.cidade.nome}, a ${formatarNumero(r.casa.maisLonge.km)} km. Somando ida e volta até as ${r.casa.cidades} cidades, são ${formatarNumero(r.casa.totalKm)} km (em linha reta).`
+            : '. Marque outras cidades para ver as distâncias.'}
+        </Text>
+      ) : (
+        <Text style={estilo.texto}>Escolha a cidade onde você mora para ver a viagem mais longe de casa.</Text>
+      )}
+      <View style={{ marginTop: 8 }}>
+        <Botao
+          texto={r.casa ? '🏠 Trocar minha casa' : '🏠 Escolher minha casa'}
+          cor="#777"
+          onPress={() => (cidades.length ? setEscolhendoCasa(true) : Alert.alert('Nenhuma cidade ainda', 'Adicione sua cidade na aba Lugares → Cidade e depois volte aqui.'))}
+        />
+      </View>
+      <Modal visible={escolhendoCasa} animationType="slide" onRequestClose={() => setEscolhendoCasa(false)}>
+        <ScrollView style={estilo.tela} contentContainerStyle={{ gap: 8, paddingBottom: 40 }}>
+          <Text style={estilo.titulo}>Qual é a sua casa?</Text>
+          {[...cidades]
+            .sort((a, b) => a.nome.localeCompare(b.nome, 'pt'))
+            .map((c) => (
+              <Botao
+                key={c.id}
+                texto={`${c.nome}${c.uf ? ` (${c.uf})` : ''} – ${nomeDoPais(c.paisIso)}`}
+                cor={c.id === casaId ? COR.visitado : COR.principal}
+                onPress={() => { definirCasa(c.id); setEscolhendoCasa(false); }}
+              />
+            ))}
+          <Botao texto="Fechar" cor="#777" onPress={() => setEscolhendoCasa(false)} />
+        </ScrollView>
+      </Modal>
+
+      {r.extremos && (
+        <>
+          {titulo('🧭 Extremos das suas viagens')}
+          <Text style={estilo.texto}>⬆️ Mais ao norte: {r.extremos.norte.nome}</Text>
+          <Text style={estilo.texto}>⬇️ Mais ao sul: {r.extremos.sul.nome}</Text>
+          <Text style={estilo.texto}>➡️ Mais a leste: {r.extremos.leste.nome}</Text>
+          <Text style={estilo.texto}>⬅️ Mais a oeste: {r.extremos.oeste.nome}</Text>
+        </>
+      )}
 
       {titulo('Estados do Brasil que faltam')}
       <Text style={estilo.texto}>

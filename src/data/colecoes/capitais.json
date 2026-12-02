@@ -1,0 +1,2232 @@
+{
+ "id": "capitais",
+ "titulo": "Capitais",
+ "icone": "🏙️",
+ "descricao": "As capitais dos 195 países (alguns têm mais de uma, como Bolívia e África do Sul). Conta quando você marca a capital ou tem uma cidade a até 20 km.",
+ "fonte": "Wikidata (CC0), propriedade P36 – capital",
+ "raioKm": 20,
+ "itens": [
+  {
+   "id": "ARE-Q1519",
+   "nome": "Abu Dhabi",
+   "local": "Emirados Árabes Unidos",
+   "cidade": "Abu Dhabi",
+   "lat": 24.451,
+   "lon": 54.397,
+   "paises": [
+    "ARE"
+   ]
+  },
+  {
+   "id": "NGA-Q3787",
+   "nome": "Abuja",
+   "local": "Nigéria",
+   "cidade": "Abuja",
+   "lat": 9.056,
+   "lon": 7.491,
+   "paises": [
+    "NGA"
+   ]
+  },
+  {
+   "id": "GHA-Q3761",
+   "nome": "Acra",
+   "local": "Gana",
+   "cidade": "Acra",
+   "lat": 5.556,
+   "lon": -0.197,
+   "paises": [
+    "GHA"
+   ]
+  },
+  {
+   "id": "YEM-Q131694",
+   "nome": "Áden",
+   "local": "Iémen",
+   "cidade": "Áden",
+   "lat": 12.8,
+   "lon": 45.033,
+   "paises": [
+    "YEM"
+   ]
+  },
+  {
+   "id": "ETH-Q3624",
+   "nome": "Adis Abeba",
+   "local": "Etiópia",
+   "cidade": "Adis Abeba",
+   "lat": 9.036,
+   "lon": 38.753,
+   "paises": [
+    "ETH"
+   ]
+  },
+  {
+   "id": "JOR-Q3805",
+   "nome": "Amã",
+   "local": "Jordânia",
+   "cidade": "Amã",
+   "lat": 31.931,
+   "lon": 35.926,
+   "paises": [
+    "JOR"
+   ]
+  },
+  {
+   "id": "NLD-Q727",
+   "nome": "Amesterdão",
+   "local": "Países Baixos",
+   "cidade": "Amesterdão",
+   "lat": 52.367,
+   "lon": 4.883,
+   "paises": [
+    "NLD"
+   ]
+  },
+  {
+   "id": "TUR-Q3640",
+   "nome": "Ancara",
+   "local": "Turquia",
+   "cidade": "Ancara",
+   "lat": 39.936,
+   "lon": 32.839,
+   "paises": [
+    "TUR"
+   ]
+  },
+  {
+   "id": "AND-Q1863",
+   "nome": "Andorra-a-Velha",
+   "local": "Andorra",
+   "cidade": "Andorra-a-Velha",
+   "lat": 42.507,
+   "lon": 1.522,
+   "paises": [
+    "AND"
+   ]
+  },
+  {
+   "id": "MDG-Q3915",
+   "nome": "Antananarivo",
+   "local": "Madagáscar",
+   "cidade": "Antananarivo",
+   "lat": -18.91,
+   "lon": 47.525,
+   "paises": [
+    "MDG"
+   ]
+  },
+  {
+   "id": "WSM-Q36260",
+   "nome": "Apia",
+   "local": "Samoa",
+   "cidade": "Apia",
+   "lat": -13.833,
+   "lon": -171.833,
+   "paises": [
+    "WSM"
+   ]
+  },
+  {
+   "id": "DZA-Q3561",
+   "nome": "Argel",
+   "local": "Argélia",
+   "cidade": "Argel",
+   "lat": 36.776,
+   "lon": 3.059,
+   "paises": [
+    "DZA"
+   ]
+  },
+  {
+   "id": "TKM-Q23438",
+   "nome": "Asgabate",
+   "local": "Turquemenistão",
+   "cidade": "Asgabate",
+   "lat": 37.95,
+   "lon": 58.383,
+   "paises": [
+    "TKM"
+   ]
+  },
+  {
+   "id": "ERI-Q3642",
+   "nome": "Asmara",
+   "local": "Eritreia",
+   "cidade": "Asmara",
+   "lat": 15.333,
+   "lon": 38.917,
+   "paises": [
+    "ERI"
+   ]
+  },
+  {
+   "id": "PRY-Q2933",
+   "nome": "Assunção",
+   "local": "Paraguai",
+   "cidade": "Assunção",
+   "lat": -25.28,
+   "lon": -57.634,
+   "paises": [
+    "PRY"
+   ]
+  },
+  {
+   "id": "KAZ-Q1520",
+   "nome": "Astana",
+   "local": "Cazaquistão",
+   "cidade": "Astana",
+   "lat": 51.133,
+   "lon": 71.433,
+   "paises": [
+    "KAZ"
+   ]
+  },
+  {
+   "id": "GRC-Q1524",
+   "nome": "Atenas",
+   "local": "Grécia",
+   "cidade": "Atenas",
+   "lat": 37.984,
+   "lon": 23.728,
+   "paises": [
+    "GRC"
+   ]
+  },
+  {
+   "id": "IRQ-Q1530",
+   "nome": "Bagdá",
+   "local": "Iraque",
+   "cidade": "Bagdá",
+   "lat": 33.315,
+   "lon": 44.366,
+   "paises": [
+    "IRQ"
+   ]
+  },
+  {
+   "id": "AZE-Q9248",
+   "nome": "Baku",
+   "local": "Azerbaijão",
+   "cidade": "Baku",
+   "lat": 40.367,
+   "lon": 49.835,
+   "paises": [
+    "AZE"
+   ]
+  },
+  {
+   "id": "MLI-Q3703",
+   "nome": "Bamako",
+   "local": "Mali",
+   "cidade": "Bamako",
+   "lat": 12.646,
+   "lon": -7.992,
+   "paises": [
+    "MLI"
+   ]
+  },
+  {
+   "id": "BRN-Q9279",
+   "nome": "Bandar Seri Begawan",
+   "local": "Brunei",
+   "cidade": "Bandar Seri Begawan",
+   "lat": 4.917,
+   "lon": 114.917,
+   "paises": [
+    "BRN"
+   ]
+  },
+  {
+   "id": "THA-Q1861",
+   "nome": "Banguecoque",
+   "local": "Tailândia",
+   "cidade": "Banguecoque",
+   "lat": 13.75,
+   "lon": 100.517,
+   "paises": [
+    "THA"
+   ]
+  },
+  {
+   "id": "CAF-Q3832",
+   "nome": "Bangui",
+   "local": "República Centro-Africana",
+   "cidade": "Bangui",
+   "lat": 4.373,
+   "lon": 18.563,
+   "paises": [
+    "CAF"
+   ]
+  },
+  {
+   "id": "GMB-Q3726",
+   "nome": "Banjul",
+   "local": "Gâmbia",
+   "cidade": "Banjul",
+   "lat": 13.453,
+   "lon": -16.577,
+   "paises": [
+    "GMB"
+   ]
+  },
+  {
+   "id": "KNA-Q41295",
+   "nome": "Basseterre",
+   "local": "São Cristóvão e Nevis",
+   "cidade": "Basseterre",
+   "lat": 17.298,
+   "lon": -62.734,
+   "paises": [
+    "KNA"
+   ]
+  },
+  {
+   "id": "LBN-Q3820",
+   "nome": "Beirute",
+   "local": "Líbano",
+   "cidade": "Beirute",
+   "lat": 33.887,
+   "lon": 35.513,
+   "paises": [
+    "LBN"
+   ]
+  },
+  {
+   "id": "SRB-Q3711",
+   "nome": "Belgrado",
+   "local": "Sérvia",
+   "cidade": "Belgrado",
+   "lat": 44.818,
+   "lon": 20.457,
+   "paises": [
+    "SRB"
+   ]
+  },
+  {
+   "id": "BLZ-Q3043",
+   "nome": "Belmopan",
+   "local": "Belize",
+   "cidade": "Belmopan",
+   "lat": 17.25,
+   "lon": -88.767,
+   "paises": [
+    "BLZ"
+   ]
+  },
+  {
+   "id": "DEU-Q64",
+   "nome": "Berlim",
+   "local": "Alemanha",
+   "cidade": "Berlim",
+   "lat": 52.517,
+   "lon": 13.383,
+   "paises": [
+    "DEU"
+   ]
+  },
+  {
+   "id": "CHE-Q70",
+   "nome": "Berna",
+   "local": "Suíça",
+   "cidade": "Berna",
+   "lat": 46.948,
+   "lon": 7.447,
+   "paises": [
+    "CHE"
+   ]
+  },
+  {
+   "id": "KGZ-Q9361",
+   "nome": "Bisqueque",
+   "local": "Quirguistão",
+   "cidade": "Bisqueque",
+   "lat": 42.867,
+   "lon": 74.567,
+   "paises": [
+    "KGZ"
+   ]
+  },
+  {
+   "id": "GNB-Q3739",
+   "nome": "Bissau",
+   "local": "Guiné-Bissau",
+   "cidade": "Bissau",
+   "lat": 11.86,
+   "lon": -15.583,
+   "paises": [
+    "GNB"
+   ]
+  },
+  {
+   "id": "ZAF-Q37701",
+   "nome": "Bloemfontein",
+   "local": "África do Sul",
+   "cidade": "Bloemfontein",
+   "lat": -29.1,
+   "lon": 26.217,
+   "paises": [
+    "ZAF"
+   ]
+  },
+  {
+   "id": "COL-Q2841",
+   "nome": "Bogotá",
+   "local": "Colômbia",
+   "cidade": "Bogotá",
+   "lat": 4.61,
+   "lon": -74.082,
+   "paises": [
+    "COL"
+   ]
+  },
+  {
+   "id": "BRA-Q2844",
+   "nome": "Brasília",
+   "local": "Brasil",
+   "cidade": "Brasília",
+   "lat": -15.794,
+   "lon": -47.883,
+   "paises": [
+    "BRA"
+   ]
+  },
+  {
+   "id": "SVK-Q1780",
+   "nome": "Bratislava",
+   "local": "Eslováquia",
+   "cidade": "Bratislava",
+   "lat": 48.152,
+   "lon": 17.109,
+   "paises": [
+    "SVK"
+   ]
+  },
+  {
+   "id": "COG-Q3844",
+   "nome": "Brazavile",
+   "local": "República do Congo",
+   "cidade": "Brazavile",
+   "lat": -4.269,
+   "lon": 15.271,
+   "paises": [
+    "COG"
+   ]
+  },
+  {
+   "id": "BRB-Q36168",
+   "nome": "Bridgetown",
+   "local": "Barbados",
+   "cidade": "Bridgetown",
+   "lat": 13.098,
+   "lon": -59.617,
+   "paises": [
+    "BRB"
+   ]
+  },
+  {
+   "id": "BEL-Q239",
+   "nome": "Bruxelas",
+   "local": "Bélgica",
+   "cidade": "Bruxelas",
+   "lat": 50.847,
+   "lon": 4.352,
+   "paises": [
+    "BEL"
+   ]
+  },
+  {
+   "id": "ROU-Q19660",
+   "nome": "Bucareste",
+   "local": "Roménia",
+   "cidade": "Bucareste",
+   "lat": 44.413,
+   "lon": 26.098,
+   "paises": [
+    "ROU"
+   ]
+  },
+  {
+   "id": "HUN-Q1781",
+   "nome": "Budapeste",
+   "local": "Hungria",
+   "cidade": "Budapeste",
+   "lat": 47.498,
+   "lon": 19.041,
+   "paises": [
+    "HUN"
+   ]
+  },
+  {
+   "id": "ARG-Q1486",
+   "nome": "Buenos Aires",
+   "local": "Argentina",
+   "cidade": "Buenos Aires",
+   "lat": -34.6,
+   "lon": -58.382,
+   "paises": [
+    "ARG"
+   ]
+  },
+  {
+   "id": "AFG-Q5838",
+   "nome": "Cabul",
+   "local": "Afeganistão",
+   "cidade": "Cabul",
+   "lat": 34.533,
+   "lon": 69.166,
+   "paises": [
+    "AFG"
+   ]
+  },
+  {
+   "id": "EGY-Q85",
+   "nome": "Cairo",
+   "local": "Egito",
+   "cidade": "Cairo",
+   "lat": 30.044,
+   "lon": 31.236,
+   "paises": [
+    "EGY"
+   ]
+  },
+  {
+   "id": "AUS-Q3114",
+   "nome": "Camberra",
+   "local": "Austrália",
+   "cidade": "Camberra",
+   "lat": -35.293,
+   "lon": 149.127,
+   "paises": [
+    "AUS"
+   ]
+  },
+  {
+   "id": "UGA-Q3894",
+   "nome": "Campala",
+   "local": "Uganda",
+   "cidade": "Campala",
+   "lat": 0.314,
+   "lon": 32.581,
+   "paises": [
+    "UGA"
+   ]
+  },
+  {
+   "id": "VEN-Q1533",
+   "nome": "Caracas",
+   "local": "Venezuela",
+   "cidade": "Caracas",
+   "lat": 10.506,
+   "lon": -66.914,
+   "paises": [
+    "VEN"
+   ]
+  },
+  {
+   "id": "SDN-Q1963",
+   "nome": "Cartum",
+   "local": "Sudão",
+   "cidade": "Cartum",
+   "lat": 15.603,
+   "lon": 32.527,
+   "paises": [
+    "SDN"
+   ]
+  },
+  {
+   "id": "LCA-Q41699",
+   "nome": "Castries",
+   "local": "Santa Lúcia",
+   "cidade": "Castries",
+   "lat": 14.011,
+   "lon": -60.989,
+   "paises": [
+    "LCA"
+   ]
+  },
+  {
+   "id": "NPL-Q3037",
+   "nome": "Catmandu",
+   "local": "Nepal",
+   "cidade": "Catmandu",
+   "lat": 27.71,
+   "lon": 85.32,
+   "paises": [
+    "NPL"
+   ]
+  },
+  {
+   "id": "MDA-Q21197",
+   "nome": "Chișinău",
+   "local": "Moldávia",
+   "cidade": "Chișinău",
+   "lat": 47.023,
+   "lon": 28.835,
+   "paises": [
+    "MDA"
+   ]
+  },
+  {
+   "id": "GTM-Q1555",
+   "nome": "Cidade da Guatemala",
+   "local": "Guatemala",
+   "cidade": "Cidade da Guatemala",
+   "lat": 14.642,
+   "lon": -90.513,
+   "paises": [
+    "GTM"
+   ]
+  },
+  {
+   "id": "ZAF-Q5465",
+   "nome": "Cidade do Cabo",
+   "local": "África do Sul",
+   "cidade": "Cidade do Cabo",
+   "lat": -33.925,
+   "lon": 18.424,
+   "paises": [
+    "ZAF"
+   ]
+  },
+  {
+   "id": "MEX-Q1489",
+   "nome": "Cidade do México",
+   "local": "México",
+   "cidade": "Cidade do México",
+   "lat": 19.354,
+   "lon": -99.136,
+   "paises": [
+    "MEX"
+   ]
+  },
+  {
+   "id": "PAN-Q3306",
+   "nome": "Cidade do Panamá",
+   "local": "Panamá",
+   "cidade": "Cidade do Panamá",
+   "lat": 8.971,
+   "lon": -79.535,
+   "paises": [
+    "PAN"
+   ]
+  },
+  {
+   "id": "GNQ-Q1140136",
+   "nome": "Ciudad de la Paz",
+   "local": "Guiné Equatorial",
+   "cidade": "Ciudad de la Paz",
+   "lat": 1.592,
+   "lon": 10.822,
+   "paises": [
+    "GNQ"
+   ]
+  },
+  {
+   "id": "LKA-Q35381",
+   "nome": "Colombo",
+   "local": "Sri Lanka",
+   "cidade": "Colombo",
+   "lat": 6.927,
+   "lon": 79.861,
+   "paises": [
+    "LKA"
+   ]
+  },
+  {
+   "id": "GIN-Q3733",
+   "nome": "Conacri",
+   "local": "Guiné",
+   "cidade": "Conacri",
+   "lat": 9.509,
+   "lon": -13.712,
+   "paises": [
+    "GIN"
+   ]
+  },
+  {
+   "id": "DNK-Q1748",
+   "nome": "Copenhaga",
+   "local": "Dinamarca",
+   "cidade": "Copenhaga",
+   "lat": 55.676,
+   "lon": 12.569,
+   "paises": [
+    "DNK"
+   ]
+  },
+  {
+   "id": "BGD-Q1354",
+   "nome": "Daca",
+   "local": "Bangladesh",
+   "cidade": "Daca",
+   "lat": 23.729,
+   "lon": 90.394,
+   "paises": [
+    "BGD"
+   ]
+  },
+  {
+   "id": "SEN-Q3718",
+   "nome": "Dacar",
+   "local": "Senegal",
+   "cidade": "Dacar",
+   "lat": 14.673,
+   "lon": -17.432,
+   "paises": [
+    "SEN"
+   ]
+  },
+  {
+   "id": "SYR-Q3766",
+   "nome": "Damasco",
+   "local": "Síria",
+   "cidade": "Damasco",
+   "lat": 33.513,
+   "lon": 36.292,
+   "paises": [
+    "SYR"
+   ]
+  },
+  {
+   "id": "TLS-Q9310",
+   "nome": "Díli",
+   "local": "Timor-Leste",
+   "cidade": "Díli",
+   "lat": -8.554,
+   "lon": 125.578,
+   "paises": [
+    "TLS"
+   ]
+  },
+  {
+   "id": "DJI-Q3604",
+   "nome": "Djibouti",
+   "local": "Djibouti",
+   "cidade": "Djibouti",
+   "lat": 11.595,
+   "lon": 43.148,
+   "paises": [
+    "DJI"
+   ]
+  },
+  {
+   "id": "TZA-Q3866",
+   "nome": "Dodoma",
+   "local": "Tanzânia",
+   "cidade": "Dodoma",
+   "lat": -6.183,
+   "lon": 35.746,
+   "paises": [
+    "TZA"
+   ]
+  },
+  {
+   "id": "QAT-Q3861",
+   "nome": "Doha",
+   "local": "Catar",
+   "cidade": "Doha",
+   "lat": 25.286,
+   "lon": 51.529,
+   "paises": [
+    "QAT"
+   ]
+  },
+  {
+   "id": "IRL-Q1761",
+   "nome": "Dublin",
+   "local": "República da Irlanda",
+   "cidade": "Dublin",
+   "lat": 53.35,
+   "lon": -6.26,
+   "paises": [
+    "IRL"
+   ]
+  },
+  {
+   "id": "TJK-Q9365",
+   "nome": "Duchambe",
+   "local": "Tajiquistão",
+   "cidade": "Duchambe",
+   "lat": 38.573,
+   "lon": 68.786,
+   "paises": [
+    "TJK"
+   ]
+  },
+  {
+   "id": "ARM-Q1953",
+   "nome": "Erevã",
+   "local": "Arménia",
+   "cidade": "Erevã",
+   "lat": 40.181,
+   "lon": 44.514,
+   "paises": [
+    "ARM"
+   ]
+  },
+  {
+   "id": "SWE-Q1754",
+   "nome": "Estocolmo",
+   "local": "Suécia",
+   "cidade": "Estocolmo",
+   "lat": 59.329,
+   "lon": 18.069,
+   "paises": [
+    "SWE"
+   ]
+  },
+  {
+   "id": "SLE-Q3780",
+   "nome": "Freetown",
+   "local": "Serra Leoa",
+   "cidade": "Freetown",
+   "lat": 8.487,
+   "lon": -13.236,
+   "paises": [
+    "SLE"
+   ]
+  },
+  {
+   "id": "TUV-Q34126",
+   "nome": "Funafuti",
+   "local": "Tuvalu",
+   "cidade": "Funafuti",
+   "lat": -8.505,
+   "lon": 179.117,
+   "paises": [
+    "TUV"
+   ]
+  },
+  {
+   "id": "BWA-Q3919",
+   "nome": "Gaborone",
+   "local": "Botsuana",
+   "cidade": "Gaborone",
+   "lat": -24.657,
+   "lon": 25.909,
+   "paises": [
+    "BWA"
+   ]
+  },
+  {
+   "id": "GUY-Q10717",
+   "nome": "Georgetown",
+   "local": "Guiana",
+   "cidade": "Georgetown",
+   "lat": 6.806,
+   "lon": -58.151,
+   "paises": [
+    "GUY"
+   ]
+  },
+  {
+   "id": "BDI-Q167551",
+   "nome": "Guitega",
+   "local": "Burundi",
+   "cidade": "Guitega",
+   "lat": -3.428,
+   "lon": 29.925,
+   "paises": [
+    "BDI"
+   ]
+  },
+  {
+   "id": "VNM-Q1858",
+   "nome": "Hanói",
+   "local": "Vietname",
+   "cidade": "Hanói",
+   "lat": 21.025,
+   "lon": 105.841,
+   "paises": [
+    "VNM"
+   ]
+  },
+  {
+   "id": "ZWE-Q3921",
+   "nome": "Harare",
+   "local": "Zimbábue",
+   "cidade": "Harare",
+   "lat": -17.829,
+   "lon": 31.052,
+   "paises": [
+    "ZWE"
+   ]
+  },
+  {
+   "id": "CUB-Q1563",
+   "nome": "Havana",
+   "local": "Cuba",
+   "cidade": "Havana",
+   "lat": 23.137,
+   "lon": -82.359,
+   "paises": [
+    "CUB"
+   ]
+  },
+  {
+   "id": "FIN-Q1757",
+   "nome": "Helsínquia",
+   "local": "Finlândia",
+   "cidade": "Helsínquia",
+   "lat": 60.171,
+   "lon": 24.938,
+   "paises": [
+    "FIN"
+   ]
+  },
+  {
+   "id": "SLB-Q40921",
+   "nome": "Honiara",
+   "local": "Ilhas Salomão",
+   "cidade": "Honiara",
+   "lat": -9.433,
+   "lon": 159.95,
+   "paises": [
+    "SLB"
+   ]
+  },
+  {
+   "id": "CMR-Q3808",
+   "nome": "Iaundé",
+   "local": "Camarões",
+   "cidade": "Iaundé",
+   "lat": 3.858,
+   "lon": 11.518,
+   "paises": [
+    "CMR"
+   ]
+  },
+  {
+   "id": "PAK-Q1362",
+   "nome": "Islamabad",
+   "local": "Paquistão",
+   "cidade": "Islamabad",
+   "lat": 33.699,
+   "lon": 73.037,
+   "paises": [
+    "PAK"
+   ]
+  },
+  {
+   "id": "IDN-Q3630",
+   "nome": "Jacarta",
+   "local": "Indonésia",
+   "cidade": "Jacarta",
+   "lat": -6.175,
+   "lon": 106.828,
+   "paises": [
+    "IDN"
+   ]
+  },
+  {
+   "id": "TCD-Q3659",
+   "nome": "Jamena",
+   "local": "Chade",
+   "cidade": "Jamena",
+   "lat": 12.11,
+   "lon": 15.05,
+   "paises": [
+    "TCD"
+   ]
+  },
+  {
+   "id": "ISR-Q1218",
+   "nome": "Jerusalém",
+   "local": "Israel",
+   "cidade": "Jerusalém",
+   "lat": 31.777,
+   "lon": 35.234,
+   "paises": [
+    "ISR"
+   ]
+  },
+  {
+   "id": "PSE-Q212938",
+   "nome": "Jerusalém Oriental",
+   "local": "Palestina",
+   "cidade": "Jerusalém Oriental",
+   "lat": 31.783,
+   "lon": 35.234,
+   "paises": [
+    "PSE"
+   ]
+  },
+  {
+   "id": "SSD-Q1947",
+   "nome": "Juba",
+   "local": "Sudão do Sul",
+   "cidade": "Juba",
+   "lat": 4.854,
+   "lon": 31.583,
+   "paises": [
+    "SSD"
+   ]
+  },
+  {
+   "id": "UKR-Q1899",
+   "nome": "Kiev",
+   "local": "Ucrânia",
+   "cidade": "Kiev",
+   "lat": 50.45,
+   "lon": 30.524,
+   "paises": [
+    "UKR"
+   ]
+  },
+  {
+   "id": "JAM-Q34692",
+   "nome": "Kingston",
+   "local": "Jamaica",
+   "cidade": "Kingston",
+   "lat": 17.971,
+   "lon": -76.793,
+   "paises": [
+    "JAM"
+   ]
+  },
+  {
+   "id": "VCT-Q41474",
+   "nome": "Kingstown",
+   "local": "São Vicente e Granadinas",
+   "cidade": "Kingstown",
+   "lat": 13.155,
+   "lon": -61.227,
+   "paises": [
+    "VCT"
+   ]
+  },
+  {
+   "id": "LKA-Q41963",
+   "nome": "Kotte",
+   "local": "Sri Lanka",
+   "cidade": "Kotte",
+   "lat": 6.9,
+   "lon": 79.916,
+   "paises": [
+    "LKA"
+   ]
+  },
+  {
+   "id": "MYS-Q1865",
+   "nome": "Kuala Lumpur",
+   "local": "Malásia",
+   "cidade": "Kuala Lumpur",
+   "lat": 3.148,
+   "lon": 101.695,
+   "paises": [
+    "MYS"
+   ]
+  },
+  {
+   "id": "KWT-Q35178",
+   "nome": "Kuwait",
+   "local": "Kuwait",
+   "cidade": "Kuwait",
+   "lat": 29.375,
+   "lon": 47.98,
+   "paises": [
+    "KWT"
+   ]
+  },
+  {
+   "id": "BOL-Q1491",
+   "nome": "La Paz",
+   "local": "Bolívia",
+   "cidade": "La Paz",
+   "lat": -16.496,
+   "lon": -68.133,
+   "paises": [
+    "BOL"
+   ]
+  },
+  {
+   "id": "GAB-Q3825",
+   "nome": "Libreville",
+   "local": "Gabão",
+   "cidade": "Libreville",
+   "lat": 0.408,
+   "lon": 9.44,
+   "paises": [
+    "GAB"
+   ]
+  },
+  {
+   "id": "MWI-Q3876",
+   "nome": "Lilongué",
+   "local": "Malawi",
+   "cidade": "Lilongué",
+   "lat": -13.986,
+   "lon": 33.768,
+   "paises": [
+    "MWI"
+   ]
+  },
+  {
+   "id": "PER-Q2868",
+   "nome": "Lima",
+   "local": "Peru",
+   "cidade": "Lima",
+   "lat": -12.06,
+   "lon": -77.037,
+   "paises": [
+    "PER"
+   ]
+  },
+  {
+   "id": "PRT-Q597",
+   "nome": "Lisboa",
+   "local": "Portugal",
+   "cidade": "Lisboa",
+   "lat": 38.708,
+   "lon": -9.139,
+   "paises": [
+    "PRT"
+   ]
+  },
+  {
+   "id": "SVN-Q437",
+   "nome": "Liubliana",
+   "local": "Eslovénia",
+   "cidade": "Liubliana",
+   "lat": 46.051,
+   "lon": 14.506,
+   "paises": [
+    "SVN"
+   ]
+  },
+  {
+   "id": "SWZ-Q101418",
+   "nome": "Lobamba",
+   "local": "Essuatíni",
+   "cidade": "Lobamba",
+   "lat": -26.446,
+   "lon": 31.206,
+   "paises": [
+    "SWZ"
+   ]
+  },
+  {
+   "id": "TGO-Q3792",
+   "nome": "Lomé",
+   "local": "Togo",
+   "cidade": "Lomé",
+   "lat": 6.13,
+   "lon": 1.216,
+   "paises": [
+    "TGO"
+   ]
+  },
+  {
+   "id": "GBR-Q84",
+   "nome": "Londres",
+   "local": "Reino Unido",
+   "cidade": "Londres",
+   "lat": 51.507,
+   "lon": -0.127,
+   "paises": [
+    "GBR"
+   ]
+  },
+  {
+   "id": "AGO-Q3897",
+   "nome": "Luanda",
+   "local": "Angola",
+   "cidade": "Luanda",
+   "lat": -8.815,
+   "lon": 13.23,
+   "paises": [
+    "AGO"
+   ]
+  },
+  {
+   "id": "ZMB-Q3881",
+   "nome": "Lusaca",
+   "local": "Zâmbia",
+   "cidade": "Lusaca",
+   "lat": -15.417,
+   "lon": 28.283,
+   "paises": [
+    "ZMB"
+   ]
+  },
+  {
+   "id": "LUX-Q1842",
+   "nome": "Luxemburgo",
+   "local": "Luxemburgo",
+   "cidade": "Luxemburgo",
+   "lat": 49.611,
+   "lon": 6.13,
+   "paises": [
+    "LUX"
+   ]
+  },
+  {
+   "id": "ESP-Q2807",
+   "nome": "Madrid",
+   "local": "Espanha",
+   "cidade": "Madrid",
+   "lat": 40.417,
+   "lon": -3.703,
+   "paises": [
+    "ESP"
+   ]
+  },
+  {
+   "id": "MHL-Q12919",
+   "nome": "Majuro",
+   "local": "Ilhas Marshall",
+   "cidade": "Majuro",
+   "lat": 7.092,
+   "lon": 171.38,
+   "paises": [
+    "MHL"
+   ]
+  },
+  {
+   "id": "MDV-Q9347",
+   "nome": "Malé",
+   "local": "Maldivas",
+   "cidade": "Malé",
+   "lat": 4.175,
+   "lon": 73.508,
+   "paises": [
+    "MDV"
+   ]
+  },
+  {
+   "id": "NIC-Q131546626",
+   "nome": "Managua",
+   "local": "Nicarágua",
+   "cidade": "Managua",
+   "lat": 12.155,
+   "lon": -86.274,
+   "paises": [
+    "NIC"
+   ]
+  },
+  {
+   "id": "BHR-Q3882",
+   "nome": "Manama",
+   "local": "Bahrein",
+   "cidade": "Manama",
+   "lat": 26.217,
+   "lon": 50.583,
+   "paises": [
+    "BHR"
+   ]
+  },
+  {
+   "id": "PHL-Q1461",
+   "nome": "Manila",
+   "local": "Filipinas",
+   "cidade": "Manila",
+   "lat": 14.596,
+   "lon": 120.977,
+   "paises": [
+    "PHL"
+   ]
+  },
+  {
+   "id": "MOZ-Q3889",
+   "nome": "Maputo",
+   "local": "Moçambique",
+   "cidade": "Maputo",
+   "lat": -25.969,
+   "lon": 32.573,
+   "paises": [
+    "MOZ"
+   ]
+  },
+  {
+   "id": "OMN-Q3826",
+   "nome": "Mascate",
+   "local": "Omã",
+   "cidade": "Mascate",
+   "lat": 23.614,
+   "lon": 58.592,
+   "paises": [
+    "OMN"
+   ]
+  },
+  {
+   "id": "LSO-Q3909",
+   "nome": "Maseru",
+   "local": "Lesoto",
+   "cidade": "Maseru",
+   "lat": -29.31,
+   "lon": 27.48,
+   "paises": [
+    "LSO"
+   ]
+  },
+  {
+   "id": "SWZ-Q3904",
+   "nome": "Mebabane",
+   "local": "Essuatíni",
+   "cidade": "Mebabane",
+   "lat": -26.317,
+   "lon": 31.133,
+   "paises": [
+    "SWZ"
+   ]
+  },
+  {
+   "id": "BLR-Q2280",
+   "nome": "Minsk",
+   "local": "Bielorrússia",
+   "cidade": "Minsk",
+   "lat": 53.902,
+   "lon": 27.562,
+   "paises": [
+    "BLR"
+   ]
+  },
+  {
+   "id": "SOM-Q2449",
+   "nome": "Mogadixo",
+   "local": "Somália",
+   "cidade": "Mogadixo",
+   "lat": 2.039,
+   "lon": 45.342,
+   "paises": [
+    "SOM"
+   ]
+  },
+  {
+   "id": "MCO-Q235",
+   "nome": "Mónaco",
+   "local": "Mónaco",
+   "cidade": "Mónaco",
+   "lat": 43.731,
+   "lon": 7.42,
+   "paises": [
+    "MCO"
+   ]
+  },
+  {
+   "id": "LBR-Q3748",
+   "nome": "Monróvia",
+   "local": "Libéria",
+   "cidade": "Monróvia",
+   "lat": 6.311,
+   "lon": -10.805,
+   "paises": [
+    "LBR"
+   ]
+  },
+  {
+   "id": "URY-Q1335",
+   "nome": "Montevidéu",
+   "local": "Uruguai",
+   "cidade": "Montevidéu",
+   "lat": -34.906,
+   "lon": -56.191,
+   "paises": [
+    "URY"
+   ]
+  },
+  {
+   "id": "COM-Q3901",
+   "nome": "Moroni",
+   "local": "Comores",
+   "cidade": "Moroni",
+   "lat": -11.704,
+   "lon": 43.254,
+   "paises": [
+    "COM"
+   ]
+  },
+  {
+   "id": "RUS-Q649",
+   "nome": "Moscovo",
+   "local": "Rússia",
+   "cidade": "Moscovo",
+   "lat": 55.751,
+   "lon": 37.618,
+   "paises": [
+    "RUS"
+   ]
+  },
+  {
+   "id": "KEN-Q3870",
+   "nome": "Nairóbi",
+   "local": "Quénia",
+   "cidade": "Nairóbi",
+   "lat": -1.286,
+   "lon": 36.817,
+   "paises": [
+    "KEN"
+   ]
+  },
+  {
+   "id": "BHS-Q2467",
+   "nome": "Nassau",
+   "local": "Bahamas",
+   "cidade": "Nassau",
+   "lat": 25.078,
+   "lon": -77.339,
+   "paises": [
+    "BHS"
+   ]
+  },
+  {
+   "id": "MMR-Q37400",
+   "nome": "Naypyidaw",
+   "local": "Myanmar",
+   "cidade": "Naypyidaw",
+   "lat": 19.748,
+   "lon": 96.115,
+   "paises": [
+    "MMR"
+   ]
+  },
+  {
+   "id": "PLW-Q515229",
+   "nome": "Ngerulmud",
+   "local": "Palau",
+   "cidade": "Ngerulmud",
+   "lat": 7.501,
+   "lon": 134.624,
+   "paises": [
+    "PLW"
+   ]
+  },
+  {
+   "id": "NER-Q3674",
+   "nome": "Niamey",
+   "local": "Níger",
+   "cidade": "Niamey",
+   "lat": 13.515,
+   "lon": 2.118,
+   "paises": [
+    "NER"
+   ]
+  },
+  {
+   "id": "CYP-Q3856",
+   "nome": "Nicósia",
+   "local": "Chipre",
+   "cidade": "Nicósia",
+   "lat": 35.173,
+   "lon": 33.365,
+   "paises": [
+    "CYP"
+   ]
+  },
+  {
+   "id": "MRT-Q3688",
+   "nome": "Nouakchott",
+   "local": "Mauritânia",
+   "cidade": "Nouakchott",
+   "lat": 18.086,
+   "lon": -15.978,
+   "paises": [
+    "MRT"
+   ]
+  },
+  {
+   "id": "IND-Q987",
+   "nome": "Nova Deli",
+   "local": "Índia",
+   "cidade": "Nova Deli",
+   "lat": 28.614,
+   "lon": 77.209,
+   "paises": [
+    "IND"
+   ]
+  },
+  {
+   "id": "TON-Q38834",
+   "nome": "Nuku'alofa",
+   "local": "Tonga",
+   "cidade": "Nuku'alofa",
+   "lat": -21.134,
+   "lon": -175.202,
+   "paises": [
+    "TON"
+   ]
+  },
+  {
+   "id": "NOR-Q585",
+   "nome": "Oslo",
+   "local": "Noruega",
+   "cidade": "Oslo",
+   "lat": 59.913,
+   "lon": 10.739,
+   "paises": [
+    "NOR"
+   ]
+  },
+  {
+   "id": "CAN-Q1930",
+   "nome": "Ottawa",
+   "local": "Canadá",
+   "cidade": "Ottawa",
+   "lat": 45.425,
+   "lon": -75.695,
+   "paises": [
+    "CAN"
+   ]
+  },
+  {
+   "id": "FSM-Q42751",
+   "nome": "Paliquir",
+   "local": "Micronésia",
+   "cidade": "Paliquir",
+   "lat": 6.918,
+   "lon": 158.185,
+   "paises": [
+    "FSM"
+   ]
+  },
+  {
+   "id": "SUR-Q3001",
+   "nome": "Paramaribo",
+   "local": "Suriname",
+   "cidade": "Paramaribo",
+   "lat": 5.867,
+   "lon": -55.167,
+   "paises": [
+    "SUR"
+   ]
+  },
+  {
+   "id": "FRA-Q90",
+   "nome": "Paris",
+   "local": "França",
+   "cidade": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "paises": [
+    "FRA"
+   ]
+  },
+  {
+   "id": "CHN-Q956",
+   "nome": "Pequim",
+   "local": "China",
+   "cidade": "Pequim",
+   "lat": 39.904,
+   "lon": 116.408,
+   "paises": [
+    "CHN"
+   ]
+  },
+  {
+   "id": "KHM-Q1850",
+   "nome": "Phnom Penh",
+   "local": "Camboja",
+   "cidade": "Phnom Penh",
+   "lat": 11.57,
+   "lon": 104.921,
+   "paises": [
+    "KHM"
+   ]
+  },
+  {
+   "id": "MNE-Q23564",
+   "nome": "Podgorica",
+   "local": "Montenegro",
+   "cidade": "Podgorica",
+   "lat": 42.441,
+   "lon": 19.263,
+   "paises": [
+    "MNE"
+   ]
+  },
+  {
+   "id": "MUS-Q3929",
+   "nome": "Port Louis",
+   "local": "Maurícia",
+   "cidade": "Port Louis",
+   "lat": -20.162,
+   "lon": 57.499,
+   "paises": [
+    "MUS"
+   ]
+  },
+  {
+   "id": "PNG-Q36526",
+   "nome": "Port Moresby",
+   "local": "Papua-Nova Guiné",
+   "cidade": "Port Moresby",
+   "lat": -9.479,
+   "lon": 147.149,
+   "paises": [
+    "PNG"
+   ]
+  },
+  {
+   "id": "TTO-Q39178",
+   "nome": "Port of Spain",
+   "local": "Trinidad e Tobago",
+   "cidade": "Port of Spain",
+   "lat": 10.667,
+   "lon": -61.517,
+   "paises": [
+    "TTO"
+   ]
+  },
+  {
+   "id": "BEN-Q3799",
+   "nome": "Porto Novo",
+   "local": "Benim",
+   "cidade": "Porto Novo",
+   "lat": 6.483,
+   "lon": 2.617,
+   "paises": [
+    "BEN"
+   ]
+  },
+  {
+   "id": "HTI-Q34261",
+   "nome": "Porto Príncipe",
+   "local": "Haiti",
+   "cidade": "Porto Príncipe",
+   "lat": 18.547,
+   "lon": -72.34,
+   "paises": [
+    "HTI"
+   ]
+  },
+  {
+   "id": "VUT-Q37806",
+   "nome": "Porto Vila",
+   "local": "Vanuatu",
+   "cidade": "Porto Vila",
+   "lat": -17.733,
+   "lon": 168.317,
+   "paises": [
+    "VUT"
+   ]
+  },
+  {
+   "id": "CZE-Q1085",
+   "nome": "Praga",
+   "local": "Chéquia",
+   "cidade": "Praga",
+   "lat": 50.088,
+   "lon": 14.421,
+   "paises": [
+    "CZE"
+   ]
+  },
+  {
+   "id": "CPV-Q3751",
+   "nome": "Praia",
+   "local": "Cabo Verde",
+   "cidade": "Praia",
+   "lat": 14.918,
+   "lon": -23.509,
+   "paises": [
+    "CPV"
+   ]
+  },
+  {
+   "id": "ZAF-Q3926",
+   "nome": "Pretória",
+   "local": "África do Sul",
+   "cidade": "Pretória",
+   "lat": -25.746,
+   "lon": 28.188,
+   "paises": [
+    "ZAF"
+   ]
+  },
+  {
+   "id": "PRK-Q18808",
+   "nome": "Pyongyang",
+   "local": "Coreia do Norte",
+   "cidade": "Pyongyang",
+   "lat": 39.017,
+   "lon": 125.748,
+   "paises": [
+    "PRK"
+   ]
+  },
+  {
+   "id": "RWA-Q3859",
+   "nome": "Quigali",
+   "local": "Ruanda",
+   "cidade": "Quigali",
+   "lat": -1.952,
+   "lon": 30.115,
+   "paises": [
+    "RWA"
+   ]
+  },
+  {
+   "id": "COD-Q3838",
+   "nome": "Quinxassa",
+   "local": "República Democrática do Congo",
+   "cidade": "Quinxassa",
+   "lat": -4.322,
+   "lon": 15.312,
+   "paises": [
+    "COD"
+   ]
+  },
+  {
+   "id": "ECU-Q2900",
+   "nome": "Quito",
+   "local": "Equador",
+   "cidade": "Quito",
+   "lat": -0.22,
+   "lon": -78.512,
+   "paises": [
+    "ECU"
+   ]
+  },
+  {
+   "id": "MAR-Q3551",
+   "nome": "Rabat",
+   "local": "Marrocos",
+   "cidade": "Rabat",
+   "lat": 34.021,
+   "lon": -6.841,
+   "paises": [
+    "MAR"
+   ]
+  },
+  {
+   "id": "PSE-Q158119",
+   "nome": "Ramallah",
+   "local": "Palestina",
+   "cidade": "Ramallah",
+   "lat": 31.897,
+   "lon": 35.202,
+   "paises": [
+    "PSE"
+   ]
+  },
+  {
+   "id": "ISL-Q1764",
+   "nome": "Reykjavík",
+   "local": "Islândia",
+   "cidade": "Reykjavík",
+   "lat": 64.147,
+   "lon": -21.935,
+   "paises": [
+    "ISL"
+   ]
+  },
+  {
+   "id": "SAU-Q3692",
+   "nome": "Riade",
+   "local": "Arábia Saudita",
+   "cidade": "Riade",
+   "lat": 24.638,
+   "lon": 46.715,
+   "paises": [
+    "SAU"
+   ]
+  },
+  {
+   "id": "LVA-Q1773",
+   "nome": "Riga",
+   "local": "Letónia",
+   "cidade": "Riga",
+   "lat": 56.948,
+   "lon": 24.107,
+   "paises": [
+    "LVA"
+   ]
+  },
+  {
+   "id": "ITA-Q220",
+   "nome": "Roma",
+   "local": "Itália",
+   "cidade": "Roma",
+   "lat": 41.893,
+   "lon": 12.483,
+   "paises": [
+    "ITA"
+   ]
+  },
+  {
+   "id": "DMA-Q36281",
+   "nome": "Roseau",
+   "local": "Dominica",
+   "cidade": "Roseau",
+   "lat": 15.3,
+   "lon": -61.383,
+   "paises": [
+    "DMA"
+   ]
+  },
+  {
+   "id": "CRI-Q3070",
+   "nome": "San José",
+   "local": "Costa Rica",
+   "cidade": "San José",
+   "lat": 9.933,
+   "lon": -84.08,
+   "paises": [
+    "CRI"
+   ]
+  },
+  {
+   "id": "SMR-Q1848",
+   "nome": "San Marino",
+   "local": "San Marino",
+   "cidade": "San Marino",
+   "lat": 43.932,
+   "lon": 12.448,
+   "paises": [
+    "SMR"
+   ]
+  },
+  {
+   "id": "SLV-Q3110",
+   "nome": "San Salvador",
+   "local": "El Salvador",
+   "cidade": "San Salvador",
+   "lat": 13.698,
+   "lon": -89.191,
+   "paises": [
+    "SLV"
+   ]
+  },
+  {
+   "id": "YEM-Q2471",
+   "nome": "Sana",
+   "local": "Iémen",
+   "cidade": "Sana",
+   "lat": 15.35,
+   "lon": 44.2,
+   "paises": [
+    "YEM"
+   ]
+  },
+  {
+   "id": "CHL-Q2887",
+   "nome": "Santiago",
+   "local": "Chile",
+   "cidade": "Santiago",
+   "lat": -33.437,
+   "lon": -70.65,
+   "paises": [
+    "CHL"
+   ]
+  },
+  {
+   "id": "DOM-Q34820",
+   "nome": "São Domingos",
+   "local": "República Dominicana",
+   "cidade": "São Domingos",
+   "lat": 18.463,
+   "lon": -69.936,
+   "paises": [
+    "DOM"
+   ]
+  },
+  {
+   "id": "ATG-Q36262",
+   "nome": "São João",
+   "local": "Antígua e Barbuda",
+   "cidade": "São João",
+   "lat": 17.121,
+   "lon": -61.845,
+   "paises": [
+    "ATG"
+   ]
+  },
+  {
+   "id": "GRD-Q41547",
+   "nome": "São Jorge",
+   "local": "Granada",
+   "cidade": "São Jorge",
+   "lat": 12.053,
+   "lon": -61.753,
+   "paises": [
+    "GRD"
+   ]
+  },
+  {
+   "id": "STP-Q3932",
+   "nome": "São Tomé",
+   "local": "São Tomé e Príncipe",
+   "cidade": "São Tomé",
+   "lat": 0.338,
+   "lon": 6.728,
+   "paises": [
+    "STP"
+   ]
+  },
+  {
+   "id": "BIH-Q11194",
+   "nome": "Sarajevo",
+   "local": "Bósnia e Herzegovina",
+   "cidade": "Sarajevo",
+   "lat": 43.856,
+   "lon": 18.413,
+   "paises": [
+    "BIH"
+   ]
+  },
+  {
+   "id": "KOR-Q8684",
+   "nome": "Seul",
+   "local": "Coreia do Sul",
+   "cidade": "Seul",
+   "lat": 37.56,
+   "lon": 126.99,
+   "paises": [
+    "KOR"
+   ]
+  },
+  {
+   "id": "SGP-Q334",
+   "nome": "Singapura",
+   "local": "Singapura",
+   "cidade": "Singapura",
+   "lat": 1.3,
+   "lon": 103.8,
+   "paises": [
+    "SGP"
+   ]
+  },
+  {
+   "id": "MKD-Q384",
+   "nome": "Skopje",
+   "local": "Macedónia do Norte",
+   "cidade": "Skopje",
+   "lat": 41.996,
+   "lon": 21.432,
+   "paises": [
+    "MKD"
+   ]
+  },
+  {
+   "id": "BGR-Q472",
+   "nome": "Sófia",
+   "local": "Bulgária",
+   "cidade": "Sófia",
+   "lat": 42.698,
+   "lon": 23.322,
+   "paises": [
+    "BGR"
+   ]
+  },
+  {
+   "id": "BOL-Q2907",
+   "nome": "Sucre",
+   "local": "Bolívia",
+   "cidade": "Sucre",
+   "lat": -19.047,
+   "lon": -65.26,
+   "paises": [
+    "BOL"
+   ]
+  },
+  {
+   "id": "FJI-Q38807",
+   "nome": "Suva",
+   "local": "Fiji",
+   "cidade": "Suva",
+   "lat": -18.127,
+   "lon": 178.44,
+   "paises": [
+    "FJI"
+   ]
+  },
+  {
+   "id": "EST-Q1770",
+   "nome": "Tallinn",
+   "local": "Estónia",
+   "cidade": "Tallinn",
+   "lat": 59.437,
+   "lon": 24.745,
+   "paises": [
+    "EST"
+   ]
+  },
+  {
+   "id": "KIR-Q131233",
+   "nome": "Tarawa do Sul",
+   "local": "Kiribati",
+   "cidade": "Tarawa do Sul",
+   "lat": 1.333,
+   "lon": 172.967,
+   "paises": [
+    "KIR"
+   ]
+  },
+  {
+   "id": "UZB-Q269",
+   "nome": "Tasquente",
+   "local": "Uzbequistão",
+   "cidade": "Tasquente",
+   "lat": 41.311,
+   "lon": 69.28,
+   "paises": [
+    "UZB"
+   ]
+  },
+  {
+   "id": "IRN-Q3616",
+   "nome": "Teerão",
+   "local": "Irão",
+   "cidade": "Teerão",
+   "lat": 35.689,
+   "lon": 51.39,
+   "paises": [
+    "IRN"
+   ]
+  },
+  {
+   "id": "HND-Q3238",
+   "nome": "Tegucigalpa",
+   "local": "Honduras",
+   "cidade": "Tegucigalpa",
+   "lat": 14.106,
+   "lon": -87.205,
+   "paises": [
+    "HND"
+   ]
+  },
+  {
+   "id": "BTN-Q9270",
+   "nome": "Thimbu",
+   "local": "Butão",
+   "cidade": "Thimbu",
+   "lat": 27.471,
+   "lon": 89.634,
+   "paises": [
+    "BTN"
+   ]
+  },
+  {
+   "id": "GEO-Q994",
+   "nome": "Tiblíssi",
+   "local": "Geórgia",
+   "cidade": "Tiblíssi",
+   "lat": 41.723,
+   "lon": 44.793,
+   "paises": [
+    "GEO"
+   ]
+  },
+  {
+   "id": "ALB-Q19689",
+   "nome": "Tirana",
+   "local": "Albânia",
+   "cidade": "Tirana",
+   "lat": 41.328,
+   "lon": 19.818,
+   "paises": [
+    "ALB"
+   ]
+  },
+  {
+   "id": "JPN-Q1490",
+   "nome": "Tóquio",
+   "local": "Japão",
+   "cidade": "Tóquio",
+   "lat": 35.689,
+   "lon": 139.692,
+   "paises": [
+    "JPN"
+   ]
+  },
+  {
+   "id": "LBY-Q3579",
+   "nome": "Trípoli",
+   "local": "Líbia",
+   "cidade": "Trípoli",
+   "lat": 32.888,
+   "lon": 13.188,
+   "paises": [
+    "LBY"
+   ]
+  },
+  {
+   "id": "TUN-Q3572",
+   "nome": "Tunes",
+   "local": "Tunísia",
+   "cidade": "Tunes",
+   "lat": 36.801,
+   "lon": 10.18,
+   "paises": [
+    "TUN"
+   ]
+  },
+  {
+   "id": "BFA-Q3777",
+   "nome": "Uagadugu",
+   "local": "Burkina Faso",
+   "cidade": "Uagadugu",
+   "lat": 12.369,
+   "lon": -1.527,
+   "paises": [
+    "BFA"
+   ]
+  },
+  {
+   "id": "MNG-Q23430",
+   "nome": "Ulã Bator",
+   "local": "Mongólia",
+   "cidade": "Ulã Bator",
+   "lat": 47.921,
+   "lon": 106.906,
+   "paises": [
+    "MNG"
+   ]
+  },
+  {
+   "id": "LIE-Q1844",
+   "nome": "Vaduz",
+   "local": "Liechtenstein",
+   "cidade": "Vaduz",
+   "lat": 47.141,
+   "lon": 9.522,
+   "paises": [
+    "LIE"
+   ]
+  },
+  {
+   "id": "MLT-Q23800",
+   "nome": "Valeta",
+   "local": "Malta",
+   "cidade": "Valeta",
+   "lat": 35.898,
+   "lon": 14.513,
+   "paises": [
+    "MLT"
+   ]
+  },
+  {
+   "id": "POL-Q270",
+   "nome": "Varsóvia",
+   "local": "Polónia",
+   "cidade": "Varsóvia",
+   "lat": 52.23,
+   "lon": 21.011,
+   "paises": [
+    "POL"
+   ]
+  },
+  {
+   "id": "VAT-Q237",
+   "nome": "Vaticano",
+   "local": "Vaticano",
+   "cidade": "Vaticano",
+   "lat": 41.904,
+   "lon": 12.453,
+   "paises": [
+    "VAT"
+   ]
+  },
+  {
+   "id": "SYC-Q3940",
+   "nome": "Victoria",
+   "local": "Seychelles",
+   "cidade": "Victoria",
+   "lat": -4.624,
+   "lon": 55.454,
+   "paises": [
+    "SYC"
+   ]
+  },
+  {
+   "id": "AUT-Q1741",
+   "nome": "Viena",
+   "local": "Áustria",
+   "cidade": "Viena",
+   "lat": 48.208,
+   "lon": 16.372,
+   "paises": [
+    "AUT"
+   ]
+  },
+  {
+   "id": "LAO-Q9326",
+   "nome": "Vienciana",
+   "local": "Laos",
+   "cidade": "Vienciana",
+   "lat": 17.98,
+   "lon": 102.63,
+   "paises": [
+    "LAO"
+   ]
+  },
+  {
+   "id": "LTU-Q216",
+   "nome": "Vilnius",
+   "local": "Lituânia",
+   "cidade": "Vilnius",
+   "lat": 54.687,
+   "lon": 25.28,
+   "paises": [
+    "LTU"
+   ]
+  },
+  {
+   "id": "USA-Q61",
+   "nome": "Washington, D.C.",
+   "local": "Estados Unidos",
+   "cidade": "Washington, D.C.",
+   "lat": 38.895,
+   "lon": -77.037,
+   "paises": [
+    "USA"
+   ]
+  },
+  {
+   "id": "NZL-Q23661",
+   "nome": "Wellington",
+   "local": "Nova Zelândia",
+   "cidade": "Wellington",
+   "lat": -41.289,
+   "lon": 174.777,
+   "paises": [
+    "NZL"
+   ]
+  },
+  {
+   "id": "NAM-Q3935",
+   "nome": "Windhoek",
+   "local": "Namíbia",
+   "cidade": "Windhoek",
+   "lat": -22.57,
+   "lon": 17.084,
+   "paises": [
+    "NAM"
+   ]
+  },
+  {
+   "id": "CIV-Q3768",
+   "nome": "Yamoussoukro",
+   "local": "Costa do Marfim",
+   "cidade": "Yamoussoukro",
+   "lat": 6.816,
+   "lon": -5.274,
+   "paises": [
+    "CIV"
+   ]
+  },
+  {
+   "id": "NRU-Q31026",
+   "nome": "Yaren",
+   "local": "Nauru",
+   "cidade": "Yaren",
+   "lat": -0.548,
+   "lon": 166.921,
+   "paises": [
+    "NRU"
+   ]
+  },
+  {
+   "id": "HRV-Q1435",
+   "nome": "Zagreb",
+   "local": "Croácia",
+   "cidade": "Zagreb",
+   "lat": 45.813,
+   "lon": 15.977,
+   "paises": [
+    "HRV"
+   ]
+  }
+ ]
+}

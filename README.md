@@ -1,13 +1,13 @@
-# Meu Mundo Visitado — nível Ouro v3 (implementação de referência)
+# Meu Mundo Visitado — nível Ouro v4 (implementação de referência)
 
 App React Native contendo níveis de acesso para determinação de cidades/países que você já visitou apresentando % de visita ao mundo.
 
 Em React Native + TypeScript (Expo), a pessoa marca no mapa os países e as cidades que já visitou e vê quanto do mundo conhece.
 Atividade desafio de Desenvolvimento de Aplicativos (EGC181), FHO/UNIARARAS.
 
-**Integrantes:** _(nome e R.A.)_ · **Nível alcançado:** Ouro (v3: coleções de lugares, lembranças, linha do tempo e acessibilidade)
+**Integrantes:** _(nome e R.A.)_ · **Nível alcançado:** Ouro (v4: coleções, lembranças, linha do tempo, acessibilidade, álbum em PDF e Minha casa)
 
-As versões anteriores estão nas tags `bronze`, `prata`, `ouro` e `v2` (ex.: `git checkout bronze`).
+As versões anteriores estão nas tags `bronze`, `prata`, `ouro`, `v2` e `v3` (ex.: `git checkout bronze`).
 
 ## O que já funciona
 
@@ -29,6 +29,9 @@ As versões anteriores estão nas tags `bronze`, `prata`, `ouro` e `v2` (ex.: `g
 | **v3 — Linha do tempo**: botão **🕰️ Linha do tempo** em Minhas viagens agrupa as viagens por década ("Anos 70"), com fotos e frases | `src/linhaDoTempo.ts`, `src/screens/LinhaDoTempo.tsx` |
 | **v3 — Ouvir relatório**: **🔊 Ouvir relatório** lê o relatório em voz alta em português (`expo-speech`) | `paraFala()` em `src/relatorio.ts` |
 | **v3 — A+/A-**: botões no cabeçalho de todas as telas aumentam ou diminuem as letras (4 tamanhos, fica salvo) | `src/fonte.tsx`, `criarEstilo()` em `src/estilo.ts` |
+| **v4 — Álbum em PDF**: **📕 Álbum em PDF** no Relatório gera um PDF com o mapa (SVG feito dos polígonos), os números, os extremos e a linha do tempo com fotos, para imprimir ou enviar | `src/album.ts`, `exportarAlbum()` em `src/exportar.ts` |
+| **v4 — Minha casa e extremos**: a pessoa escolhe a cidade onde mora; o relatório mostra a viagem mais longe de casa, os km de ida e volta e as cidades mais ao norte, sul, leste e oeste | `resumoCasa()` e `extremos()` em `src/stats.ts` |
+| **v4 — Capitais** (202, dos 195 países) e **Museus com opção de 100** (`museus.json` + `museus-extra.json`) | `src/data/colecoes/` |
 | 4 telas em abas: Mapa, Lugares (coleções e busca de cidade), Minhas viagens (com importar/exportar CSV), Relatório | `App.tsx` |
 | RF08 — fonte ≥ 18, botões ≥ 48 dp, alto contraste, ícones sempre com texto, frases simples, confirmação antes de excluir | `src/estilo.ts`, `src/componentes.tsx` |
 
@@ -40,7 +43,7 @@ Pré-requisitos: Node.js 20+ e o app **Expo Go** no celular (mesma rede Wi-Fi do
 npm install
 npx expo start        # leia o QR code com o Expo Go
 npx tsc --noEmit      # checagem de tipos
-npm test              # testes unitários de stats.ts, csv.ts, relatorio.ts e linhaDoTempo.ts (Jest)
+npm test              # testes unitários de stats.ts, csv.ts, relatorio.ts, linhaDoTempo.ts e album.ts (Jest)
 ```
 
 O mapa e a busca de cidades precisam de internet (tiles do OpenStreetMap, Leaflet e Nominatim vêm da rede).
@@ -73,7 +76,8 @@ Para criar uma coleção nova, basta um JSON nesse formato e uma linha em `src/c
 | ⛰️ Sete Cumes | 7 | marcado ("visitei a região", não precisa ter escalado) | lista de Dick Bass (Kosciuszko na Oceania) |
 | 🏔️ Cordilheiras (v3) | 19 | marcada | lista do projeto; coordenadas aproximadas |
 | 🏜️ Desertos (v3) | 17 | marcado | lista do projeto; coordenadas aproximadas |
-| 🖼️ Museus (v3) | 50 | marcado, ou cidade a até 5 km | seleção do projeto; a **cidade vem no próprio JSON** |
+| 🖼️ Museus (v3/v4) | 50, ou 100 com **➕ Ver os 100 museus** | marcado, ou cidade a até 5 km | seleção do projeto; a **cidade vem no próprio JSON** |
+| 🏙️ Capitais (v4) | 202 | marcada, ou cidade a até 20 km | **Wikidata (CC0)**; a cidade vem no JSON |
 | 🏛️ Patrimônios da UNESCO | 1.273 | marcado, ou cidade a até 10 km | **Wikidata (CC0)** |
 
 - **Já estive aqui:** o app faz uma geocodificação reversa na Nominatim (`/reverse`, `zoom=10`, nível de cidade) para descobrir a cidade e o país do lugar. A cidade é adicionada com o ponto do próprio lugar, porque a Nominatim devolve o centro do município, que pode ficar a dezenas de km. Se já existir uma cidade marcada a até 10 km, nada é duplicado. Sem internet, marca só o lugar e o país.
@@ -82,6 +86,8 @@ Para criar uma coleção nova, basta um JSON nesse formato e uma linha em `src/c
   - o **país** só é marcado sozinho quando o lugar fica em um país só. A Cordilheira dos Andes passa por 7 países e o Saara por 10: o app não adivinha por qual a pessoa passou e pede para marcar o país no Mapa. Por isso o Everest (Nepal/China) e as Cataratas do Iguaçu (Brasil/Argentina) também não marcam país sozinhos.
 - Nos **Sete Cumes**, **Maravilhas da Natureza**, **Cordilheiras** e **Desertos** (`adicionaCidade: false`) não se cria cidade: a "cidade" de uma montanha ou de uma floresta não faz sentido e às vezes nem tem nome em português.
 - Desmarcar um lugar não tira cidades nem países.
+- **Coleção com extras** (v4): a coleção pode ter um segundo JSON com itens opcionais (`"extra"` em `src/colecoes.ts`). Os museus usam `museus.json` (50) e `museus-extra.json` (+50). Com o botão **➕ Ver os 100 museus**, `colecaoAtiva()` junta as duas listas e o percentual passa a ser sobre 100. A escolha fica salva, e um museu extra marcado continua salvo mesmo se a pessoa voltar para a lista de 50.
+- **Capitais**: geradas por `scripts/gerar-capitais.js` (consulta SPARQL no topo). Países com mais de uma capital (Bolívia, África do Sul, Sri Lanka, Essuatíni, Iêmen, Palestina) entram com todas; Jacarta foi incluída à mão porque a Indonésia está em transição para Nusantara.
 - No mapa, os lugares marcados aparecem como marcadores **roxos**; as cidades continuam **azuis**.
 - **Por que Wikidata e não a planilha da UNESCO:** os termos do site da UNESCO (whc.unesco.org) só permitem uso pessoal e não comercial, com autorização, e proíbem redistribuir. O Wikidata é domínio público (CC0) e traz nomes em português. O script `scripts/gerar-unesco.js` (a consulta SPARQL está no topo dele) junta as extensões ("1133bis" → 1133), usa as coordenadas das partes quando o sítio não tem a sua e exclui os sítios retirados da lista (ex.: Dresden, Liverpool). O resultado cobre os 1.273 sítios da lista atual (~120 KB). Os nomes sem tradução ficam em inglês.
 
@@ -92,6 +98,24 @@ Para criar uma coleção nova, basta um JSON nesse formato e uma linha em `src/c
 - A linha do tempo usa o ano da lembrança; para cidades, usa também o ano do CSV. Itens sem ano aparecem só como contagem, com a dica de como incluí-los.
 - As funções `agruparPorDecada()` e `entradasDaLinhaDoTempo()` são puras e testadas.
 - Limitação: as fotos não vão no CSV exportado (o CSV leva só texto).
+
+## Álbum em PDF e Minha casa (v4)
+
+- O álbum é HTML montado por `albumHtml()` (função pura e testada) e convertido em PDF pelo `expo-print`. Textos digitados pela pessoa passam por `escaparHtml()`.
+- O mapa do álbum é um SVG gerado por `mapaSvg()` com os polígonos do Natural Earth (projeção equirretangular, de 90° N a 60° S). Não usa tiles do OpenStreetMap: a política de uso não permite baixar tiles para gerar imagens.
+- As fotos entram em base64 (no máximo 30) para o PDF não ficar enorme.
+- **Minha casa**: a cidade escolhida fica salva em `@meumundo/preferencias`. Distâncias em linha reta (Haversine); "ida e volta" = 2 × distância de casa até cada cidade visitada.
+
+## Instalar no celular sem o Expo Go (APK)
+
+O `eas.json` já tem o perfil `preview`, que gera um **APK** para instalar direto no Android:
+
+```bash
+npx eas-cli@latest login                          # conta gratuita em expo.dev
+npx eas-cli@latest build -p android --profile preview
+```
+
+Na primeira vez, o EAS pergunta o identificador do app (ex.: `br.edu.fho.meumundovisitado`) e cria a chave de assinatura. O build roda na nuvem da Expo (o plano gratuito tem uma cota mensal de builds) e termina com um link/QR code para baixar o `.apk`. No celular, é preciso permitir "instalar apps desconhecidos". Para gerar o APK localmente, sem nuvem, seria necessário o Android Studio (SDK + JDK) e `npx expo run:android --variant release`.
 
 ## Cidades (Nominatim) e CSV
 
@@ -154,16 +178,17 @@ src/colecoes.ts            lista das coleções (src/data/colecoes/*.json)
 src/linhaDoTempo.ts        linha do tempo por década (pura)
 src/fotos.ts               escolher e guardar fotos das lembranças
 src/fonte.tsx              tamanho de letra (A+/A-) e useEstilo()
+src/album.ts               HTML do álbum em PDF e mapa em SVG (puras)
 src/exportar.ts            salvar/compartilhar CSV (expo-sharing) e texto (Share)
 src/nominatim.ts           serviço da API Nominatim
 src/componentes.tsx        Botao e Barra (gráfico)
-src/__tests__/             testes de stats.ts, csv.ts, relatorio.ts e linhaDoTempo.ts
+src/__tests__/             testes de stats.ts, csv.ts, relatorio.ts, linhaDoTempo.ts e album.ts
 src/VisitadosContext.tsx   estado + AsyncStorage
 src/paises.ts              dados dos países + confirmação de remoção
 src/mapaHtml.ts            página do Leaflet
 src/screens/               Mapa, Lugares (ColecoesView, BuscaCidade), Minhas viagens (ImportarExportar, LembrancaModal, LinhaDoTempo), Relatório
 exemplo_viagens.csv        CSV de exemplo para a importação
-scripts/                   processamento dos dados (países, UFs, UNESCO)
+scripts/                   processamento dos dados (países, UFs, UNESCO, capitais)
 ```
 
 ## Limitações conhecidas

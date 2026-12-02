@@ -6,7 +6,7 @@ import { COR } from '../estilo';
 import { useEstilo } from '../fonte';
 import { cidadePorCoordenada } from '../nominatim';
 import { confirmar, nomeDoPais, PAISES } from '../paises';
-import { chaveLugar, planoMarcacao, resumoColecao } from '../stats';
+import { chaveLugar, colecaoAtiva, planoMarcacao, resumoColecao } from '../stats';
 import { ItemColecao } from '../types';
 import { useVisitados } from '../VisitadosContext';
 
@@ -16,8 +16,10 @@ const simples = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowe
 /** Coleções de lugares: marcar "Já estive aqui" adiciona o país e a cidade do lugar. */
 export default function ColecoesView() {
   const estilo = useEstilo();
-  const { lugares, cidades, marcarLugar, desmarcarLugar } = useVisitados();
-  const [colecao, setColecao] = useState(COLECOES[0]);
+  const { lugares, cidades, marcarLugar, desmarcarLugar, expandidas, alternarExpansao } = useVisitados();
+  const [colecaoBase, setColecao] = useState(COLECOES[0]);
+  const expandida = expandidas.includes(colecaoBase.id);
+  const colecao = colecaoAtiva(colecaoBase, expandida); // com os itens extras, se a pessoa pediu
   const [filtro, setFiltro] = useState('');
   const [ocupado, setOcupado] = useState('');
   const [mensagem, setMensagem] = useState('');
@@ -80,6 +82,16 @@ export default function ColecoesView() {
             {colecao.icone} {colecao.titulo}: {resumo.visitados} de {resumo.base}
           </Text>
           <Text style={estilo.textoPequeno}>{colecao.descricao}</Text>
+          {colecaoBase.extra && (
+            <View style={{ marginTop: 10 }}>
+              <Text style={estilo.textoPequeno}>{expandida ? colecaoBase.extra.descricao : ''}</Text>
+              <Botao
+                texto={expandida ? `➖ Ver só os ${colecaoBase.itens.length} principais` : `➕ ${colecaoBase.extra.rotulo}`}
+                onPress={() => alternarExpansao(colecaoBase.id)}
+                cor="#777"
+              />
+            </View>
+          )}
           {colecao.itens.length > 20 && (
             <TextInput
               value={filtro}
