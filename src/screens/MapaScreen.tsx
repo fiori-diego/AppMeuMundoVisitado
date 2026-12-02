@@ -11,15 +11,17 @@ import { useVisitados } from '../VisitadosContext';
 const Mapa = WebView<object>;
 
 export default function MapaScreen() {
-  const { visitados, alternar } = useVisitados();
+  const { visitados, cidades, alternar } = useVisitados();
   const web = useRef<WebView<object>>(null);
   const [pronto, setPronto] = useState(false);
   const [aviso, setAviso] = useState('Toque em um país para marcar que você já esteve lá.');
 
-  // Sempre que a lista muda, pinta os países no mapa.
+  // Sempre que as listas mudam, pinta os países e põe os marcadores das cidades.
   useEffect(() => {
-    if (pronto) web.current?.injectJavaScript(`window.pintar(${JSON.stringify(visitados)}); true;`);
-  }, [visitados, pronto]);
+    if (!pronto) return;
+    const pontos = cidades.map((c) => ({ nome: c.nome, lat: c.lat, lon: c.lon }));
+    web.current?.injectJavaScript(`window.pintar(${JSON.stringify(visitados)}, ${JSON.stringify(pontos)}); true;`);
+  }, [visitados, cidades, pronto]);
 
   function aoReceber(e: WebViewMessageEvent) {
     const msg = JSON.parse(e.nativeEvent.data);
@@ -27,7 +29,7 @@ export default function MapaScreen() {
     if (msg.tipo !== 'toque') return;
     const nome = nomeDoPais(msg.iso);
     if (visitados.includes(msg.iso)) {
-      confirmarRemocao(msg.iso, () => {
+      confirmarRemocao(msg.iso, cidades.filter((c) => c.paisIso === msg.iso).length, () => {
         alternar(msg.iso);
         setAviso(`${nome} foi desmarcado.`);
       });

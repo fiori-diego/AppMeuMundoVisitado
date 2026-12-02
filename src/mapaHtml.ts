@@ -2,7 +2,7 @@ import mapa from './data/mapa.json';
 import { COR } from './estilo';
 
 // Página com Leaflet + tiles do OpenStreetMap + polígonos do Natural Earth.
-// A página avisa o app com postMessage e o app chama window.pintar(lista) para colorir.
+// A página avisa o app com postMessage e o app chama window.pintar(paises, cidades) para colorir.
 export const MAPA_HTML = `<!DOCTYPE html>
 <html><head>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -34,10 +34,18 @@ export const MAPA_HTML = `<!DOCTYPE html>
     }
   }).addTo(mapa);
 
-  window.pintar = function (lista) {
+  var marcadores = L.layerGroup().addTo(mapa);
+
+  // lista = países visitados (ISO alfa-3); cidades = [{ nome, lat, lon }]
+  window.pintar = function (lista, cidades) {
     visitados = {};
     lista.forEach(function (iso) { visitados[iso] = true; });
     camada.setStyle(function (f) { return cor(f.properties.iso); });
+    marcadores.clearLayers();
+    (cidades || []).forEach(function (c) {
+      L.circleMarker([c.lat, c.lon], { radius: 8, color: '#FFFFFF', weight: 2, fillColor: '${COR.principal}', fillOpacity: 1 })
+        .bindTooltip(c.nome).addTo(marcadores);
+    });
   };
   window.ReactNativeWebView.postMessage(JSON.stringify({ tipo: 'pronto' }));
 </script></body></html>`;

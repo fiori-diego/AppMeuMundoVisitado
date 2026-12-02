@@ -1,18 +1,55 @@
 /** Um país (ou território) vindo do GeoJSON do Natural Earth, já processado. */
 export interface Pais {
   iso: string; // código ISO 3166-1 alfa-3, ex.: "BRA"
+  iso2: string | null; // alfa-2, ex.: "BR" (a Nominatim usa este)
   nome: string; // nome em português
   continente: string; // como vem no Natural Earth, ex.: "South America"
-  populacao: number;
+  area: number; // km², calculada a partir dos polígonos
+  populacao: number; // POP_EST
   base195: boolean; // true = um dos 195 países (193 da ONU + Vaticano e Palestina)
 }
 
-export interface ResumoMundo {
+/** Uma cidade visitada. */
+export interface Cidade {
+  id: string;
+  nome: string;
+  paisIso: string; // alfa-3
+  uf?: string; // sigla da UF, só para cidades do Brasil
+  ano?: number;
+  lat: number;
+  lon: number;
+}
+
+export interface UF {
+  sigla: string;
+  nome: string;
+}
+
+export interface Resumo {
   visitados: number;
   base: number;
   percentual: number;
 }
 
-export interface ResumoContinente extends ResumoMundo {
+export interface ResumoContinente extends Resumo {
   continente: string; // nome em português
+}
+
+export interface ResumoUFs extends Resumo {
+  faltam: UF[];
+}
+
+/** Erro de uma linha do CSV. A linha 1 é o cabeçalho. */
+export interface ErroLinha {
+  linha: number;
+  motivo: string;
+}
+
+/** Linha válida de cidade no CSV; lat/lon podem faltar (aí busca na Nominatim). */
+export type CidadeCsv = Omit<Cidade, 'id' | 'lat' | 'lon'> & { linha: number; lat?: number; lon?: number };
+
+export interface ResultadoCsv {
+  paises: string[];
+  cidades: CidadeCsv[];
+  erros: ErroLinha[];
 }

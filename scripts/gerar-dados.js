@@ -1,4 +1,4 @@
-// Gera src/data/paises.json (atributos) e src/data/mapa.json (polígonos simplificados)
+// Gera src/data/paises.json (atributos, incluindo a área calculada da geometria) e src/data/mapa.json (polígonos simplificados)
 // a partir do GeoJSON do Natural Earth 1:50m.
 // Uso: node scripts/gerar-dados.js caminho/ne_50m_admin_0_countries.geojson
 const fs = require('fs');
@@ -24,6 +24,21 @@ function anel(a) {
   }
   return out.length >= 4 ? out : null;
 }
+// Área geodésica (km²) de um anel, mesma fórmula do @turf/area (raio médio da Terra).
+const R = 6371008.8;
+const rad = (g) => (g * Math.PI) / 180;
+function areaAnel(c) {
+  let t = 0;
+  const n = c.length;
+  for (let i = 0; i < n; i++) {
+    const p1 = c[i], p2 = c[(i + 1) % n], p3 = c[(i + 2) % n];
+    t += (rad(p3[0]) - rad(p1[0])) * Math.sin(rad(p2[1]));
+  }
+  return Math.abs((t * R * R) / 2) / 1e6;
+}
+const areaPoligono = (p) => areaAnel(p[0]) - p.slice(1).reduce((s, a) => s + areaAnel(a), 0);
+const areaGeometria = (g) => Math.round(g.type === 'Polygon' ? areaPoligono(g.coordinates) : g.coordinates.reduce((s, p) => s + areaPoligono(p), 0));
+
 const poligono = (p) => { const rs = p.map(anel); return rs[0] ? rs.filter(Boolean) : null; };
 
 const paises = [];
@@ -36,7 +51,8 @@ for (const f of ne.features) {
   if (vistos.has(iso)) { console.warn('ISO duplicado:', iso, p.NAME); continue; }
   vistos.add(iso);
   const nome = p.NAME_PT || p.NAME;
-  paises.push({ iso, nome, continente: continenteDe(p), populacao: p.POP_EST, base195: base195.has(iso) });
+  const iso2 = [p.ISO_A2, p.ISO_A2_EH].find(valido) ?? null; // para ligar com a Nominatim (country_code)
+  paises.push({ iso, iso2, nome, continente: continenteDe(p), area: areaGeometria(f.geometry), populacao: p.POP_EST, base195: base195.has(iso) });
   const g = f.geometry;
   let geometry;
   if (g.type === 'Polygon') geometry = { type: 'Polygon', coordinates: poligono(g.coordinates) };

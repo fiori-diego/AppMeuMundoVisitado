@@ -1,16 +1,34 @@
 import { describe, expect, it } from '@jest/globals';
-import { alternarVisitado, formatarPercentual, percentual, resumoMundo, resumoPorContinente } from '../stats';
-import { Pais } from '../types';
+import {
+  alternarVisitado,
+  formatarNumero,
+  formatarPercentual,
+  juntarPaises,
+  percentual,
+  resumoMundo,
+  resumoPorContinente,
+  resumoSoma,
+  resumoUFs,
+} from '../stats';
+import { Cidade, Pais } from '../types';
 import paisesReais from '../data/paises.json';
 
-const p = (iso: string, continente: string, base195 = true): Pais => ({ iso, nome: iso, continente, populacao: 1, base195 });
+const p = (iso: string, continente: string, base195 = true, area = 10, populacao = 100): Pais => ({
+  iso,
+  iso2: null,
+  nome: iso,
+  continente,
+  area,
+  populacao,
+  base195,
+});
 const paises: Pais[] = [
-  p('BRA', 'South America'),
+  p('BRA', 'South America', true, 60, 200),
   p('ARG', 'South America'),
   p('PRT', 'Europe'),
   p('ITA', 'Europe'),
   p('ESP', 'Europe'),
-  p('GRL', 'North America', false), // território: fora da base
+  p('GRL', 'North America', false, 1000, 1), // território: fora da base
 ];
 
 describe('percentual', () => {
@@ -49,4 +67,34 @@ describe('dados reais do GeoJSON', () => {
     expect(r).toHaveLength(6);
     expect(r.reduce((s, c) => s + c.base, 0)).toBe(195);
   });
+  it('todo país da base tem área, população e código alfa-2', () => {
+    const base = (paisesReais as Pais[]).filter((p) => p.base195);
+    expect(base.every((p) => p.area > 0 && p.populacao > 0 && p.iso2)).toBe(true);
+  });
+});
+
+describe('resumoSoma (território e população)', () => {
+  // base: BRA 60 + ARG/PRT/ITA/ESP 10 cada = 100 de área; população 200 + 4×100 = 600
+  it('soma a área dos visitados da base', () => {
+    expect(resumoSoma(paises, ['BRA', 'PRT', 'GRL'], 'area')).toEqual({ visitados: 70, base: 100, percentual: 70 });
+  });
+  it('soma a população dos visitados da base', () => {
+    expect(resumoSoma(paises, ['BRA'], 'populacao').percentual).toBe(33.3);
+  });
+});
+
+describe('resumoUFs', () => {
+  const ufs = [{ sigla: 'SP', nome: 'São Paulo' }, { sigla: 'RJ', nome: 'Rio de Janeiro' }, { sigla: 'MG', nome: 'Minas Gerais' }];
+  const c = (paisIso: string, uf?: string): Cidade => ({ id: Math.random().toString(), nome: 'x', paisIso, uf, lat: 0, lon: 0 });
+  it('conta UFs com cidade e lista as que faltam', () => {
+    const r = resumoUFs([c('BRA', 'SP'), c('BRA', 'SP'), c('BRA', 'RJ'), c('PRT', 'MG'), c('BRA')], ufs);
+    expect(r.visitados).toBe(2);
+    expect(r.percentual).toBe(66.7);
+    expect(r.faltam.map((u) => u.sigla)).toEqual(['MG']);
+  });
+});
+
+describe('utilidades', () => {
+  it('junta países sem repetir', () => expect(juntarPaises(['BRA'], ['PRT', 'BRA'])).toEqual(['BRA', 'PRT']));
+  it('formata número com ponto de milhar', () => expect(formatarNumero(8499361)).toBe('8.499.361'));
 });

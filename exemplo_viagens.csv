@@ -1,0 +1,20 @@
+tipo,pais_iso3,cidade,uf_estado,ano,latitude,longitude
+pais,PRT,,,1998,,
+pais,ARG,,,1990,,
+pais,CHL,,,2001,,
+cidade,BRA,Araras,SP,1975,-22.3572,-47.3842
+cidade,BRA,Rio de Janeiro,RJ,1982,-22.9068,-43.1729
+cidade,BRA,Belo Horizonte,MG,1985,-19.9167,-43.9345
+cidade,BRA,Salvador,BA,1993,-12.9777,-38.5016
+cidade,BRA,Curitiba,PR,2000,-25.4284,-49.2733
+cidade,BRA,Brasília,DF,2003,-15.7939,-47.8828
+cidade,BRA,Manaus,AM,2010,-3.1190,-60.0217
+cidade,ITA,Roma,,2005,41.9028,12.4964
+cidade,FRA,Paris,,2005,48.8566,2.3522
+cidade,ESP,Madri,,2007,40.4168,-3.7038
+cidade,MEX,Cidade do México,,2015,19.4326,-99.1332
+cidade,EGY,Cairo,,2018,30.0444,31.2357
+cidade,PER,Cusco,,2012,,
+cidade,PRT,Porto,,1998,,
+pais,XYZ,,,2000,,
+cidade,BRA,Lugar Nenhum,ZZ,1999,,

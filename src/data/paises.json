@@ -1,1695 +1,2179 @@
 [
  {
   "iso": "AFG",
+  "iso2": "AF",
   "nome": "Afeganistão",
   "continente": "Asia",
+  "area": 642054,
   "populacao": 38041754,
   "base195": true
  },
  {
   "iso": "ZAF",
+  "iso2": "ZA",
   "nome": "África do Sul",
   "continente": "Africa",
+  "area": 1221652,
   "populacao": 58558270,
   "base195": true
  },
  {
   "iso": "ALA",
+  "iso2": "AX",
   "nome": "Åland",
   "continente": "Europe",
+  "area": 760,
   "populacao": 29884,
   "base195": false
  },
  {
   "iso": "ALB",
+  "iso2": "AL",
   "nome": "Albânia",
   "continente": "Europe",
+  "area": 28336,
   "populacao": 2854191,
   "base195": true
  },
  {
   "iso": "DEU",
+  "iso2": "DE",
   "nome": "Alemanha",
   "continente": "Europe",
+  "area": 356163,
   "populacao": 83132799,
   "base195": true
  },
  {
   "iso": "AND",
+  "iso2": "AD",
   "nome": "Andorra",
   "continente": "Europe",
+  "area": 442,
   "populacao": 77142,
   "base195": true
  },
  {
   "iso": "AGO",
+  "iso2": "AO",
   "nome": "Angola",
   "continente": "Africa",
+  "area": 1249457,
   "populacao": 31825295,
   "base195": true
  },
  {
   "iso": "AIA",
+  "iso2": "AI",
   "nome": "Anguilla",
   "continente": "North America",
+  "area": 83,
   "populacao": 14731,
   "base195": false
  },
  {
   "iso": "ATA",
+  "iso2": "AQ",
   "nome": "Antártida",
   "continente": "Antarctica",
+  "area": 12256671,
   "populacao": 4490,
   "base195": false
  },
  {
   "iso": "ATG",
+  "iso2": "AG",
   "nome": "Antígua e Barbuda",
   "continente": "North America",
+  "area": 433,
   "populacao": 97118,
   "base195": true
  },
  {
   "iso": "SAU",
+  "iso2": "SA",
   "nome": "Arábia Saudita",
   "continente": "Asia",
+  "area": 1925841,
   "populacao": 34268528,
   "base195": true
  },
  {
   "iso": "DZA",
+  "iso2": "DZ",
   "nome": "Argélia",
   "continente": "Africa",
+  "area": 2322755,
   "populacao": 43053054,
   "base195": true
  },
  {
   "iso": "ARG",
+  "iso2": "AR",
   "nome": "Argentina",
   "continente": "South America",
+  "area": 2782678,
   "populacao": 44938712,
   "base195": true
  },
  {
   "iso": "ARM",
+  "iso2": "AM",
   "nome": "Arménia",
   "continente": "Asia",
+  "area": 29558,
   "populacao": 2957731,
   "base195": true
  },
  {
   "iso": "ABW",
+  "iso2": "AW",
   "nome": "Aruba",
   "continente": "North America",
+  "area": 155,
   "populacao": 106314,
   "base195": false
  },
  {
   "iso": "AUS",
+  "iso2": "AU",
   "nome": "Austrália",
   "continente": "Oceania",
+  "area": 7705990,
   "populacao": 25364307,
   "base195": true
  },
  {
   "iso": "AUT",
+  "iso2": "AT",
   "nome": "Áustria",
   "continente": "Europe",
+  "area": 83911,
   "populacao": 8877067,
   "base195": true
  },
  {
   "iso": "AZE",
+  "iso2": "AZ",
   "nome": "Azerbaijão",
   "continente": "Asia",
+  "area": 86404,
   "populacao": 10023318,
   "base195": true
  },
  {
   "iso": "BHS",
+  "iso2": "BS",
   "nome": "Bahamas",
   "continente": "North America",
+  "area": 12668,
   "populacao": 389482,
   "base195": true
  },
  {
   "iso": "BHR",
+  "iso2": "BH",
   "nome": "Bahrein",
   "continente": "Asia",
+  "area": 542,
   "populacao": 1641172,
   "base195": true
  },
  {
   "iso": "BGD",
+  "iso2": "BD",
   "nome": "Bangladesh",
   "continente": "Asia",
+  "area": 135650,
   "populacao": 163046161,
   "base195": true
  },
  {
   "iso": "BRB",
+  "iso2": "BB",
   "nome": "Barbados",
   "continente": "North America",
+  "area": 389,
   "populacao": 287025,
   "base195": true
  },
  {
   "iso": "BEL",
+  "iso2": "BE",
   "nome": "Bélgica",
   "continente": "Europe",
+  "area": 30631,
   "populacao": 11484055,
   "base195": true
  },
  {
   "iso": "BLZ",
+  "iso2": "BZ",
   "nome": "Belize",
   "continente": "North America",
+  "area": 22781,
   "populacao": 390353,
   "base195": true
  },
  {
   "iso": "BEN",
+  "iso2": "BJ",
   "nome": "Benim",
   "continente": "Africa",
+  "area": 116582,
   "populacao": 11801151,
   "base195": true
  },
  {
   "iso": "BMU",
+  "iso2": "BM",
   "nome": "Bermudas",
   "continente": "North America",
+  "area": 66,
   "populacao": 63918,
   "base195": false
  },
  {
   "iso": "BLR",
+  "iso2": "BY",
   "nome": "Bielorrússia",
   "continente": "Europe",
+  "area": 206693,
   "populacao": 9466856,
   "base195": true
  },
  {
   "iso": "BOL",
+  "iso2": "BO",
   "nome": "Bolívia",
   "continente": "South America",
+  "area": 1090269,
   "populacao": 11513100,
   "base195": true
  },
  {
   "iso": "BIH",
+  "iso2": "BA",
   "nome": "Bósnia e Herzegovina",
   "continente": "Europe",
+  "area": 51685,
   "populacao": 3301000,
   "base195": true
  },
  {
   "iso": "BWA",
+  "iso2": "BW",
   "nome": "Botsuana",
   "continente": "Africa",
+  "area": 580623,
   "populacao": 2303697,
   "base195": true
  },
  {
   "iso": "BRA",
+  "iso2": "BR",
   "nome": "Brasil",
   "continente": "South America",
+  "area": 8499361,
   "populacao": 211049527,
   "base195": true
  },
  {
   "iso": "BRN",
+  "iso2": "BN",
   "nome": "Brunei",
   "continente": "Asia",
+  "area": 5672,
   "populacao": 433285,
   "base195": true
  },
  {
   "iso": "BGR",
+  "iso2": "BG",
   "nome": "Bulgária",
   "continente": "Europe",
+  "area": 112419,
   "populacao": 6975761,
   "base195": true
  },
  {
   "iso": "BFA",
+  "iso2": "BF",
   "nome": "Burkina Faso",
   "continente": "Africa",
+  "area": 273684,
   "populacao": 20321378,
   "base195": true
  },
  {
   "iso": "BDI",
+  "iso2": "BI",
   "nome": "Burundi",
   "continente": "Africa",
+  "area": 27207,
   "populacao": 11530580,
   "base195": true
  },
  {
   "iso": "BTN",
+  "iso2": "BT",
   "nome": "Butão",
   "continente": "Asia",
+  "area": 39877,
   "populacao": 763092,
   "base195": true
  },
  {
   "iso": "CPV",
+  "iso2": "CV",
   "nome": "Cabo Verde",
   "continente": "Africa",
+  "area": 3585,
   "populacao": 549935,
   "base195": true
  },
  {
   "iso": "CMR",
+  "iso2": "CM",
   "nome": "Camarões",
   "continente": "Africa",
+  "area": 465882,
   "populacao": 25876380,
   "base195": true
  },
  {
   "iso": "KHM",
+  "iso2": "KH",
   "nome": "Camboja",
   "continente": "Asia",
+  "area": 181363,
   "populacao": 16486542,
   "base195": true
  },
  {
   "iso": "CAN",
+  "iso2": "CA",
   "nome": "Canadá",
   "continente": "North America",
+  "area": 9872085,
   "populacao": 37589262,
   "base195": true
  },
  {
   "iso": "QAT",
+  "iso2": "QA",
   "nome": "Catar",
   "continente": "Asia",
+  "area": 11074,
   "populacao": 2832067,
   "base195": true
  },
  {
   "iso": "KAZ",
+  "iso2": "KZ",
   "nome": "Cazaquistão",
   "continente": "Asia",
+  "area": 2712778,
   "populacao": 18513930,
   "base195": true
  },
  {
   "iso": "TCD",
+  "iso2": "TD",
   "nome": "Chade",
   "continente": "Africa",
+  "area": 1270988,
   "populacao": 15946876,
   "base195": true
  },
  {
   "iso": "CZE",
+  "iso2": "CZ",
   "nome": "Chéquia",
   "continente": "Europe",
+  "area": 78482,
   "populacao": 10669709,
   "base195": true
  },
  {
   "iso": "CHL",
+  "iso2": "CL",
   "nome": "Chile",
   "continente": "South America",
+  "area": 737448,
   "populacao": 18952038,
   "base195": true
  },
  {
   "iso": "CHN",
+  "iso2": "CN",
   "nome": "China",
   "continente": "Asia",
+  "area": 9371215,
   "populacao": 1397715000,
   "base195": true
  },
  {
   "iso": "CYP",
+  "iso2": "CY",
   "nome": "Chipre",
   "continente": "Asia",
+  "area": 5708,
   "populacao": 1198575,
   "base195": true
  },
  {
   "iso": "BLM",
+  "iso2": "BL",
   "nome": "Coletividade de São Bartolomeu",
   "continente": "North America",
+  "area": 25,
   "populacao": 9961,
   "base195": false
  },
  {
   "iso": "COL",
+  "iso2": "CO",
   "nome": "Colômbia",
   "continente": "South America",
+  "area": 1139431,
   "populacao": 50339443,
   "base195": true
  },
  {
   "iso": "COM",
+  "iso2": "KM",
   "nome": "Comores",
   "continente": "Africa",
+  "area": 1586,
   "populacao": 850886,
   "base195": true
  },
  {
   "iso": "PRK",
+  "iso2": "KP",
   "nome": "Coreia do Norte",
   "continente": "Asia",
+  "area": 122494,
   "populacao": 25666161,
   "base195": true
  },
  {
   "iso": "KOR",
+  "iso2": "KR",
   "nome": "Coreia do Sul",
   "continente": "Asia",
+  "area": 97150,
   "populacao": 51709098,
   "base195": true
  },
  {
   "iso": "CIV",
+  "iso2": "CI",
   "nome": "Costa do Marfim",
   "continente": "Africa",
+  "area": 322297,
   "populacao": 25716544,
   "base195": true
  },
  {
   "iso": "CRI",
+  "iso2": "CR",
   "nome": "Costa Rica",
   "continente": "North America",
+  "area": 51513,
   "populacao": 5047561,
   "base195": true
  },
  {
   "iso": "HRV",
+  "iso2": "HR",
   "nome": "Croácia",
   "continente": "Europe",
+  "area": 54422,
   "populacao": 4067500,
   "base195": true
  },
  {
   "iso": "CUB",
+  "iso2": "CU",
   "nome": "Cuba",
   "continente": "North America",
+  "area": 109296,
   "populacao": 11333483,
   "base195": true
  },
  {
   "iso": "CUW",
+  "iso2": "CW",
   "nome": "Curaçao",
   "continente": "North America",
+  "area": 430,
   "populacao": 157538,
   "base195": false
  },
  {
   "iso": "DNK",
+  "iso2": "DK",
   "nome": "Dinamarca",
   "continente": "Europe",
+  "area": 42417,
   "populacao": 5818553,
   "base195": true
  },
  {
   "iso": "DJI",
+  "iso2": "DJ",
   "nome": "Djibouti",
   "continente": "Africa",
+  "area": 21704,
   "populacao": 973560,
   "base195": true
  },
  {
   "iso": "DMA",
+  "iso2": "DM",
   "nome": "Dominica",
   "continente": "North America",
+  "area": 698,
   "populacao": 71808,
   "base195": true
  },
  {
   "iso": "EGY",
+  "iso2": "EG",
   "nome": "Egito",
   "continente": "Africa",
+  "area": 1003584,
   "populacao": 100388073,
   "base195": true
  },
  {
   "iso": "SLV",
+  "iso2": "SV",
   "nome": "El Salvador",
   "continente": "North America",
+  "area": 20392,
   "populacao": 6453553,
   "base195": true
  },
  {
   "iso": "ARE",
+  "iso2": "AE",
   "nome": "Emirados Árabes Unidos",
   "continente": "Asia",
+  "area": 71276,
   "populacao": 9770529,
   "base195": true
  },
  {
   "iso": "ECU",
+  "iso2": "EC",
   "nome": "Equador",
   "continente": "South America",
+  "area": 255667,
   "populacao": 17373662,
   "base195": true
  },
  {
   "iso": "ERI",
+  "iso2": "ER",
   "nome": "Eritreia",
   "continente": "Africa",
+  "area": 123679,
   "populacao": 6081196,
   "base195": true
  },
  {
   "iso": "SVK",
+  "iso2": "SK",
   "nome": "Eslováquia",
   "continente": "Europe",
+  "area": 48340,
   "populacao": 5454073,
   "base195": true
  },
  {
   "iso": "SVN",
+  "iso2": "SI",
   "nome": "Eslovénia",
   "continente": "Europe",
+  "area": 20194,
   "populacao": 2087946,
   "base195": true
  },
  {
   "iso": "ESP",
+  "iso2": "ES",
   "nome": "Espanha",
   "continente": "Europe",
+  "area": 506174,
   "populacao": 47076781,
   "base195": true
  },
  {
   "iso": "SWZ",
+  "iso2": "SZ",
   "nome": "Essuatíni",
   "continente": "Africa",
+  "area": 16992,
   "populacao": 1148130,
   "base195": true
  },
  {
   "iso": "USA",
+  "iso2": "US",
   "nome": "Estados Unidos",
   "continente": "North America",
+  "area": 9439416,
   "populacao": 328239523,
   "base195": true
  },
  {
   "iso": "EST",
+  "iso2": "EE",
   "nome": "Estónia",
   "continente": "Europe",
+  "area": 45452,
   "populacao": 1326590,
   "base195": true
  },
  {
   "iso": "ETH",
+  "iso2": "ET",
   "nome": "Etiópia",
   "continente": "Africa",
+  "area": 1131785,
   "populacao": 112078730,
   "base195": true
  },
  {
   "iso": "FJI",
+  "iso2": "FJ",
   "nome": "Fiji",
   "continente": "Oceania",
+  "area": 18407,
   "populacao": 889953,
   "base195": true
  },
  {
   "iso": "PHL",
+  "iso2": "PH",
   "nome": "Filipinas",
   "continente": "Asia",
+  "area": 290305,
   "populacao": 108116615,
   "base195": true
  },
  {
   "iso": "FIN",
+  "iso2": "FI",
   "nome": "Finlândia",
   "continente": "Europe",
+  "area": 330494,
   "populacao": 5520314,
   "base195": true
  },
  {
   "iso": "FRA",
+  "iso2": "FR",
   "nome": "França",
   "continente": "Europe",
+  "area": 635045,
   "populacao": 67059887,
   "base195": true
  },
  {
   "iso": "GAB",
+  "iso2": "GA",
   "nome": "Gabão",
   "continente": "Africa",
+  "area": 260662,
   "populacao": 2172579,
   "base195": true
  },
  {
   "iso": "GMB",
+  "iso2": "GM",
   "nome": "Gâmbia",
   "continente": "Africa",
+  "area": 10314,
   "populacao": 2347706,
   "base195": true
  },
  {
   "iso": "GHA",
+  "iso2": "GH",
   "nome": "Gana",
   "continente": "Africa",
+  "area": 239566,
   "populacao": 30417856,
   "base195": true
  },
  {
   "iso": "GEO",
+  "iso2": "GE",
   "nome": "Geórgia",
   "continente": "Asia",
+  "area": 69305,
   "populacao": 3720382,
   "base195": true
  },
  {
   "iso": "KAS",
+  "iso2": null,
   "nome": "Glaciar de Siachen",
   "continente": "Asia",
+  "area": 2118,
   "populacao": 6000,
   "base195": false
  },
  {
   "iso": "GRD",
+  "iso2": "GD",
   "nome": "Granada",
   "continente": "North America",
+  "area": 286,
   "populacao": 112003,
   "base195": true
  },
  {
   "iso": "GRC",
+  "iso2": "GR",
   "nome": "Grécia",
   "continente": "Europe",
+  "area": 130167,
   "populacao": 10716322,
   "base195": true
  },
  {
   "iso": "GRL",
+  "iso2": "GL",
   "nome": "Groenlândia",
   "continente": "North America",
+  "area": 2154808,
   "populacao": 56225,
   "base195": false
  },
  {
   "iso": "GUM",
+  "iso2": "GU",
   "nome": "Guam",
   "continente": "Oceania",
+  "area": 482,
   "populacao": 167294,
   "base195": false
  },
  {
   "iso": "GTM",
+  "iso2": "GT",
   "nome": "Guatemala",
   "continente": "North America",
+  "area": 108481,
   "populacao": 16604026,
   "base195": true
  },
  {
   "iso": "GGY",
+  "iso2": "GG",
   "nome": "Guernsey",
   "continente": "Europe",
+  "area": 48,
   "populacao": 62792,
   "base195": false
  },
  {
   "iso": "GUY",
+  "iso2": "GY",
   "nome": "Guiana",
   "continente": "South America",
+  "area": 211947,
   "populacao": 782766,
   "base195": true
  },
  {
   "iso": "GIN",
+  "iso2": "GN",
   "nome": "Guiné",
   "continente": "Africa",
+  "area": 244926,
   "populacao": 12771246,
   "base195": true
  },
  {
   "iso": "GNQ",
+  "iso2": "GQ",
   "nome": "Guiné Equatorial",
   "continente": "Africa",
+  "area": 26644,
   "populacao": 1355986,
   "base195": true
  },
  {
   "iso": "GNB",
+  "iso2": "GW",
   "nome": "Guiné-Bissau",
   "continente": "Africa",
+  "area": 32056,
   "populacao": 1920922,
   "base195": true
  },
  {
   "iso": "HTI",
+  "iso2": "HT",
   "nome": "Haiti",
   "continente": "North America",
+  "area": 26805,
   "populacao": 11263077,
   "base195": true
  },
  {
   "iso": "HND",
+  "iso2": "HN",
   "nome": "Honduras",
   "continente": "North America",
+  "area": 113514,
   "populacao": 9746117,
   "base195": true
  },
  {
   "iso": "HKG",
+  "iso2": "HK",
   "nome": "Hong Kong",
   "continente": "Asia",
+  "area": 1029,
   "populacao": 7507400,
   "base195": false
  },
  {
   "iso": "HUN",
+  "iso2": "HU",
   "nome": "Hungria",
   "continente": "Europe",
+  "area": 92959,
   "populacao": 9769949,
   "base195": true
  },
  {
   "iso": "YEM",
+  "iso2": "YE",
   "nome": "Iémen",
   "continente": "Asia",
+  "area": 454138,
   "populacao": 29161922,
   "base195": true
  },
  {
   "iso": "IMN",
+  "iso2": "IM",
   "nome": "Ilha de Man",
   "continente": "Europe",
+  "area": 557,
   "populacao": 84584,
   "base195": false
  },
  {
   "iso": "HMD",
+  "iso2": "HM",
   "nome": "Ilha Heard e Ilhas McDonald",
   "continente": "Africa",
+  "area": 419,
   "populacao": 0,
   "base195": false
  },
  {
   "iso": "NFK",
+  "iso2": "NF",
   "nome": "Ilha Norfolk",
   "continente": "Oceania",
+  "area": 41,
   "populacao": 2169,
   "base195": false
  },
  {
   "iso": "ATC",
+  "iso2": "AU",
   "nome": "Ilhas Ashmore e Cartier",
   "continente": "Oceania",
+  "area": 3,
   "populacao": 0,
   "base195": false
  },
  {
   "iso": "CYM",
+  "iso2": "KY",
   "nome": "Ilhas Caimão",
   "continente": "North America",
+  "area": 301,
   "populacao": 64948,
   "base195": false
  },
  {
   "iso": "COK",
+  "iso2": "CK",
   "nome": "Ilhas Cook",
   "continente": "Oceania",
+  "area": 61,
   "populacao": 17459,
   "base195": false
  },
  {
   "iso": "FRO",
+  "iso2": "FO",
   "nome": "Ilhas Feroe",
   "continente": "Europe",
+  "area": 1036,
   "populacao": 48678,
   "base195": false
  },
  {
   "iso": "SGS",
+  "iso2": "GS",
   "nome": "Ilhas Geórgia do Sul e Sandwich do Sul",
   "continente": "North America",
+  "area": 3668,
   "populacao": 30,
   "base195": false
  },
  {
   "iso": "FLK",
+  "iso2": "FK",
   "nome": "Ilhas Malvinas",
   "continente": "South America",
+  "area": 11386,
   "populacao": 3398,
   "base195": false
  },
  {
   "iso": "MNP",
+  "iso2": "MP",
   "nome": "Ilhas Marianas do Norte",
   "continente": "Oceania",
+  "area": 394,
   "populacao": 57216,
   "base195": false
  },
  {
   "iso": "MHL",
+  "iso2": "MH",
   "nome": "Ilhas Marshall",
   "continente": "Oceania",
+  "area": 237,
   "populacao": 58791,
   "base195": true
  },
  {
   "iso": "PCN",
+  "iso2": "PN",
   "nome": "Ilhas Pitcairn",
   "continente": "Oceania",
+  "area": 39,
   "populacao": 54,
   "base195": false
  },
  {
   "iso": "SLB",
+  "iso2": "SB",
   "nome": "Ilhas Salomão",
   "continente": "Oceania",
+  "area": 25740,
   "populacao": 669823,
   "base195": true
  },
  {
   "iso": "VIR",
+  "iso2": "VI",
   "nome": "Ilhas Virgens Americanas",
   "continente": "North America",
+  "area": 316,
   "populacao": 106631,
   "base195": false
  },
  {
   "iso": "VGB",
+  "iso2": "VG",
   "nome": "Ilhas Virgens Britânicas",
   "continente": "North America",
+  "area": 135,
   "populacao": 30030,
   "base195": false
  },
  {
   "iso": "IND",
+  "iso2": "IN",
   "nome": "Índia",
   "continente": "Asia",
+  "area": 3155830,
   "populacao": 1366417754,
   "base195": true
  },
  {
   "iso": "IDN",
+  "iso2": "ID",
   "nome": "Indonésia",
   "continente": "Asia",
+  "area": 1872160,
   "populacao": 270625568,
   "base195": true
  },
  {
   "iso": "IRN",
+  "iso2": "IR",
   "nome": "Irão",
   "continente": "Asia",
+  "area": 1622819,
   "populacao": 82913906,
   "base195": true
  },
  {
   "iso": "IRQ",
+  "iso2": "IQ",
   "nome": "Iraque",
   "continente": "Asia",
+  "area": 437457,
   "populacao": 39309783,
   "base195": true
  },
  {
   "iso": "ISL",
+  "iso2": "IS",
   "nome": "Islândia",
   "continente": "Europe",
+  "area": 101161,
   "populacao": 361313,
   "base195": true
  },
  {
   "iso": "ISR",
+  "iso2": "IL",
   "nome": "Israel",
   "continente": "Asia",
+  "area": 22050,
   "populacao": 9053300,
   "base195": true
  },
  {
   "iso": "ITA",
+  "iso2": "IT",
   "nome": "Itália",
   "continente": "Europe",
+  "area": 300288,
   "populacao": 60297396,
   "base195": true
  },
  {
   "iso": "JAM",
+  "iso2": "JM",
   "nome": "Jamaica",
   "continente": "North America",
+  "area": 10932,
   "populacao": 2948279,
   "base195": true
  },
  {
   "iso": "JPN",
+  "iso2": "JP",
   "nome": "Japão",
   "continente": "Asia",
+  "area": 370099,
   "populacao": 126264931,
   "base195": true
  },
  {
   "iso": "JEY",
+  "iso2": "JE",
   "nome": "Jersey",
   "continente": "Europe",
+  "area": 126,
   "populacao": 107800,
   "base195": false
  },
  {
   "iso": "JOR",
+  "iso2": "JO",
   "nome": "Jordânia",
   "continente": "Asia",
+  "area": 88859,
   "populacao": 10101694,
   "base195": true
  },
  {
   "iso": "KIR",
+  "iso2": "KI",
   "nome": "Kiribati",
   "continente": "Oceania",
+  "area": 938,
   "populacao": 117606,
   "base195": true
  },
  {
   "iso": "KOS",
+  "iso2": "XK",
   "nome": "Kosovo",
   "continente": "Europe",
+  "area": 10912,
   "populacao": 1794248,
   "base195": false
  },
  {
   "iso": "KWT",
+  "iso2": "KW",
   "nome": "Kuwait",
   "continente": "Asia",
+  "area": 17329,
   "populacao": 4207083,
   "base195": true
  },
  {
   "iso": "LAO",
+  "iso2": "LA",
   "nome": "Laos",
   "continente": "Asia",
+  "area": 228945,
   "populacao": 7169455,
   "base195": true
  },
  {
   "iso": "LSO",
+  "iso2": "LS",
   "nome": "Lesoto",
   "continente": "Africa",
+  "area": 30028,
   "populacao": 2125268,
   "base195": true
  },
  {
   "iso": "LVA",
+  "iso2": "LV",
   "nome": "Letónia",
   "continente": "Europe",
+  "area": 64260,
   "populacao": 1912789,
   "base195": true
  },
  {
   "iso": "LBN",
+  "iso2": "LB",
   "nome": "Líbano",
   "continente": "Asia",
+  "area": 10011,
   "populacao": 6855713,
   "base195": true
  },
  {
   "iso": "LBR",
+  "iso2": "LR",
   "nome": "Libéria",
   "continente": "Africa",
+  "area": 95667,
   "populacao": 4937374,
   "base195": true
  },
  {
   "iso": "LBY",
+  "iso2": "LY",
   "nome": "Líbia",
   "continente": "Africa",
+  "area": 1626511,
   "populacao": 6777452,
   "base195": true
  },
  {
   "iso": "LIE",
+  "iso2": "LI",
   "nome": "Liechtenstein",
   "continente": "Europe",
+  "area": 138,
   "populacao": 38019,
   "base195": true
  },
  {
   "iso": "LTU",
+  "iso2": "LT",
   "nome": "Lituânia",
   "continente": "Europe",
+  "area": 64518,
   "populacao": 2786844,
   "base195": true
  },
  {
   "iso": "LUX",
+  "iso2": "LU",
   "nome": "Luxemburgo",
   "continente": "Europe",
+  "area": 2612,
   "populacao": 619896,
   "base195": true
  },
  {
   "iso": "MAC",
+  "iso2": "MO",
   "nome": "Macau",
   "continente": "Asia",
+  "area": 23,
   "populacao": 640445,
   "base195": false
  },
  {
   "iso": "MKD",
+  "iso2": "MK",
   "nome": "Macedónia do Norte",
   "continente": "Europe",
+  "area": 25364,
   "populacao": 2083459,
   "base195": true
  },
  {
   "iso": "MDG",
+  "iso2": "MG",
   "nome": "Madagáscar",
   "continente": "Africa",
+  "area": 594597,
   "populacao": 26969307,
   "base195": true
  },
  {
   "iso": "MYS",
+  "iso2": "MY",
   "nome": "Malásia",
   "continente": "Asia",
+  "area": 327644,
   "populacao": 31949777,
   "base195": true
  },
  {
   "iso": "MWI",
+  "iso2": "MW",
   "nome": "Malawi",
   "continente": "Africa",
+  "area": 119795,
   "populacao": 18628747,
   "base195": true
  },
  {
   "iso": "MDV",
+  "iso2": "MV",
   "nome": "Maldivas",
   "continente": "Asia",
+  "area": 66,
   "populacao": 530953,
   "base195": true
  },
  {
   "iso": "MLI",
+  "iso2": "ML",
   "nome": "Mali",
   "continente": "Africa",
+  "area": 1258205,
   "populacao": 19658031,
   "base195": true
  },
  {
   "iso": "MLT",
+  "iso2": "MT",
   "nome": "Malta",
   "continente": "Europe",
+  "area": 274,
   "populacao": 502653,
   "base195": true
  },
  {
   "iso": "MAR",
+  "iso2": "MA",
   "nome": "Marrocos",
   "continente": "Africa",
+  "area": 582388,
   "populacao": 36471769,
   "base195": true
  },
  {
   "iso": "MUS",
+  "iso2": "MU",
   "nome": "Maurícia",
   "continente": "Africa",
+  "area": 1879,
   "populacao": 1265711,
   "base195": true
  },
  {
   "iso": "MRT",
+  "iso2": "MR",
   "nome": "Mauritânia",
   "continente": "Africa",
+  "area": 1038343,
   "populacao": 4525696,
   "base195": true
  },
  {
   "iso": "MEX",
+  "iso2": "MX",
   "nome": "México",
   "continente": "North America",
+  "area": 1962277,
   "populacao": 127575529,
   "base195": true
  },
  {
   "iso": "FSM",
+  "iso2": "FM",
   "nome": "Micronésia",
   "continente": "Oceania",
+  "area": 524,
   "populacao": 113815,
   "base195": true
  },
  {
   "iso": "MOZ",
+  "iso2": "MZ",
   "nome": "Moçambique",
   "continente": "Africa",
+  "area": 790668,
   "populacao": 30366036,
   "base195": true
  },
  {
   "iso": "MDA",
+  "iso2": "MD",
   "nome": "Moldávia",
   "continente": "Europe",
+  "area": 33117,
   "populacao": 2657637,
   "base195": true
  },
  {
   "iso": "MCO",
+  "iso2": "MC",
   "nome": "Mónaco",
   "continente": "Europe",
+  "area": 12,
   "populacao": 38964,
   "base195": true
  },
  {
   "iso": "MNG",
+  "iso2": "MN",
   "nome": "Mongólia",
   "continente": "Asia",
+  "area": 1560411,
   "populacao": 3225167,
   "base195": true
  },
  {
   "iso": "MNE",
+  "iso2": "ME",
   "nome": "Montenegro",
   "continente": "Europe",
+  "area": 13667,
   "populacao": 622137,
   "base195": true
  },
  {
   "iso": "MSR",
+  "iso2": "MS",
   "nome": "Montserrat",
   "continente": "North America",
+  "area": 80,
   "populacao": 4649,
   "base195": false
  },
  {
   "iso": "MMR",
+  "iso2": "MM",
   "nome": "Myanmar",
   "continente": "Asia",
+  "area": 662766,
   "populacao": 54045420,
   "base195": true
  },
  {
   "iso": "NAM",
+  "iso2": "NA",
   "nome": "Namíbia",
   "continente": "Africa",
+  "area": 824633,
   "populacao": 2494530,
   "base195": true
  },
  {
   "iso": "NRU",
+  "iso2": "NR",
   "nome": "Nauru",
   "continente": "Oceania",
+  "area": 28,
   "populacao": 12581,
   "base195": true
  },
  {
   "iso": "NPL",
+  "iso2": "NP",
   "nome": "Nepal",
   "continente": "Asia",
+  "area": 147194,
   "populacao": 28608710,
   "base195": true
  },
  {
   "iso": "NIC",
+  "iso2": "NI",
   "nome": "Nicarágua",
   "continente": "North America",
+  "area": 129244,
   "populacao": 6545502,
   "base195": true
  },
  {
   "iso": "NER",
+  "iso2": "NE",
   "nome": "Níger",
   "continente": "Africa",
+  "area": 1185044,
   "populacao": 23310715,
   "base195": true
  },
  {
   "iso": "NGA",
+  "iso2": "NG",
   "nome": "Nigéria",
   "continente": "Africa",
+  "area": 911553,
   "populacao": 200963599,
   "base195": true
  },
  {
   "iso": "NIU",
+  "iso2": "NU",
   "nome": "Niue",
   "continente": "Oceania",
+  "area": 197,
   "populacao": 1620,
   "base195": false
  },
  {
   "iso": "NOR",
+  "iso2": "NO",
   "nome": "Noruega",
   "continente": "Europe",
+  "area": 384251,
   "populacao": 5347896,
   "base195": true
  },
  {
   "iso": "NCL",
+  "iso2": "NC",
   "nome": "Nova Caledónia",
   "continente": "Oceania",
+  "area": 18667,
   "populacao": 287800,
   "base195": false
  },
  {
   "iso": "NZL",
+  "iso2": "NZ",
   "nome": "Nova Zelândia",
   "continente": "Oceania",
+  "area": 266855,
   "populacao": 4917000,
   "base195": true
  },
  {
   "iso": "OMN",
+  "iso2": "OM",
   "nome": "Omã",
   "continente": "Asia",
+  "area": 312072,
   "populacao": 4974986,
   "base195": true
  },
  {
   "iso": "NLD",
+  "iso2": "NL",
   "nome": "Países Baixos",
   "continente": "Europe",
+  "area": 37132,
   "populacao": 17332850,
   "base195": true
  },
  {
   "iso": "PLW",
+  "iso2": "PW",
   "nome": "Palau",
   "continente": "Oceania",
+  "area": 341,
   "populacao": 18008,
   "base195": true
  },
  {
   "iso": "PSE",
+  "iso2": "PS",
   "nome": "Palestina",
   "continente": "Asia",
+  "area": 6333,
   "populacao": 4685306,
   "base195": true
  },
  {
   "iso": "PAN",
+  "iso2": "PA",
   "nome": "Panamá",
   "continente": "North America",
+  "area": 74245,
   "populacao": 4246439,
   "base195": true
  },
  {
   "iso": "PNG",
+  "iso2": "PG",
   "nome": "Papua-Nova Guiné",
   "continente": "Oceania",
+  "area": 464292,
   "populacao": 8776109,
   "base195": true
  },
  {
   "iso": "PAK",
+  "iso2": "PK",
   "nome": "Paquistão",
   "continente": "Asia",
+  "area": 873773,
   "populacao": 216565318,
   "base195": true
  },
  {
   "iso": "PRY",
+  "iso2": "PY",
   "nome": "Paraguai",
   "continente": "South America",
+  "area": 400905,
   "populacao": 7044636,
   "base195": true
  },
  {
   "iso": "PER",
+  "iso2": "PE",
   "nome": "Peru",
   "continente": "South America",
+  "area": 1296283,
   "populacao": 32510453,
   "base195": true
  },
  {
   "iso": "PYF",
+  "iso2": "PF",
   "nome": "Polinésia Francesa",
   "continente": "Oceania",
+  "area": 2615,
   "populacao": 279287,
   "base195": false
  },
  {
   "iso": "POL",
+  "iso2": "PL",
   "nome": "Polónia",
   "continente": "Europe",
+  "area": 312544,
   "populacao": 37970874,
   "base195": true
  },
  {
   "iso": "PRI",
+  "iso2": "PR",
   "nome": "Porto Rico",
   "continente": "North America",
+  "area": 8943,
   "populacao": 3193694,
   "base195": false
  },
  {
   "iso": "PRT",
+  "iso2": "PT",
   "nome": "Portugal",
   "continente": "Europe",
+  "area": 90758,
   "populacao": 10269417,
   "base195": true
  },
  {
   "iso": "KEN",
+  "iso2": "KE",
   "nome": "Quénia",
   "continente": "Africa",
+  "area": 594835,
   "populacao": 52573973,
   "base195": true
  },
  {
   "iso": "KGZ",
+  "iso2": "KG",
   "nome": "Quirguistão",
   "continente": "Asia",
+  "area": 198650,
   "populacao": 6456900,
   "base195": true
  },
  {
   "iso": "GBR",
+  "iso2": "GB",
   "nome": "Reino Unido",
   "continente": "Europe",
+  "area": 239611,
   "populacao": 66834405,
   "base195": true
  },
  {
   "iso": "CAF",
+  "iso2": "CF",
   "nome": "República Centro-Africana",
   "continente": "Africa",
+  "area": 620984,
   "populacao": 4745185,
   "base195": true
  },
  {
   "iso": "IRL",
+  "iso2": "IE",
   "nome": "República da Irlanda",
   "continente": "Europe",
+  "area": 68700,
   "populacao": 4941444,
   "base195": true
  },
  {
   "iso": "COD",
+  "iso2": "CD",
   "nome": "República Democrática do Congo",
   "continente": "Africa",
+  "area": 2334626,
   "populacao": 86790567,
   "base195": true
  },
  {
   "iso": "COG",
+  "iso2": "CG",
   "nome": "República do Congo",
   "continente": "Africa",
+  "area": 346876,
   "populacao": 5380508,
   "base195": true
  },
  {
   "iso": "DOM",
+  "iso2": "DO",
   "nome": "República Dominicana",
   "continente": "North America",
+  "area": 48589,
   "populacao": 10738958,
   "base195": true
  },
  {
   "iso": "CYN",
+  "iso2": null,
   "nome": "República Turca do Chipre do Norte",
   "continente": "Asia",
+  "area": 3472,
   "populacao": 326000,
   "base195": false
  },
  {
   "iso": "ROU",
+  "iso2": "RO",
   "nome": "Roménia",
   "continente": "Europe",
+  "area": 235772,
   "populacao": 19356544,
   "base195": true
  },
  {
   "iso": "RWA",
+  "iso2": "RW",
   "nome": "Ruanda",
   "continente": "Africa",
+  "area": 25386,
   "populacao": 12626950,
   "base195": true
  },
  {
   "iso": "RUS",
+  "iso2": "RU",
   "nome": "Rússia",
   "continente": "Europe",
+  "area": 16879675,
   "populacao": 144373535,
   "base195": true
  },
  {
   "iso": "SPM",
+  "iso2": "PM",
   "nome": "Saint-Pierre e Miquelon",
   "continente": "North America",
+  "area": 205,
   "populacao": 5997,
   "base195": false
  },
  {
   "iso": "WSM",
+  "iso2": "WS",
   "nome": "Samoa",
   "continente": "Oceania",
+  "area": 2702,
   "populacao": 197097,
   "base195": true
  },
  {
   "iso": "ASM",
+  "iso2": "AS",
   "nome": "Samoa Americana",
   "continente": "Oceania",
+  "area": 120,
   "populacao": 55312,
   "base195": false
  },
  {
   "iso": "SMR",
+  "iso2": "SM",
   "nome": "San Marino",
   "continente": "Europe",
+  "area": 68,
   "populacao": 33860,
   "base195": true
  },
  {
   "iso": "SHN",
+  "iso2": "SH",
   "nome": "Santa Helena",
   "continente": "Africa",
+  "area": 186,
   "populacao": 4534,
   "base195": false
  },
  {
   "iso": "LCA",
+  "iso2": "LC",
   "nome": "Santa Lúcia",
   "continente": "North America",
+  "area": 551,
   "populacao": 182790,
   "base195": true
  },
  {
   "iso": "KNA",
+  "iso2": "KN",
   "nome": "São Cristóvão e Nevis",
   "continente": "North America",
+  "area": 233,
   "populacao": 52834,
   "base195": true
  },
  {
   "iso": "MAF",
+  "iso2": "MF",
   "nome": "São Martinho",
   "continente": "North America",
+  "area": 49,
   "populacao": 38002,
   "base195": false
  },
  {
   "iso": "SXM",
+  "iso2": "SX",
   "nome": "São Martinho",
   "continente": "North America",
+  "area": 42,
   "populacao": 40733,
   "base195": false
  },
  {
   "iso": "STP",
+  "iso2": "ST",
   "nome": "São Tomé e Príncipe",
   "continente": "Africa",
+  "area": 986,
   "populacao": 215056,
   "base195": true
  },
  {
   "iso": "VCT",
+  "iso2": "VC",
   "nome": "São Vicente e Granadinas",
   "continente": "North America",
+  "area": 311,
   "populacao": 110589,
   "base195": true
  },
  {
   "iso": "ESH",
+  "iso2": "EH",
   "nome": "Sara Ocidental",
   "continente": "Africa",
+  "area": 90794,
   "populacao": 603253,
   "base195": false
  },
  {
   "iso": "SEN",
+  "iso2": "SN",
   "nome": "Senegal",
   "continente": "Africa",
+  "area": 197327,
   "populacao": 16296364,
   "base195": true
  },
  {
   "iso": "SLE",
+  "iso2": "SL",
   "nome": "Serra Leoa",
   "continente": "Africa",
+  "area": 71876,
   "populacao": 7813215,
   "base195": true
  },
  {
   "iso": "SRB",
+  "iso2": "RS",
   "nome": "Sérvia",
   "continente": "Europe",
+  "area": 77490,
   "populacao": 6944975,
   "base195": true
  },
  {
   "iso": "SYC",
+  "iso2": "SC",
   "nome": "Seychelles",
   "continente": "Africa",
+  "area": 174,
   "populacao": 97625,
   "base195": true
  },
  {
   "iso": "SGP",
+  "iso2": "SG",
   "nome": "Singapura",
   "continente": "Asia",
+  "area": 485,
   "populacao": 5703569,
   "base195": true
  },
  {
   "iso": "SYR",
+  "iso2": "SY",
   "nome": "Síria",
   "continente": "Asia",
+  "area": 185974,
   "populacao": 17070135,
   "base195": true
  },
  {
   "iso": "SOM",
+  "iso2": "SO",
   "nome": "Somália",
   "continente": "Africa",
+  "area": 473607,
   "populacao": 10192317.3,
   "base195": true
  },
  {
   "iso": "SOL",
+  "iso2": null,
   "nome": "Somalilândia",
   "continente": "Africa",
+  "area": 168492,
   "populacao": 5096159,
   "base195": false
  },
  {
   "iso": "LKA",
+  "iso2": "LK",
   "nome": "Sri Lanka",
   "continente": "Asia",
+  "area": 66043,
   "populacao": 21803000,
   "base195": true
  },
  {
   "iso": "SDN",
+  "iso2": "SD",
   "nome": "Sudão",
   "continente": "Africa",
+  "area": 1863052,
   "populacao": 42813238,
   "base195": true
  },
  {
   "iso": "SSD",
+  "iso2": "SS",
   "nome": "Sudão do Sul",
   "continente": "Africa",
+  "area": 623965,
   "populacao": 11062113,
   "base195": true
  },
  {
   "iso": "SWE",
+  "iso2": "SE",
   "nome": "Suécia",
   "continente": "Europe",
+  "area": 442977,
   "populacao": 10285453,
   "base195": true
  },
  {
   "iso": "CHE",
+  "iso2": "CH",
   "nome": "Suíça",
   "continente": "Europe",
+  "area": 41207,
   "populacao": 8574832,
   "base195": true
  },
  {
   "iso": "SUR",
+  "iso2": "SR",
   "nome": "Suriname",
   "continente": "South America",
+  "area": 145574,
   "populacao": 581363,
   "base195": true
  },
  {
   "iso": "THA",
+  "iso2": "TH",
   "nome": "Tailândia",
   "continente": "Asia",
+  "area": 515729,
   "populacao": 69625582,
   "base195": true
  },
  {
   "iso": "TWN",
+  "iso2": "CN-TW",
   "nome": "Taiwan",
   "continente": "Asia",
+  "area": 35992,
   "populacao": 23568378,
   "base195": false
  },
  {
   "iso": "TJK",
+  "iso2": "TJ",
   "nome": "Tajiquistão",
   "continente": "Asia",
+  "area": 142294,
   "populacao": 9321018,
   "base195": true
  },
  {
   "iso": "TZA",
+  "iso2": "TZ",
   "nome": "Tanzânia",
   "continente": "Africa",
+  "area": 945786,
   "populacao": 58005463,
   "base195": true
  },
  {
   "iso": "ATF",
+  "iso2": "TF",
   "nome": "Terras Austrais e Antárticas Francesas",
   "continente": "Africa",
+  "area": 6972,
   "populacao": 140,
   "base195": false
  },
  {
   "iso": "IOT",
+  "iso2": "IO",
   "nome": "Território Britânico do Oceano Índico",
   "continente": "Africa",
+  "area": 132,
   "populacao": 3000,
   "base195": false
  },
  {
   "iso": "IOA",
+  "iso2": "AU",
   "nome": "Territórios australianos do Oceano Índico",
   "continente": "Asia",
+  "area": 144,
   "populacao": 2387,
   "base195": false
  },
  {
   "iso": "TLS",
+  "iso2": "TL",
   "nome": "Timor-Leste",
   "continente": "Asia",
+  "area": 15021,
   "populacao": 1293119,
   "base195": true
  },
  {
   "iso": "TGO",
+  "iso2": "TG",
   "nome": "Togo",
   "continente": "Africa",
+  "area": 57139,
   "populacao": 8082366,
   "base195": true
  },
  {
   "iso": "TON",
+  "iso2": "TO",
   "nome": "Tonga",
   "continente": "Oceania",
+  "area": 432,
   "populacao": 104494,
   "base195": true
  },
  {
   "iso": "TTO",
+  "iso2": "TT",
   "nome": "Trinidad e Tobago",
   "continente": "North America",
+  "area": 5102,
   "populacao": 1394973,
   "base195": true
  },
  {
   "iso": "TUN",
+  "iso2": "TN",
   "nome": "Tunísia",
   "continente": "Africa",
+  "area": 156658,
   "populacao": 11694719,
   "base195": true
  },
  {
   "iso": "TCA",
+  "iso2": "TC",
   "nome": "Turks e Caicos",
   "continente": "North America",
+  "area": 330,
   "populacao": 38191,
   "base195": false
  },
  {
   "iso": "TKM",
+  "iso2": "TM",
   "nome": "Turquemenistão",
   "continente": "Asia",
+  "area": 470628,
   "populacao": 5942089,
   "base195": true
  },
  {
   "iso": "TUR",
+  "iso2": "TR",
   "nome": "Turquia",
   "continente": "Asia",
+  "area": 779809,
   "populacao": 83429615,
   "base195": true
  },
  {
   "iso": "TUV",
+  "iso2": "TV",
   "nome": "Tuvalu",
   "continente": "Oceania",
+  "area": 10,
   "populacao": 11646,
   "base195": true
  },
  {
   "iso": "UKR",
+  "iso2": "UA",
   "nome": "Ucrânia",
   "continente": "Europe",
+  "area": 570157,
   "populacao": 44385155,
   "base195": true
  },
  {
   "iso": "UGA",
+  "iso2": "UG",
   "nome": "Uganda",
   "continente": "Africa",
+  "area": 242555,
   "populacao": 44269594,
   "base195": true
  },
  {
   "iso": "URY",
+  "iso2": "UY",
   "nome": "Uruguai",
   "continente": "South America",
+  "area": 177561,
   "populacao": 3461734,
   "base195": true
  },
  {
   "iso": "UZB",
+  "iso2": "UZ",
   "nome": "Uzbequistão",
   "continente": "Asia",
+  "area": 447371,
   "populacao": 33580650,
   "base195": true
  },
  {
   "iso": "VUT",
+  "iso2": "VU",
   "nome": "Vanuatu",
   "continente": "Oceania",
+  "area": 11292,
   "populacao": 299882,
   "base195": true
  },
  {
   "iso": "VAT",
+  "iso2": "VA",
   "nome": "Vaticano",
   "continente": "Europe",
+  "area": 1,
   "populacao": 825,
   "base195": true
  },
  {
   "iso": "VEN",
+  "iso2": "VE",
   "nome": "Venezuela",
   "continente": "South America",
+  "area": 914317,
   "populacao": 28515829,
   "base195": true
  },
  {
   "iso": "VNM",
+  "iso2": "VN",
   "nome": "Vietname",
   "continente": "Asia",
+  "area": 328941,
   "populacao": 96462106,
   "base195": true
  },
  {
   "iso": "WLF",
+  "iso2": "WF",
   "nome": "Wallis e Futuna",
   "continente": "Oceania",
+  "area": 132,
   "populacao": 11558,
   "base195": false
  },
  {
   "iso": "ZMB",
+  "iso2": "ZM",
   "nome": "Zâmbia",
   "continente": "Africa",
+  "area": 755592,
   "populacao": 17861030,
   "base195": true
  },
  {
   "iso": "ZWE",
+  "iso2": "ZW",
   "nome": "Zimbábue",
   "continente": "Africa",
+  "area": 390184,
   "populacao": 14645468,
   "base195": true
  }

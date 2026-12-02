@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { Text } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { COR } from './src/estilo';
+import AdicionarScreen from './src/screens/AdicionarScreen';
 import MapaScreen from './src/screens/MapaScreen';
 import RelatorioScreen from './src/screens/RelatorioScreen';
 import ViagensScreen from './src/screens/ViagensScreen';
@@ -26,7 +27,8 @@ export default function App() {
             }}
           >
             <Abas.Screen name="Mapa" component={MapaScreen} options={{ tabBarIcon: icone('🗺️') }} />
-            <Abas.Screen name="Viagens" component={ViagensScreen} options={{ title: 'Minhas viagens', tabBarIcon: icone('📋') }} />
+            <Abas.Screen name="Adicionar" component={AdicionarScreen} options={{ title: 'Adicionar', tabBarIcon: icone('➕') }} />
+            <Abas.Screen name="Viagens" component={ViagensScreen} options={{ title: 'Minhas viagens', tabBarLabel: 'Viagens', tabBarIcon: icone('📋') }} />
             <Abas.Screen name="Relatorio" component={RelatorioScreen} options={{ title: 'Relatório', tabBarIcon: icone('📊') }} />
           </Abas.Navigator>
         </NavigationContainer>
