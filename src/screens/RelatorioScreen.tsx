@@ -35,9 +35,13 @@ export default function RelatorioScreen() {
     try {
       const nomeDoLugar = (ch: string) => lugarPorChave(ch)?.item.nome ?? ch;
       const { decadas } = agruparPorDecada(entradasDaLinhaDoTempo(visitados, cidades, lugares, lembrancas, nomeDoPais, nomeDoLugar));
-      await exportarAlbum(r, visitados, decadas);
-    } catch {
-      Alert.alert('Não foi possível criar o álbum', 'Tente de novo daqui a pouco.');
+      const { semFotos } = await exportarAlbum(r, visitados, decadas);
+      if (semFotos) Alert.alert('Álbum criado sem as fotos', 'As fotos deixaram o arquivo grande demais, então o álbum foi criado só com o mapa e os textos.');
+    } catch (e) {
+      // Mostra o motivo real: ajuda a descobrir o problema (e os alunos a depurar).
+      const motivo = e instanceof Error ? e.message : String(e);
+      console.error('Erro ao criar o álbum:', e);
+      Alert.alert('Não foi possível criar o álbum', `Tente de novo daqui a pouco.\n\nDetalhe técnico: ${motivo}`);
     } finally {
       setGerando(false);
     }
