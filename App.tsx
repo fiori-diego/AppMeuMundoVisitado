@@ -1,20 +1,37 @@
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { NavigationContainer } from '@react-navigation/native';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { COR } from './src/estilo';
+import MapaScreen from './src/screens/MapaScreen';
+import RelatorioScreen from './src/screens/RelatorioScreen';
+import ViagensScreen from './src/screens/ViagensScreen';
+import { VisitadosProvider } from './src/VisitadosContext';
+
+const Abas = createBottomTabNavigator();
+const icone = (emoji: string) => () => <Text style={{ fontSize: 24 }}>{emoji}</Text>;
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaProvider>
+      <VisitadosProvider>
+        <NavigationContainer>
+          <Abas.Navigator
+            screenOptions={{
+              headerTitleStyle: { fontSize: 22 },
+              tabBarActiveTintColor: COR.principal,
+              tabBarLabelStyle: { fontSize: 18 },
+              tabBarStyle: { height: 80, paddingBottom: 8 },
+            }}
+          >
+            <Abas.Screen name="Mapa" component={MapaScreen} options={{ tabBarIcon: icone('🗺️') }} />
+            <Abas.Screen name="Viagens" component={ViagensScreen} options={{ title: 'Minhas viagens', tabBarIcon: icone('📋') }} />
+            <Abas.Screen name="Relatorio" component={RelatorioScreen} options={{ title: 'Relatório', tabBarIcon: icone('📊') }} />
+          </Abas.Navigator>
+        </NavigationContainer>
+      </VisitadosProvider>
+      <StatusBar style="dark" />
+    </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});

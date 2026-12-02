@@ -1,0 +1,1696 @@
+[
+ {
+  "iso": "AFG",
+  "nome": "Afeganistão",
+  "continente": "Asia",
+  "populacao": 38041754,
+  "base195": true
+ },
+ {
+  "iso": "ZAF",
+  "nome": "África do Sul",
+  "continente": "Africa",
+  "populacao": 58558270,
+  "base195": true
+ },
+ {
+  "iso": "ALA",
+  "nome": "Åland",
+  "continente": "Europe",
+  "populacao": 29884,
+  "base195": false
+ },
+ {
+  "iso": "ALB",
+  "nome": "Albânia",
+  "continente": "Europe",
+  "populacao": 2854191,
+  "base195": true
+ },
+ {
+  "iso": "DEU",
+  "nome": "Alemanha",
+  "continente": "Europe",
+  "populacao": 83132799,
+  "base195": true
+ },
+ {
+  "iso": "AND",
+  "nome": "Andorra",
+  "continente": "Europe",
+  "populacao": 77142,
+  "base195": true
+ },
+ {
+  "iso": "AGO",
+  "nome": "Angola",
+  "continente": "Africa",
+  "populacao": 31825295,
+  "base195": true
+ },
+ {
+  "iso": "AIA",
+  "nome": "Anguilla",
+  "continente": "North America",
+  "populacao": 14731,
+  "base195": false
+ },
+ {
+  "iso": "ATA",
+  "nome": "Antártida",
+  "continente": "Antarctica",
+  "populacao": 4490,
+  "base195": false
+ },
+ {
+  "iso": "ATG",
+  "nome": "Antígua e Barbuda",
+  "continente": "North America",
+  "populacao": 97118,
+  "base195": true
+ },
+ {
+  "iso": "SAU",
+  "nome": "Arábia Saudita",
+  "continente": "Asia",
+  "populacao": 34268528,
+  "base195": true
+ },
+ {
+  "iso": "DZA",
+  "nome": "Argélia",
+  "continente": "Africa",
+  "populacao": 43053054,
+  "base195": true
+ },
+ {
+  "iso": "ARG",
+  "nome": "Argentina",
+  "continente": "South America",
+  "populacao": 44938712,
+  "base195": true
+ },
+ {
+  "iso": "ARM",
+  "nome": "Arménia",
+  "continente": "Asia",
+  "populacao": 2957731,
+  "base195": true
+ },
+ {
+  "iso": "ABW",
+  "nome": "Aruba",
+  "continente": "North America",
+  "populacao": 106314,
+  "base195": false
+ },
+ {
+  "iso": "AUS",
+  "nome": "Austrália",
+  "continente": "Oceania",
+  "populacao": 25364307,
+  "base195": true
+ },
+ {
+  "iso": "AUT",
+  "nome": "Áustria",
+  "continente": "Europe",
+  "populacao": 8877067,
+  "base195": true
+ },
+ {
+  "iso": "AZE",
+  "nome": "Azerbaijão",
+  "continente": "Asia",
+  "populacao": 10023318,
+  "base195": true
+ },
+ {
+  "iso": "BHS",
+  "nome": "Bahamas",
+  "continente": "North America",
+  "populacao": 389482,
+  "base195": true
+ },
+ {
+  "iso": "BHR",
+  "nome": "Bahrein",
+  "continente": "Asia",
+  "populacao": 1641172,
+  "base195": true
+ },
+ {
+  "iso": "BGD",
+  "nome": "Bangladesh",
+  "continente": "Asia",
+  "populacao": 163046161,
+  "base195": true
+ },
+ {
+  "iso": "BRB",
+  "nome": "Barbados",
+  "continente": "North America",
+  "populacao": 287025,
+  "base195": true
+ },
+ {
+  "iso": "BEL",
+  "nome": "Bélgica",
+  "continente": "Europe",
+  "populacao": 11484055,
+  "base195": true
+ },
+ {
+  "iso": "BLZ",
+  "nome": "Belize",
+  "continente": "North America",
+  "populacao": 390353,
+  "base195": true
+ },
+ {
+  "iso": "BEN",
+  "nome": "Benim",
+  "continente": "Africa",
+  "populacao": 11801151,
+  "base195": true
+ },
+ {
+  "iso": "BMU",
+  "nome": "Bermudas",
+  "continente": "North America",
+  "populacao": 63918,
+  "base195": false
+ },
+ {
+  "iso": "BLR",
+  "nome": "Bielorrússia",
+  "continente": "Europe",
+  "populacao": 9466856,
+  "base195": true
+ },
+ {
+  "iso": "BOL",
+  "nome": "Bolívia",
+  "continente": "South America",
+  "populacao": 11513100,
+  "base195": true
+ },
+ {
+  "iso": "BIH",
+  "nome": "Bósnia e Herzegovina",
+  "continente": "Europe",
+  "populacao": 3301000,
+  "base195": true
+ },
+ {
+  "iso": "BWA",
+  "nome": "Botsuana",
+  "continente": "Africa",
+  "populacao": 2303697,
+  "base195": true
+ },
+ {
+  "iso": "BRA",
+  "nome": "Brasil",
+  "continente": "South America",
+  "populacao": 211049527,
+  "base195": true
+ },
+ {
+  "iso": "BRN",
+  "nome": "Brunei",
+  "continente": "Asia",
+  "populacao": 433285,
+  "base195": true
+ },
+ {
+  "iso": "BGR",
+  "nome": "Bulgária",
+  "continente": "Europe",
+  "populacao": 6975761,
+  "base195": true
+ },
+ {
+  "iso": "BFA",
+  "nome": "Burkina Faso",
+  "continente": "Africa",
+  "populacao": 20321378,
+  "base195": true
+ },
+ {
+  "iso": "BDI",
+  "nome": "Burundi",
+  "continente": "Africa",
+  "populacao": 11530580,
+  "base195": true
+ },
+ {
+  "iso": "BTN",
+  "nome": "Butão",
+  "continente": "Asia",
+  "populacao": 763092,
+  "base195": true
+ },
+ {
+  "iso": "CPV",
+  "nome": "Cabo Verde",
+  "continente": "Africa",
+  "populacao": 549935,
+  "base195": true
+ },
+ {
+  "iso": "CMR",
+  "nome": "Camarões",
+  "continente": "Africa",
+  "populacao": 25876380,
+  "base195": true
+ },
+ {
+  "iso": "KHM",
+  "nome": "Camboja",
+  "continente": "Asia",
+  "populacao": 16486542,
+  "base195": true
+ },
+ {
+  "iso": "CAN",
+  "nome": "Canadá",
+  "continente": "North America",
+  "populacao": 37589262,
+  "base195": true
+ },
+ {
+  "iso": "QAT",
+  "nome": "Catar",
+  "continente": "Asia",
+  "populacao": 2832067,
+  "base195": true
+ },
+ {
+  "iso": "KAZ",
+  "nome": "Cazaquistão",
+  "continente": "Asia",
+  "populacao": 18513930,
+  "base195": true
+ },
+ {
+  "iso": "TCD",
+  "nome": "Chade",
+  "continente": "Africa",
+  "populacao": 15946876,
+  "base195": true
+ },
+ {
+  "iso": "CZE",
+  "nome": "Chéquia",
+  "continente": "Europe",
+  "populacao": 10669709,
+  "base195": true
+ },
+ {
+  "iso": "CHL",
+  "nome": "Chile",
+  "continente": "South America",
+  "populacao": 18952038,
+  "base195": true
+ },
+ {
+  "iso": "CHN",
+  "nome": "China",
+  "continente": "Asia",
+  "populacao": 1397715000,
+  "base195": true
+ },
+ {
+  "iso": "CYP",
+  "nome": "Chipre",
+  "continente": "Asia",
+  "populacao": 1198575,
+  "base195": true
+ },
+ {
+  "iso": "BLM",
+  "nome": "Coletividade de São Bartolomeu",
+  "continente": "North America",
+  "populacao": 9961,
+  "base195": false
+ },
+ {
+  "iso": "COL",
+  "nome": "Colômbia",
+  "continente": "South America",
+  "populacao": 50339443,
+  "base195": true
+ },
+ {
+  "iso": "COM",
+  "nome": "Comores",
+  "continente": "Africa",
+  "populacao": 850886,
+  "base195": true
+ },
+ {
+  "iso": "PRK",
+  "nome": "Coreia do Norte",
+  "continente": "Asia",
+  "populacao": 25666161,
+  "base195": true
+ },
+ {
+  "iso": "KOR",
+  "nome": "Coreia do Sul",
+  "continente": "Asia",
+  "populacao": 51709098,
+  "base195": true
+ },
+ {
+  "iso": "CIV",
+  "nome": "Costa do Marfim",
+  "continente": "Africa",
+  "populacao": 25716544,
+  "base195": true
+ },
+ {
+  "iso": "CRI",
+  "nome": "Costa Rica",
+  "continente": "North America",
+  "populacao": 5047561,
+  "base195": true
+ },
+ {
+  "iso": "HRV",
+  "nome": "Croácia",
+  "continente": "Europe",
+  "populacao": 4067500,
+  "base195": true
+ },
+ {
+  "iso": "CUB",
+  "nome": "Cuba",
+  "continente": "North America",
+  "populacao": 11333483,
+  "base195": true
+ },
+ {
+  "iso": "CUW",
+  "nome": "Curaçao",
+  "continente": "North America",
+  "populacao": 157538,
+  "base195": false
+ },
+ {
+  "iso": "DNK",
+  "nome": "Dinamarca",
+  "continente": "Europe",
+  "populacao": 5818553,
+  "base195": true
+ },
+ {
+  "iso": "DJI",
+  "nome": "Djibouti",
+  "continente": "Africa",
+  "populacao": 973560,
+  "base195": true
+ },
+ {
+  "iso": "DMA",
+  "nome": "Dominica",
+  "continente": "North America",
+  "populacao": 71808,
+  "base195": true
+ },
+ {
+  "iso": "EGY",
+  "nome": "Egito",
+  "continente": "Africa",
+  "populacao": 100388073,
+  "base195": true
+ },
+ {
+  "iso": "SLV",
+  "nome": "El Salvador",
+  "continente": "North America",
+  "populacao": 6453553,
+  "base195": true
+ },
+ {
+  "iso": "ARE",
+  "nome": "Emirados Árabes Unidos",
+  "continente": "Asia",
+  "populacao": 9770529,
+  "base195": true
+ },
+ {
+  "iso": "ECU",
+  "nome": "Equador",
+  "continente": "South America",
+  "populacao": 17373662,
+  "base195": true
+ },
+ {
+  "iso": "ERI",
+  "nome": "Eritreia",
+  "continente": "Africa",
+  "populacao": 6081196,
+  "base195": true
+ },
+ {
+  "iso": "SVK",
+  "nome": "Eslováquia",
+  "continente": "Europe",
+  "populacao": 5454073,
+  "base195": true
+ },
+ {
+  "iso": "SVN",
+  "nome": "Eslovénia",
+  "continente": "Europe",
+  "populacao": 2087946,
+  "base195": true
+ },
+ {
+  "iso": "ESP",
+  "nome": "Espanha",
+  "continente": "Europe",
+  "populacao": 47076781,
+  "base195": true
+ },
+ {
+  "iso": "SWZ",
+  "nome": "Essuatíni",
+  "continente": "Africa",
+  "populacao": 1148130,
+  "base195": true
+ },
+ {
+  "iso": "USA",
+  "nome": "Estados Unidos",
+  "continente": "North America",
+  "populacao": 328239523,
+  "base195": true
+ },
+ {
+  "iso": "EST",
+  "nome": "Estónia",
+  "continente": "Europe",
+  "populacao": 1326590,
+  "base195": true
+ },
+ {
+  "iso": "ETH",
+  "nome": "Etiópia",
+  "continente": "Africa",
+  "populacao": 112078730,
+  "base195": true
+ },
+ {
+  "iso": "FJI",
+  "nome": "Fiji",
+  "continente": "Oceania",
+  "populacao": 889953,
+  "base195": true
+ },
+ {
+  "iso": "PHL",
+  "nome": "Filipinas",
+  "continente": "Asia",
+  "populacao": 108116615,
+  "base195": true
+ },
+ {
+  "iso": "FIN",
+  "nome": "Finlândia",
+  "continente": "Europe",
+  "populacao": 5520314,
+  "base195": true
+ },
+ {
+  "iso": "FRA",
+  "nome": "França",
+  "continente": "Europe",
+  "populacao": 67059887,
+  "base195": true
+ },
+ {
+  "iso": "GAB",
+  "nome": "Gabão",
+  "continente": "Africa",
+  "populacao": 2172579,
+  "base195": true
+ },
+ {
+  "iso": "GMB",
+  "nome": "Gâmbia",
+  "continente": "Africa",
+  "populacao": 2347706,
+  "base195": true
+ },
+ {
+  "iso": "GHA",
+  "nome": "Gana",
+  "continente": "Africa",
+  "populacao": 30417856,
+  "base195": true
+ },
+ {
+  "iso": "GEO",
+  "nome": "Geórgia",
+  "continente": "Asia",
+  "populacao": 3720382,
+  "base195": true
+ },
+ {
+  "iso": "KAS",
+  "nome": "Glaciar de Siachen",
+  "continente": "Asia",
+  "populacao": 6000,
+  "base195": false
+ },
+ {
+  "iso": "GRD",
+  "nome": "Granada",
+  "continente": "North America",
+  "populacao": 112003,
+  "base195": true
+ },
+ {
+  "iso": "GRC",
+  "nome": "Grécia",
+  "continente": "Europe",
+  "populacao": 10716322,
+  "base195": true
+ },
+ {
+  "iso": "GRL",
+  "nome": "Groenlândia",
+  "continente": "North America",
+  "populacao": 56225,
+  "base195": false
+ },
+ {
+  "iso": "GUM",
+  "nome": "Guam",
+  "continente": "Oceania",
+  "populacao": 167294,
+  "base195": false
+ },
+ {
+  "iso": "GTM",
+  "nome": "Guatemala",
+  "continente": "North America",
+  "populacao": 16604026,
+  "base195": true
+ },
+ {
+  "iso": "GGY",
+  "nome": "Guernsey",
+  "continente": "Europe",
+  "populacao": 62792,
+  "base195": false
+ },
+ {
+  "iso": "GUY",
+  "nome": "Guiana",
+  "continente": "South America",
+  "populacao": 782766,
+  "base195": true
+ },
+ {
+  "iso": "GIN",
+  "nome": "Guiné",
+  "continente": "Africa",
+  "populacao": 12771246,
+  "base195": true
+ },
+ {
+  "iso": "GNQ",
+  "nome": "Guiné Equatorial",
+  "continente": "Africa",
+  "populacao": 1355986,
+  "base195": true
+ },
+ {
+  "iso": "GNB",
+  "nome": "Guiné-Bissau",
+  "continente": "Africa",
+  "populacao": 1920922,
+  "base195": true
+ },
+ {
+  "iso": "HTI",
+  "nome": "Haiti",
+  "continente": "North America",
+  "populacao": 11263077,
+  "base195": true
+ },
+ {
+  "iso": "HND",
+  "nome": "Honduras",
+  "continente": "North America",
+  "populacao": 9746117,
+  "base195": true
+ },
+ {
+  "iso": "HKG",
+  "nome": "Hong Kong",
+  "continente": "Asia",
+  "populacao": 7507400,
+  "base195": false
+ },
+ {
+  "iso": "HUN",
+  "nome": "Hungria",
+  "continente": "Europe",
+  "populacao": 9769949,
+  "base195": true
+ },
+ {
+  "iso": "YEM",
+  "nome": "Iémen",
+  "continente": "Asia",
+  "populacao": 29161922,
+  "base195": true
+ },
+ {
+  "iso": "IMN",
+  "nome": "Ilha de Man",
+  "continente": "Europe",
+  "populacao": 84584,
+  "base195": false
+ },
+ {
+  "iso": "HMD",
+  "nome": "Ilha Heard e Ilhas McDonald",
+  "continente": "Africa",
+  "populacao": 0,
+  "base195": false
+ },
+ {
+  "iso": "NFK",
+  "nome": "Ilha Norfolk",
+  "continente": "Oceania",
+  "populacao": 2169,
+  "base195": false
+ },
+ {
+  "iso": "ATC",
+  "nome": "Ilhas Ashmore e Cartier",
+  "continente": "Oceania",
+  "populacao": 0,
+  "base195": false
+ },
+ {
+  "iso": "CYM",
+  "nome": "Ilhas Caimão",
+  "continente": "North America",
+  "populacao": 64948,
+  "base195": false
+ },
+ {
+  "iso": "COK",
+  "nome": "Ilhas Cook",
+  "continente": "Oceania",
+  "populacao": 17459,
+  "base195": false
+ },
+ {
+  "iso": "FRO",
+  "nome": "Ilhas Feroe",
+  "continente": "Europe",
+  "populacao": 48678,
+  "base195": false
+ },
+ {
+  "iso": "SGS",
+  "nome": "Ilhas Geórgia do Sul e Sandwich do Sul",
+  "continente": "North America",
+  "populacao": 30,
+  "base195": false
+ },
+ {
+  "iso": "FLK",
+  "nome": "Ilhas Malvinas",
+  "continente": "South America",
+  "populacao": 3398,
+  "base195": false
+ },
+ {
+  "iso": "MNP",
+  "nome": "Ilhas Marianas do Norte",
+  "continente": "Oceania",
+  "populacao": 57216,
+  "base195": false
+ },
+ {
+  "iso": "MHL",
+  "nome": "Ilhas Marshall",
+  "continente": "Oceania",
+  "populacao": 58791,
+  "base195": true
+ },
+ {
+  "iso": "PCN",
+  "nome": "Ilhas Pitcairn",
+  "continente": "Oceania",
+  "populacao": 54,
+  "base195": false
+ },
+ {
+  "iso": "SLB",
+  "nome": "Ilhas Salomão",
+  "continente": "Oceania",
+  "populacao": 669823,
+  "base195": true
+ },
+ {
+  "iso": "VIR",
+  "nome": "Ilhas Virgens Americanas",
+  "continente": "North America",
+  "populacao": 106631,
+  "base195": false
+ },
+ {
+  "iso": "VGB",
+  "nome": "Ilhas Virgens Britânicas",
+  "continente": "North America",
+  "populacao": 30030,
+  "base195": false
+ },
+ {
+  "iso": "IND",
+  "nome": "Índia",
+  "continente": "Asia",
+  "populacao": 1366417754,
+  "base195": true
+ },
+ {
+  "iso": "IDN",
+  "nome": "Indonésia",
+  "continente": "Asia",
+  "populacao": 270625568,
+  "base195": true
+ },
+ {
+  "iso": "IRN",
+  "nome": "Irão",
+  "continente": "Asia",
+  "populacao": 82913906,
+  "base195": true
+ },
+ {
+  "iso": "IRQ",
+  "nome": "Iraque",
+  "continente": "Asia",
+  "populacao": 39309783,
+  "base195": true
+ },
+ {
+  "iso": "ISL",
+  "nome": "Islândia",
+  "continente": "Europe",
+  "populacao": 361313,
+  "base195": true
+ },
+ {
+  "iso": "ISR",
+  "nome": "Israel",
+  "continente": "Asia",
+  "populacao": 9053300,
+  "base195": true
+ },
+ {
+  "iso": "ITA",
+  "nome": "Itália",
+  "continente": "Europe",
+  "populacao": 60297396,
+  "base195": true
+ },
+ {
+  "iso": "JAM",
+  "nome": "Jamaica",
+  "continente": "North America",
+  "populacao": 2948279,
+  "base195": true
+ },
+ {
+  "iso": "JPN",
+  "nome": "Japão",
+  "continente": "Asia",
+  "populacao": 126264931,
+  "base195": true
+ },
+ {
+  "iso": "JEY",
+  "nome": "Jersey",
+  "continente": "Europe",
+  "populacao": 107800,
+  "base195": false
+ },
+ {
+  "iso": "JOR",
+  "nome": "Jordânia",
+  "continente": "Asia",
+  "populacao": 10101694,
+  "base195": true
+ },
+ {
+  "iso": "KIR",
+  "nome": "Kiribati",
+  "continente": "Oceania",
+  "populacao": 117606,
+  "base195": true
+ },
+ {
+  "iso": "KOS",
+  "nome": "Kosovo",
+  "continente": "Europe",
+  "populacao": 1794248,
+  "base195": false
+ },
+ {
+  "iso": "KWT",
+  "nome": "Kuwait",
+  "continente": "Asia",
+  "populacao": 4207083,
+  "base195": true
+ },
+ {
+  "iso": "LAO",
+  "nome": "Laos",
+  "continente": "Asia",
+  "populacao": 7169455,
+  "base195": true
+ },
+ {
+  "iso": "LSO",
+  "nome": "Lesoto",
+  "continente": "Africa",
+  "populacao": 2125268,
+  "base195": true
+ },
+ {
+  "iso": "LVA",
+  "nome": "Letónia",
+  "continente": "Europe",
+  "populacao": 1912789,
+  "base195": true
+ },
+ {
+  "iso": "LBN",
+  "nome": "Líbano",
+  "continente": "Asia",
+  "populacao": 6855713,
+  "base195": true
+ },
+ {
+  "iso": "LBR",
+  "nome": "Libéria",
+  "continente": "Africa",
+  "populacao": 4937374,
+  "base195": true
+ },
+ {
+  "iso": "LBY",
+  "nome": "Líbia",
+  "continente": "Africa",
+  "populacao": 6777452,
+  "base195": true
+ },
+ {
+  "iso": "LIE",
+  "nome": "Liechtenstein",
+  "continente": "Europe",
+  "populacao": 38019,
+  "base195": true
+ },
+ {
+  "iso": "LTU",
+  "nome": "Lituânia",
+  "continente": "Europe",
+  "populacao": 2786844,
+  "base195": true
+ },
+ {
+  "iso": "LUX",
+  "nome": "Luxemburgo",
+  "continente": "Europe",
+  "populacao": 619896,
+  "base195": true
+ },
+ {
+  "iso": "MAC",
+  "nome": "Macau",
+  "continente": "Asia",
+  "populacao": 640445,
+  "base195": false
+ },
+ {
+  "iso": "MKD",
+  "nome": "Macedónia do Norte",
+  "continente": "Europe",
+  "populacao": 2083459,
+  "base195": true
+ },
+ {
+  "iso": "MDG",
+  "nome": "Madagáscar",
+  "continente": "Africa",
+  "populacao": 26969307,
+  "base195": true
+ },
+ {
+  "iso": "MYS",
+  "nome": "Malásia",
+  "continente": "Asia",
+  "populacao": 31949777,
+  "base195": true
+ },
+ {
+  "iso": "MWI",
+  "nome": "Malawi",
+  "continente": "Africa",
+  "populacao": 18628747,
+  "base195": true
+ },
+ {
+  "iso": "MDV",
+  "nome": "Maldivas",
+  "continente": "Asia",
+  "populacao": 530953,
+  "base195": true
+ },
+ {
+  "iso": "MLI",
+  "nome": "Mali",
+  "continente": "Africa",
+  "populacao": 19658031,
+  "base195": true
+ },
+ {
+  "iso": "MLT",
+  "nome": "Malta",
+  "continente": "Europe",
+  "populacao": 502653,
+  "base195": true
+ },
+ {
+  "iso": "MAR",
+  "nome": "Marrocos",
+  "continente": "Africa",
+  "populacao": 36471769,
+  "base195": true
+ },
+ {
+  "iso": "MUS",
+  "nome": "Maurícia",
+  "continente": "Africa",
+  "populacao": 1265711,
+  "base195": true
+ },
+ {
+  "iso": "MRT",
+  "nome": "Mauritânia",
+  "continente": "Africa",
+  "populacao": 4525696,
+  "base195": true
+ },
+ {
+  "iso": "MEX",
+  "nome": "México",
+  "continente": "North America",
+  "populacao": 127575529,
+  "base195": true
+ },
+ {
+  "iso": "FSM",
+  "nome": "Micronésia",
+  "continente": "Oceania",
+  "populacao": 113815,
+  "base195": true
+ },
+ {
+  "iso": "MOZ",
+  "nome": "Moçambique",
+  "continente": "Africa",
+  "populacao": 30366036,
+  "base195": true
+ },
+ {
+  "iso": "MDA",
+  "nome": "Moldávia",
+  "continente": "Europe",
+  "populacao": 2657637,
+  "base195": true
+ },
+ {
+  "iso": "MCO",
+  "nome": "Mónaco",
+  "continente": "Europe",
+  "populacao": 38964,
+  "base195": true
+ },
+ {
+  "iso": "MNG",
+  "nome": "Mongólia",
+  "continente": "Asia",
+  "populacao": 3225167,
+  "base195": true
+ },
+ {
+  "iso": "MNE",
+  "nome": "Montenegro",
+  "continente": "Europe",
+  "populacao": 622137,
+  "base195": true
+ },
+ {
+  "iso": "MSR",
+  "nome": "Montserrat",
+  "continente": "North America",
+  "populacao": 4649,
+  "base195": false
+ },
+ {
+  "iso": "MMR",
+  "nome": "Myanmar",
+  "continente": "Asia",
+  "populacao": 54045420,
+  "base195": true
+ },
+ {
+  "iso": "NAM",
+  "nome": "Namíbia",
+  "continente": "Africa",
+  "populacao": 2494530,
+  "base195": true
+ },
+ {
+  "iso": "NRU",
+  "nome": "Nauru",
+  "continente": "Oceania",
+  "populacao": 12581,
+  "base195": true
+ },
+ {
+  "iso": "NPL",
+  "nome": "Nepal",
+  "continente": "Asia",
+  "populacao": 28608710,
+  "base195": true
+ },
+ {
+  "iso": "NIC",
+  "nome": "Nicarágua",
+  "continente": "North America",
+  "populacao": 6545502,
+  "base195": true
+ },
+ {
+  "iso": "NER",
+  "nome": "Níger",
+  "continente": "Africa",
+  "populacao": 23310715,
+  "base195": true
+ },
+ {
+  "iso": "NGA",
+  "nome": "Nigéria",
+  "continente": "Africa",
+  "populacao": 200963599,
+  "base195": true
+ },
+ {
+  "iso": "NIU",
+  "nome": "Niue",
+  "continente": "Oceania",
+  "populacao": 1620,
+  "base195": false
+ },
+ {
+  "iso": "NOR",
+  "nome": "Noruega",
+  "continente": "Europe",
+  "populacao": 5347896,
+  "base195": true
+ },
+ {
+  "iso": "NCL",
+  "nome": "Nova Caledónia",
+  "continente": "Oceania",
+  "populacao": 287800,
+  "base195": false
+ },
+ {
+  "iso": "NZL",
+  "nome": "Nova Zelândia",
+  "continente": "Oceania",
+  "populacao": 4917000,
+  "base195": true
+ },
+ {
+  "iso": "OMN",
+  "nome": "Omã",
+  "continente": "Asia",
+  "populacao": 4974986,
+  "base195": true
+ },
+ {
+  "iso": "NLD",
+  "nome": "Países Baixos",
+  "continente": "Europe",
+  "populacao": 17332850,
+  "base195": true
+ },
+ {
+  "iso": "PLW",
+  "nome": "Palau",
+  "continente": "Oceania",
+  "populacao": 18008,
+  "base195": true
+ },
+ {
+  "iso": "PSE",
+  "nome": "Palestina",
+  "continente": "Asia",
+  "populacao": 4685306,
+  "base195": true
+ },
+ {
+  "iso": "PAN",
+  "nome": "Panamá",
+  "continente": "North America",
+  "populacao": 4246439,
+  "base195": true
+ },
+ {
+  "iso": "PNG",
+  "nome": "Papua-Nova Guiné",
+  "continente": "Oceania",
+  "populacao": 8776109,
+  "base195": true
+ },
+ {
+  "iso": "PAK",
+  "nome": "Paquistão",
+  "continente": "Asia",
+  "populacao": 216565318,
+  "base195": true
+ },
+ {
+  "iso": "PRY",
+  "nome": "Paraguai",
+  "continente": "South America",
+  "populacao": 7044636,
+  "base195": true
+ },
+ {
+  "iso": "PER",
+  "nome": "Peru",
+  "continente": "South America",
+  "populacao": 32510453,
+  "base195": true
+ },
+ {
+  "iso": "PYF",
+  "nome": "Polinésia Francesa",
+  "continente": "Oceania",
+  "populacao": 279287,
+  "base195": false
+ },
+ {
+  "iso": "POL",
+  "nome": "Polónia",
+  "continente": "Europe",
+  "populacao": 37970874,
+  "base195": true
+ },
+ {
+  "iso": "PRI",
+  "nome": "Porto Rico",
+  "continente": "North America",
+  "populacao": 3193694,
+  "base195": false
+ },
+ {
+  "iso": "PRT",
+  "nome": "Portugal",
+  "continente": "Europe",
+  "populacao": 10269417,
+  "base195": true
+ },
+ {
+  "iso": "KEN",
+  "nome": "Quénia",
+  "continente": "Africa",
+  "populacao": 52573973,
+  "base195": true
+ },
+ {
+  "iso": "KGZ",
+  "nome": "Quirguistão",
+  "continente": "Asia",
+  "populacao": 6456900,
+  "base195": true
+ },
+ {
+  "iso": "GBR",
+  "nome": "Reino Unido",
+  "continente": "Europe",
+  "populacao": 66834405,
+  "base195": true
+ },
+ {
+  "iso": "CAF",
+  "nome": "República Centro-Africana",
+  "continente": "Africa",
+  "populacao": 4745185,
+  "base195": true
+ },
+ {
+  "iso": "IRL",
+  "nome": "República da Irlanda",
+  "continente": "Europe",
+  "populacao": 4941444,
+  "base195": true
+ },
+ {
+  "iso": "COD",
+  "nome": "República Democrática do Congo",
+  "continente": "Africa",
+  "populacao": 86790567,
+  "base195": true
+ },
+ {
+  "iso": "COG",
+  "nome": "República do Congo",
+  "continente": "Africa",
+  "populacao": 5380508,
+  "base195": true
+ },
+ {
+  "iso": "DOM",
+  "nome": "República Dominicana",
+  "continente": "North America",
+  "populacao": 10738958,
+  "base195": true
+ },
+ {
+  "iso": "CYN",
+  "nome": "República Turca do Chipre do Norte",
+  "continente": "Asia",
+  "populacao": 326000,
+  "base195": false
+ },
+ {
+  "iso": "ROU",
+  "nome": "Roménia",
+  "continente": "Europe",
+  "populacao": 19356544,
+  "base195": true
+ },
+ {
+  "iso": "RWA",
+  "nome": "Ruanda",
+  "continente": "Africa",
+  "populacao": 12626950,
+  "base195": true
+ },
+ {
+  "iso": "RUS",
+  "nome": "Rússia",
+  "continente": "Europe",
+  "populacao": 144373535,
+  "base195": true
+ },
+ {
+  "iso": "SPM",
+  "nome": "Saint-Pierre e Miquelon",
+  "continente": "North America",
+  "populacao": 5997,
+  "base195": false
+ },
+ {
+  "iso": "WSM",
+  "nome": "Samoa",
+  "continente": "Oceania",
+  "populacao": 197097,
+  "base195": true
+ },
+ {
+  "iso": "ASM",
+  "nome": "Samoa Americana",
+  "continente": "Oceania",
+  "populacao": 55312,
+  "base195": false
+ },
+ {
+  "iso": "SMR",
+  "nome": "San Marino",
+  "continente": "Europe",
+  "populacao": 33860,
+  "base195": true
+ },
+ {
+  "iso": "SHN",
+  "nome": "Santa Helena",
+  "continente": "Africa",
+  "populacao": 4534,
+  "base195": false
+ },
+ {
+  "iso": "LCA",
+  "nome": "Santa Lúcia",
+  "continente": "North America",
+  "populacao": 182790,
+  "base195": true
+ },
+ {
+  "iso": "KNA",
+  "nome": "São Cristóvão e Nevis",
+  "continente": "North America",
+  "populacao": 52834,
+  "base195": true
+ },
+ {
+  "iso": "MAF",
+  "nome": "São Martinho",
+  "continente": "North America",
+  "populacao": 38002,
+  "base195": false
+ },
+ {
+  "iso": "SXM",
+  "nome": "São Martinho",
+  "continente": "North America",
+  "populacao": 40733,
+  "base195": false
+ },
+ {
+  "iso": "STP",
+  "nome": "São Tomé e Príncipe",
+  "continente": "Africa",
+  "populacao": 215056,
+  "base195": true
+ },
+ {
+  "iso": "VCT",
+  "nome": "São Vicente e Granadinas",
+  "continente": "North America",
+  "populacao": 110589,
+  "base195": true
+ },
+ {
+  "iso": "ESH",
+  "nome": "Sara Ocidental",
+  "continente": "Africa",
+  "populacao": 603253,
+  "base195": false
+ },
+ {
+  "iso": "SEN",
+  "nome": "Senegal",
+  "continente": "Africa",
+  "populacao": 16296364,
+  "base195": true
+ },
+ {
+  "iso": "SLE",
+  "nome": "Serra Leoa",
+  "continente": "Africa",
+  "populacao": 7813215,
+  "base195": true
+ },
+ {
+  "iso": "SRB",
+  "nome": "Sérvia",
+  "continente": "Europe",
+  "populacao": 6944975,
+  "base195": true
+ },
+ {
+  "iso": "SYC",
+  "nome": "Seychelles",
+  "continente": "Africa",
+  "populacao": 97625,
+  "base195": true
+ },
+ {
+  "iso": "SGP",
+  "nome": "Singapura",
+  "continente": "Asia",
+  "populacao": 5703569,
+  "base195": true
+ },
+ {
+  "iso": "SYR",
+  "nome": "Síria",
+  "continente": "Asia",
+  "populacao": 17070135,
+  "base195": true
+ },
+ {
+  "iso": "SOM",
+  "nome": "Somália",
+  "continente": "Africa",
+  "populacao": 10192317.3,
+  "base195": true
+ },
+ {
+  "iso": "SOL",
+  "nome": "Somalilândia",
+  "continente": "Africa",
+  "populacao": 5096159,
+  "base195": false
+ },
+ {
+  "iso": "LKA",
+  "nome": "Sri Lanka",
+  "continente": "Asia",
+  "populacao": 21803000,
+  "base195": true
+ },
+ {
+  "iso": "SDN",
+  "nome": "Sudão",
+  "continente": "Africa",
+  "populacao": 42813238,
+  "base195": true
+ },
+ {
+  "iso": "SSD",
+  "nome": "Sudão do Sul",
+  "continente": "Africa",
+  "populacao": 11062113,
+  "base195": true
+ },
+ {
+  "iso": "SWE",
+  "nome": "Suécia",
+  "continente": "Europe",
+  "populacao": 10285453,
+  "base195": true
+ },
+ {
+  "iso": "CHE",
+  "nome": "Suíça",
+  "continente": "Europe",
+  "populacao": 8574832,
+  "base195": true
+ },
+ {
+  "iso": "SUR",
+  "nome": "Suriname",
+  "continente": "South America",
+  "populacao": 581363,
+  "base195": true
+ },
+ {
+  "iso": "THA",
+  "nome": "Tailândia",
+  "continente": "Asia",
+  "populacao": 69625582,
+  "base195": true
+ },
+ {
+  "iso": "TWN",
+  "nome": "Taiwan",
+  "continente": "Asia",
+  "populacao": 23568378,
+  "base195": false
+ },
+ {
+  "iso": "TJK",
+  "nome": "Tajiquistão",
+  "continente": "Asia",
+  "populacao": 9321018,
+  "base195": true
+ },
+ {
+  "iso": "TZA",
+  "nome": "Tanzânia",
+  "continente": "Africa",
+  "populacao": 58005463,
+  "base195": true
+ },
+ {
+  "iso": "ATF",
+  "nome": "Terras Austrais e Antárticas Francesas",
+  "continente": "Africa",
+  "populacao": 140,
+  "base195": false
+ },
+ {
+  "iso": "IOT",
+  "nome": "Território Britânico do Oceano Índico",
+  "continente": "Africa",
+  "populacao": 3000,
+  "base195": false
+ },
+ {
+  "iso": "IOA",
+  "nome": "Territórios australianos do Oceano Índico",
+  "continente": "Asia",
+  "populacao": 2387,
+  "base195": false
+ },
+ {
+  "iso": "TLS",
+  "nome": "Timor-Leste",
+  "continente": "Asia",
+  "populacao": 1293119,
+  "base195": true
+ },
+ {
+  "iso": "TGO",
+  "nome": "Togo",
+  "continente": "Africa",
+  "populacao": 8082366,
+  "base195": true
+ },
+ {
+  "iso": "TON",
+  "nome": "Tonga",
+  "continente": "Oceania",
+  "populacao": 104494,
+  "base195": true
+ },
+ {
+  "iso": "TTO",
+  "nome": "Trinidad e Tobago",
+  "continente": "North America",
+  "populacao": 1394973,
+  "base195": true
+ },
+ {
+  "iso": "TUN",
+  "nome": "Tunísia",
+  "continente": "Africa",
+  "populacao": 11694719,
+  "base195": true
+ },
+ {
+  "iso": "TCA",
+  "nome": "Turks e Caicos",
+  "continente": "North America",
+  "populacao": 38191,
+  "base195": false
+ },
+ {
+  "iso": "TKM",
+  "nome": "Turquemenistão",
+  "continente": "Asia",
+  "populacao": 5942089,
+  "base195": true
+ },
+ {
+  "iso": "TUR",
+  "nome": "Turquia",
+  "continente": "Asia",
+  "populacao": 83429615,
+  "base195": true
+ },
+ {
+  "iso": "TUV",
+  "nome": "Tuvalu",
+  "continente": "Oceania",
+  "populacao": 11646,
+  "base195": true
+ },
+ {
+  "iso": "UKR",
+  "nome": "Ucrânia",
+  "continente": "Europe",
+  "populacao": 44385155,
+  "base195": true
+ },
+ {
+  "iso": "UGA",
+  "nome": "Uganda",
+  "continente": "Africa",
+  "populacao": 44269594,
+  "base195": true
+ },
+ {
+  "iso": "URY",
+  "nome": "Uruguai",
+  "continente": "South America",
+  "populacao": 3461734,
+  "base195": true
+ },
+ {
+  "iso": "UZB",
+  "nome": "Uzbequistão",
+  "continente": "Asia",
+  "populacao": 33580650,
+  "base195": true
+ },
+ {
+  "iso": "VUT",
+  "nome": "Vanuatu",
+  "continente": "Oceania",
+  "populacao": 299882,
+  "base195": true
+ },
+ {
+  "iso": "VAT",
+  "nome": "Vaticano",
+  "continente": "Europe",
+  "populacao": 825,
+  "base195": true
+ },
+ {
+  "iso": "VEN",
+  "nome": "Venezuela",
+  "continente": "South America",
+  "populacao": 28515829,
+  "base195": true
+ },
+ {
+  "iso": "VNM",
+  "nome": "Vietname",
+  "continente": "Asia",
+  "populacao": 96462106,
+  "base195": true
+ },
+ {
+  "iso": "WLF",
+  "nome": "Wallis e Futuna",
+  "continente": "Oceania",
+  "populacao": 11558,
+  "base195": false
+ },
+ {
+  "iso": "ZMB",
+  "nome": "Zâmbia",
+  "continente": "Africa",
+  "populacao": 17861030,
+  "base195": true
+ },
+ {
+  "iso": "ZWE",
+  "nome": "Zimbábue",
+  "continente": "Africa",
+  "populacao": 14645468,
+  "base195": true
+ }
+]
