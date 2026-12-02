@@ -5,7 +5,7 @@ export interface Pais {
   nome: string; // nome em português
   continente: string; // como vem no Natural Earth, ex.: "South America"
   area: number; // km², calculada a partir dos polígonos
-  populacao: number; // POP_EST
+  populacao: number; // campo POP_EST do Natural Earth (estimativa de 2019)
   base195: boolean; // true = um dos 195 países (193 da ONU + Vaticano e Palestina)
 }
 

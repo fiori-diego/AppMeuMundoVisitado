@@ -9,7 +9,7 @@ import { agruparPorDecada, entradasDaLinhaDoTempo } from '../linhaDoTempo';
 import { lugarPorChave } from '../colecoes';
 import { nomeDoPais, PAISES } from '../paises';
 import { calcularRelatorio, paraFala, textoRelatorio } from '../relatorio';
-import { formatarNumero, formatarPercentual as pct } from '../stats';
+import { formatarNumero, formatarPercentual as pct, formatarPessoas } from '../stats';
 import { ItemConferido } from '../types';
 import { useVisitados } from '../VisitadosContext';
 
@@ -188,12 +188,26 @@ export default function RelatorioScreen() {
       </Text>
 
       {titulo('De onde vêm os números')}
-      <Text style={estilo.textoPequeno}>
-        Base: {mundo.base} países (193 membros da ONU + Vaticano e Palestina). Territórios, como a Groenlândia, podem ser
-        marcados no mapa, mas não entram nas contas. Área: {formatarNumero(territorio.visitados)} de{' '}
-        {formatarNumero(territorio.base)} km², calculada a partir do mapa do Natural Earth. População: estimativa do Natural
-        Earth (POP_EST). Estados: marcados no mapa ou com cidade do Brasil. Distâncias: fórmula de Haversine. Patrimônios da UNESCO: Wikidata.
-      </Text>
+      <View style={{ gap: 8 }}>
+        <Text style={estilo.textoPequeno}>
+          🌍 Países: a conta usa {mundo.base} países (os 193 da ONU, mais Vaticano e Palestina). Territórios, como a
+          Groenlândia, aparecem no mapa, mas não entram na conta.
+        </Text>
+        <Text style={estilo.textoPequeno}>
+          🗺️ Terras: os países que você conhece somam {formatarNumero(territorio.visitados)} de{' '}
+          {formatarNumero(territorio.base)} km². A área foi medida no mapa do Natural Earth.
+        </Text>
+        <Text style={estilo.textoPequeno}>
+          👥 Pessoas: nesses países vivem {formatarPessoas(populacao.visitados)} dos {formatarPessoas(populacao.base)} de pessoas
+          do mundo (estimativa de 2019 do Natural Earth).
+        </Text>
+        <Text style={estilo.textoPequeno}>
+          🇧🇷 Estados: contam os estados marcados no mapa e os que têm uma cidade sua.
+        </Text>
+        <Text style={estilo.textoPequeno}>
+          📏 Distâncias: medidas em linha reta (fórmula de Haversine). Patrimônios da UNESCO e capitais: Wikidata.
+        </Text>
+      </View>
     </ScrollView>
   );
 }

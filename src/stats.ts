@@ -109,6 +109,15 @@ export function juntarPaises(visitados: string[], novos: string[]): string[] {
   return [...new Set([...visitados, ...novos])];
 }
 
+/** População por extenso, para ler fácil: "7,63 bilhões", "215 milhões", "53 mil". */
+export function formatarPessoas(n: number): string {
+  const virgula = (x: number, casas: number) => x.toFixed(casas).replace('.', ',');
+  if (n >= 1e9) return `${virgula(n / 1e9, 2)} bilhões`;
+  if (n >= 1e6) return `${Math.round(n / 1e6)} ${Math.round(n / 1e6) === 1 ? 'milhão' : 'milhões'}`;
+  if (n >= 1e3) return `${Math.round(n / 1e3)} mil`;
+  return formatarNumero(n);
+}
+
 /** "8.499.361" */
 export function formatarNumero(n: number): string {
   return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');

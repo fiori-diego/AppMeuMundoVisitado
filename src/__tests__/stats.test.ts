@@ -2,6 +2,7 @@ import { describe, expect, it } from '@jest/globals';
 import {
   alternarVisitado,
   formatarNumero,
+  formatarPessoas,
   formatarPercentual,
   juntarPaises,
   percentual,
@@ -236,5 +237,15 @@ describe('Minha casa e extremos', () => {
     const museus: Colecao = { id: 'm', titulo: '', icone: '', descricao: '', fonte: '', itens: [item('a')], extra: { rotulo: '', descricao: '', itens: [item('b')] } };
     expect(colecaoAtiva(museus, false).itens.map((i) => i.id)).toEqual(['a']);
     expect(colecaoAtiva(museus, true).itens.map((i) => i.id)).toEqual(['a', 'b']);
+  });
+});
+
+describe('formatarPessoas', () => {
+  it('escreve a população por extenso', () => {
+    expect(formatarPessoas(7632252811)).toBe('7,63 bilhões');
+    expect(formatarPessoas(211049527)).toBe('211 milhões');
+    expect(formatarPessoas(1300000)).toBe('1 milhão');
+    expect(formatarPessoas(53000)).toBe('53 mil');
+    expect(formatarPessoas(825)).toBe('825');
   });
 });
