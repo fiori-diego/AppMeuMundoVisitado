@@ -1,6 +1,8 @@
 # Meu Mundo Visitado — nível Ouro (implementação de referência)
 
-App em React Native + TypeScript (Expo) em que a pessoa marca no mapa os países e as cidades que já visitou e vê quanto do mundo conhece.
+App React Native contendo níveis de acesso para determinação de cidades/países que você já visitou apresentando % de visita ao mundo.
+
+Em React Native + TypeScript (Expo), a pessoa marca no mapa os países e as cidades que já visitou e vê quanto do mundo conhece.
 Atividade desafio de Desenvolvimento de Aplicativos (EGC181), FHO/UNIARARAS.
 
 **Integrantes:** _(nome e R.A.)_ · **Nível alcançado:** Ouro
