@@ -23,6 +23,10 @@ describe('relatório completo', () => {
   it('gera um texto para compartilhar', () => {
     const t = textoRelatorio(r);
     expect(t).toContain('Conheço 2 dos 195 países do mundo (1,0%).');
+    expect(t).not.toContain('E também');
+    const comTerritorio = textoRelatorio(calcularRelatorio(paises as Pais[], ['BRA', 'GRL'], [], []));
+    expect(comTerritorio).toContain('Conheço 1 dos 195');
+    expect(comTerritorio).toContain('E também: Groenlândia.');
     expect(t).toContain('Maravilhas do Mundo Moderno: 1 de 7 – Cristo Redentor.');
     expect(t).toMatch(/Patrimônios da UNESCO: 3 de \d+ \(0,2%\)\./);
   });

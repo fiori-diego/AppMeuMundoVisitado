@@ -29,6 +29,13 @@ export default function RelatorioScreen() {
       <Text style={[estilo.texto, { fontSize: 22 }]}>
         Você conhece {mundo.visitados} dos {mundo.base} países do mundo ({pct(mundo.percentual)}).
       </Text>
+      {r.foraDaBase.length > 0 && (
+        <Text style={[estilo.texto, { marginTop: 8 }]}>
+          Você também marcou {r.foraDaBase.length} {r.foraDaBase.length === 1 ? 'território ou região' : 'territórios ou regiões'} que
+          não {r.foraDaBase.length === 1 ? 'é país' : 'são países'} da lista de 195: {r.foraDaBase.join(', ')}. Eles aparecem
+          no mapa, mas não entram nesta conta.
+        </Text>
+      )}
       <Text style={[estilo.texto, { marginTop: 8 }]}>
         Esses países somam {pct(territorio.percentual)} das terras do mundo e lá vivem {pct(populacao.percentual)} das pessoas
         do mundo.

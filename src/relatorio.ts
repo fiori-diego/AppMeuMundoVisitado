@@ -10,6 +10,7 @@ import {
   resumoPorContinente,
   resumoSoma,
   resumoUFs,
+  separarBase,
 } from './stats';
 import { Cidade, Pais } from './types';
 
@@ -18,6 +19,7 @@ export function calcularRelatorio(paises: Pais[], visitados: string[], cidades: 
   const nome = new Map(paises.map((p) => [p.iso, p.nome]));
   return {
     mundo: resumoMundo(paises, visitados),
+    foraDaBase: separarBase(paises, visitados).fora.map((iso) => nome.get(iso) ?? iso),
     continentes: resumoPorContinente(paises, visitados),
     territorio: resumoSoma(paises, visitados, 'area'),
     populacao: resumoSoma(paises, visitados, 'populacao'),
@@ -38,6 +40,7 @@ export function textoRelatorio(r: Relatorio): string {
     '🌍 Meu Mundo Visitado',
     '',
     `Conheço ${r.mundo.visitados} dos ${r.mundo.base} países do mundo (${pct(r.mundo.percentual)}).`,
+    ...(r.foraDaBase.length ? [`E também: ${r.foraDaBase.join(', ')}.`] : []),
     `Esses países somam ${pct(r.territorio.percentual)} das terras do mundo e lá vivem ${pct(r.populacao.percentual)} das pessoas.`,
     `Estados do Brasil: ${r.ufs.visitados} de ${r.ufs.base} (${pct(r.ufs.percentual)}).`,
     '',

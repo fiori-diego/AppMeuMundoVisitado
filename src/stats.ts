@@ -174,3 +174,13 @@ export function resumoHemisferios(cidades: Cidade[]): ResumoHemisferios {
   const v = [norte, sul, leste, oeste].filter(Boolean).length;
   return { visitados: v, base: 4, percentual: percentual(v, 4), norte, sul, leste, oeste };
 }
+
+/**
+ * Separa o que foi marcado em países da base (os 195 que entram nas contas)
+ * e "fora da base": territórios e regiões como Groenlândia, Hong Kong ou Antártida.
+ * Explica por que a lista pode ter mais itens do que o relatório conta.
+ */
+export function separarBase(paises: Pais[], visitados: string[]): { base: string[]; fora: string[] } {
+  const naBase = new Set(paises.filter((p) => p.base195).map((p) => p.iso));
+  return { base: visitados.filter((i) => naBase.has(i)), fora: visitados.filter((i) => !naBase.has(i)) };
+}

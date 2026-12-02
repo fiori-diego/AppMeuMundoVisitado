@@ -13,6 +13,7 @@ import {
   resumoColecao,
   cidadeProxima,
   chaveLugar,
+  separarBase,
   resumoUFs,
   haversine,
 } from '../stats';
@@ -173,5 +174,15 @@ describe('hemisférios', () => {
     const r = resumoHemisferios([c(-22, -47), c(41, 12)]);
     expect(r).toMatchObject({ norte: true, sul: true, leste: true, oeste: true, visitados: 4, percentual: 100 });
     expect(resumoHemisferios([]).visitados).toBe(0);
+  });
+});
+
+describe('separarBase', () => {
+  it('separa países da base de territórios', () => {
+    expect(separarBase(paises, ['BRA', 'GRL', 'PRT', 'XYZ'])).toEqual({ base: ['BRA', 'PRT'], fora: ['GRL', 'XYZ'] });
+  });
+  it('dados reais: Groenlândia, Hong Kong e Antártida ficam fora da base', () => {
+    const r = separarBase(paisesReais as Pais[], ['BRA', 'GRL', 'HKG', 'ATA', 'VAT', 'PSE']);
+    expect(r).toEqual({ base: ['BRA', 'VAT', 'PSE'], fora: ['GRL', 'HKG', 'ATA'] });
   });
 });

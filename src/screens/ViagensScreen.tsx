@@ -3,7 +3,8 @@ import { lugarPorChave } from '../colecoes';
 import { Botao } from '../componentes';
 import UFS from '../data/ufs.json';
 import { COR, estilo } from '../estilo';
-import { confirmar, confirmarRemocao, nomeDoPais } from '../paises';
+import { confirmar, confirmarRemocao, nomeDoPais, PAISES } from '../paises';
+import { separarBase } from '../stats';
 import { useVisitados } from '../VisitadosContext';
 import ImportarExportar from './ImportarExportar';
 
@@ -17,13 +18,15 @@ export default function ViagensScreen() {
   const { visitados, cidades, ufs, lugares, alternar, alternarUF, removerCidade, desmarcarLugar } = useVisitados();
   const porNome = (a: Item, b: Item) => a.titulo.localeCompare(b.titulo, 'pt');
 
-  const paises: Item[] = visitados
-    .map((iso) => ({
-      chave: iso,
-      titulo: nomeDoPais(iso),
-      remover: () => confirmarRemocao(iso, cidades.filter((c) => c.paisIso === iso).length, () => alternar(iso)),
-    }))
-    .sort(porNome);
+  const itemPais = (iso: string): Item => ({
+    chave: iso,
+    titulo: nomeDoPais(iso),
+    remover: () => confirmarRemocao(iso, cidades.filter((c) => c.paisIso === iso).length, () => alternar(iso)),
+  });
+  // Territórios (Groenlândia, Hong Kong, Antártida...) ficam numa seção própria: não entram nos 195 do relatório.
+  const { base, fora } = separarBase(PAISES, visitados);
+  const territorios: Item[] = fora.map(itemPais).sort(porNome);
+  const paises: Item[] = base.map(itemPais).sort(porNome);
   // Só os estados marcados por toque; os que contam por causa de uma cidade aparecem na lista de cidades.
   const estados: Item[] = ufs
     .map((sigla) => {
@@ -57,6 +60,7 @@ export default function ViagensScreen() {
       ListHeaderComponent={<ImportarExportar />}
       sections={[
         { titulo: `Países (${paises.length})`, data: paises },
+        ...(territorios.length ? [{ titulo: `Territórios e regiões (${territorios.length})`, data: territorios, nota: true }] : []),
         { titulo: `Estados do Brasil (${estados.length})`, data: estados },
         { titulo: `Cidades (${listaCidades.length})`, data: listaCidades },
         { titulo: `Lugares das coleções (${listaLugares.length})`, data: listaLugares },
@@ -64,7 +68,9 @@ export default function ViagensScreen() {
       keyExtractor={(i) => i.chave}
       renderSectionHeader={({ section }) => <Text style={[estilo.titulo, { marginTop: 12, backgroundColor: COR.fundo }]}>{section.titulo}</Text>}
       renderSectionFooter={({ section }) =>
-        section.data.length ? null : <Text style={estilo.textoPequeno}>Nada aqui ainda. Use o Mapa ou a aba Lugares.</Text>
+        'nota' in section ? (
+          <Text style={[estilo.textoPequeno, { marginTop: 6 }]}>Não são países da lista de 195, por isso não entram na conta do relatório.</Text>
+        ) : section.data.length ? null : <Text style={estilo.textoPequeno}>Nada aqui ainda. Use o Mapa ou a aba Lugares.</Text>
       }
       renderItem={({ item }) => (
         <View style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderBottomWidth: 1, borderColor: '#DDD' }}>
