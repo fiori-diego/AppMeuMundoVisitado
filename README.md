@@ -103,7 +103,8 @@ Para criar uma coleção nova, basta um JSON nesse formato e uma linha em `src/c
 
 - O álbum é HTML montado por `albumHtml()` (função pura e testada) e convertido em PDF pelo `expo-print`. Textos digitados pela pessoa passam por `escaparHtml()`.
 - O mapa do álbum é um SVG gerado por `mapaSvg()` com os polígonos do Natural Earth (projeção equirretangular, de 90° N a 60° S). Não usa tiles do OpenStreetMap: a política de uso não permite baixar tiles para gerar imagens.
-- As fotos são reduzidas para 800 px (`expo-image-manipulator`) e entram em base64, no máximo 20. Fotos de celular têm vários MB e, inteiras, faziam o PDF falhar. Se mesmo assim o PDF falhar, o app gera o álbum sem as fotos e avisa. Em caso de erro, o alerta mostra o "detalhe técnico".
+- O PDF é gravado no cache do app (`Paths.cache`) antes de compartilhar: no Expo Go o `expo-sharing` não tem permissão para ler a pasta onde o `expo-print` salva o arquivo (erro "Not allowed to read file under given URL").
+- As fotos são reduzidas para 800 px (`expo-image-manipulator`) e entram em base64, no máximo 20. Fotos de celular têm vários MB e deixariam o PDF enorme. Se mesmo assim o PDF falhar, o app gera o álbum sem as fotos e avisa. Em caso de erro, o alerta mostra o "detalhe técnico".
 - As fotos novas das lembranças já são guardadas com no máximo 1600 px de largura.
 - **Minha casa**: a cidade escolhida fica salva em `@meumundo/preferencias`. Distâncias em linha reta (Haversine); "ida e volta" = 2 × distância de casa até cada cidade visitada.
 

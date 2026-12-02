@@ -41,7 +41,9 @@ export async function exportarAlbum(relatorio: Relatorio, visitados: string[], d
   }
   const data = new Date().toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
   const svg = mapaSvg(mapa, visitados);
-  const gerar = (f: Record<string, string>) => Print.printToFileAsync({ html: albumHtml({ relatorio, mapa: svg, decadas, fotos: f, data }) });
+  // base64: true devolve o conteúdo do PDF; assim gravamos uma cópia na pasta do app (ver abaixo).
+  const gerar = (f: Record<string, string>) =>
+    Print.printToFileAsync({ html: albumHtml({ relatorio, mapa: svg, decadas, fotos: f, data }), base64: true });
 
   let semFotos = false;
   let pdf;
@@ -52,6 +54,11 @@ export async function exportarAlbum(relatorio: Relatorio, visitados: string[], d
     pdf = await gerar({}); // segunda tentativa, sem fotos
     semFotos = true;
   }
-  await Sharing.shareAsync(pdf.uri, { mimeType: 'application/pdf', dialogTitle: 'Álbum Meu Mundo Visitado', UTI: 'com.adobe.pdf' });
+  // No Expo Go, o expo-sharing não pode ler a pasta onde o expo-print salva o PDF
+  // ("Not allowed to read file under given URL"). Gravamos o PDF no cache do app, como o CSV.
+  const arquivo = new File(Paths.cache, 'album_meu_mundo_visitado.pdf');
+  arquivo.create({ overwrite: true });
+  await arquivo.write(pdf.base64 ?? '', { encoding: 'base64' });
+  await Sharing.shareAsync(arquivo.uri, { mimeType: 'application/pdf', dialogTitle: 'Álbum Meu Mundo Visitado', UTI: 'com.adobe.pdf' });
   return { semFotos };
 }
