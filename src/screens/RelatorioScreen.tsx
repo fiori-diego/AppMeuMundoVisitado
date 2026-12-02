@@ -15,8 +15,9 @@ import { useVisitados } from '../VisitadosContext';
 
 function Conferencia({ itens }: { itens: ItemConferido[] }) {
   const estilo = useEstilo();
-  return itens.map((i) => (
-    <Text key={i.nome} style={[estilo.texto, { marginBottom: 6 }]}>
+  // A chave usa a posição: nomes podem se repetir (ex.: "Museu Nacional de Belas Artes" no Rio e em Buenos Aires).
+  return itens.map((i, n) => (
+    <Text key={`${n}-${i.nome}`} style={[estilo.texto, { marginBottom: 6 }]}>
       {i.conta ? '✅' : '⬜'} {i.nome}
       {i.motivo ? <Text style={estilo.textoPequeno}> ({i.motivo})</Text> : null}
     </Text>
