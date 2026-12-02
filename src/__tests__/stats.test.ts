@@ -8,7 +8,11 @@ import {
   resumoMundo,
   resumoPorContinente,
   resumoSoma,
+  resumoBercos,
+  resumoHemisferios,
+  resumoMaravilhas,
   resumoUFs,
+  haversine,
 } from '../stats';
 import { Cidade, Pais } from '../types';
 import paisesReais from '../data/paises.json';
@@ -97,4 +101,52 @@ describe('resumoUFs', () => {
 describe('utilidades', () => {
   it('junta países sem repetir', () => expect(juntarPaises(['BRA'], ['PRT', 'BRA'])).toEqual(['BRA', 'PRT']));
   it('formata número com ponto de milhar', () => expect(formatarNumero(8499361)).toBe('8.499.361'));
+});
+
+describe('UFs marcadas por toque', () => {
+  const ufs = [{ sigla: 'SP', nome: 'São Paulo' }, { sigla: 'RJ', nome: 'Rio de Janeiro' }];
+  it('soma UFs tocadas e UFs com cidade, sem repetir', () => {
+    const cid: Cidade = { id: '1', nome: 'Araras', paisIso: 'BRA', uf: 'SP', lat: 0, lon: 0 };
+    expect(resumoUFs([cid], ufs, ['SP', 'RJ']).visitados).toBe(2);
+    expect(resumoUFs([], ufs, ['RJ']).faltam.map((u) => u.sigla)).toEqual(['SP']);
+  });
+});
+
+describe('haversine', () => {
+  it('distância zero no mesmo ponto', () => expect(haversine(10, 20, 10, 20)).toBe(0));
+  it('Rio–São Paulo ≈ 360 km', () => {
+    const km = haversine(-22.9068, -43.1729, -23.5505, -46.6333);
+    expect(km).toBeGreaterThan(350);
+    expect(km).toBeLessThan(365);
+  });
+  it('1 grau de latitude ≈ 111,2 km', () => expect(haversine(0, 0, 1, 0)).toBeCloseTo(111.19, 1));
+});
+
+describe('berços e maravilhas', () => {
+  const bercos = [{ nome: 'Mesopotâmia', paises: ['IRQ', 'SYR'] }, { nome: 'Egito', paises: ['EGY'] }];
+  it('berço conta com qualquer país associado', () => {
+    const r = resumoBercos(bercos, ['SYR', 'BRA']);
+    expect(r.visitados).toBe(1);
+    expect(r.percentual).toBe(50);
+    expect(r.itens[0]).toEqual({ nome: 'Mesopotâmia', conta: true, motivo: 'SYR' });
+  });
+  const maravilhas = [{ nome: 'Cristo Redentor', local: 'Rio', lat: -22.9519, lon: -43.2105 }];
+  const c = (nome: string, lat: number, lon: number): Cidade => ({ id: nome, nome, paisIso: 'BRA', lat, lon });
+  it('maravilha conta com cidade a até 50 km', () => {
+    const r = resumoMaravilhas(maravilhas, [c('Niterói', -22.8832, -43.1034), c('Rio de Janeiro', -22.9068, -43.1729)]);
+    expect(r.visitados).toBe(1);
+    expect(r.itens[0].motivo).toBe('Rio de Janeiro, a 6 km');
+  });
+  it('maravilha não conta com cidade longe', () => {
+    expect(resumoMaravilhas(maravilhas, [c('São Paulo', -23.55, -46.63)]).visitados).toBe(0);
+  });
+});
+
+describe('hemisférios', () => {
+  it('conta os hemisférios com cidade', () => {
+    const c = (lat: number, lon: number): Cidade => ({ id: `${lat}`, nome: 'x', paisIso: 'BRA', lat, lon });
+    const r = resumoHemisferios([c(-22, -47), c(41, 12)]);
+    expect(r).toMatchObject({ norte: true, sul: true, leste: true, oeste: true, visitados: 4, percentual: 100 });
+    expect(resumoHemisferios([]).visitados).toBe(0);
+  });
 });

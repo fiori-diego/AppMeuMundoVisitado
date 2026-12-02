@@ -23,6 +23,37 @@ export interface Cidade {
 export interface UF {
   sigla: string;
   nome: string;
+  codigo?: string; // código do IBGE, ex.: "35"
+}
+
+export interface Berco {
+  nome: string;
+  paises: string[]; // ISO alfa-3 dos países associados
+}
+
+export interface Maravilha {
+  nome: string;
+  local: string;
+  lat: number;
+  lon: number;
+}
+
+/** Item de uma lista de conferência (berço ou maravilha), com o que fez contar. */
+export interface ItemConferido {
+  nome: string;
+  conta: boolean;
+  motivo?: string; // ex.: "Egito" ou "Cusco, a 75 km"
+}
+
+export interface ResumoLista extends Resumo {
+  itens: ItemConferido[];
+}
+
+export interface ResumoHemisferios extends Resumo {
+  norte: boolean;
+  sul: boolean;
+  leste: boolean;
+  oeste: boolean;
 }
 
 export interface Resumo {
@@ -50,6 +81,7 @@ export type CidadeCsv = Omit<Cidade, 'id' | 'lat' | 'lon'> & { linha: number; la
 
 export interface ResultadoCsv {
   paises: string[];
+  ufs: string[]; // linhas tipo "estado" (UFs marcadas por toque)
   cidades: CidadeCsv[];
   erros: ErroLinha[];
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
-import { descreverErros, interpretarCsv } from '../csv';
-import { Pais } from '../types';
+import { descreverErros, gerarCsv, interpretarCsv } from '../csv';
+import { Cidade, Pais } from '../types';
 
 const p = (iso: string): Pais => ({ iso, iso2: null, nome: iso, continente: 'X', area: 1, populacao: 1, base195: true });
 const paises = [p('BRA'), p('PRT'), p('ITA'), p('PER')];
@@ -57,6 +57,31 @@ describe('arquivo exemplo_viagens.csv', () => {
     expect(r.erros).toEqual([
       { linha: 19, motivo: 'país desconhecido (XYZ)' },
       { linha: 20, motivo: 'UF desconhecida (ZZ)' },
+    ]);
+  });
+});
+
+describe('estados e exportação', () => {
+  it('lê linhas tipo estado', () => {
+    const r = interpretarCsv(CAB + 'estado,BRA,,sp,,,\nestado,PRT,,SP,,,\nestado,BRA,,ZZ,,,\n', paises, ufs);
+    expect(r.ufs).toEqual(['SP']);
+    expect(r.erros.map((e) => e.linha)).toEqual([3, 4]);
+  });
+
+  it('o CSV exportado volta igual na importação', () => {
+    const cidades: Cidade[] = [
+      { id: '1', nome: 'Araras', paisIso: 'BRA', uf: 'SP', ano: 1975, lat: -22.3572, lon: -47.3842 },
+      { id: '2', nome: 'Roma, a eterna', paisIso: 'ITA', lat: 41.9028, lon: 12.4964 },
+    ];
+    const csv = gerarCsv(['PRT', 'BRA'], ['RJ'], cidades);
+    expect(csv.split('\n')[0]).toBe('tipo,pais_iso3,cidade,uf_estado,ano,latitude,longitude');
+    const r = interpretarCsv(csv, paises, ufs);
+    expect(r.erros).toEqual([]);
+    expect(r.paises).toEqual(['BRA', 'PRT']);
+    expect(r.ufs).toEqual(['RJ']);
+    expect(r.cidades.map((c) => [c.nome, c.uf, c.ano, c.lat, c.lon])).toEqual([
+      ['Araras', 'SP', 1975, -22.3572, -47.3842],
+      ['Roma, a eterna', undefined, undefined, 41.9028, 12.4964],
     ]);
   });
 });

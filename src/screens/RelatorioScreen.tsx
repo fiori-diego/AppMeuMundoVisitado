@@ -1,19 +1,27 @@
-import { ScrollView, Text } from 'react-native';
-import { Barra } from '../componentes';
-import UFS from '../data/ufs.json';
+import { ScrollView, Text, View } from 'react-native';
+import { Barra, Botao } from '../componentes';
 import { estilo } from '../estilo';
+import { compartilharTexto } from '../exportar';
 import { PAISES } from '../paises';
-import { formatarNumero, formatarPercentual, resumoMundo, resumoPorContinente, resumoSoma, resumoUFs } from '../stats';
+import { calcularRelatorio, textoRelatorio } from '../relatorio';
+import { formatarNumero, formatarPercentual as pct } from '../stats';
+import { ItemConferido } from '../types';
 import { useVisitados } from '../VisitadosContext';
 
+function Conferencia({ itens }: { itens: ItemConferido[] }) {
+  return itens.map((i) => (
+    <Text key={i.nome} style={[estilo.texto, { marginBottom: 6 }]}>
+      {i.conta ? '✅' : '⬜'} {i.nome}
+      {i.motivo ? <Text style={estilo.textoPequeno}> ({i.motivo})</Text> : null}
+    </Text>
+  ));
+}
+
 export default function RelatorioScreen() {
-  const { visitados, cidades } = useVisitados();
-  const mundo = resumoMundo(PAISES, visitados);
-  const continentes = resumoPorContinente(PAISES, visitados);
-  const territorio = resumoSoma(PAISES, visitados, 'area');
-  const populacao = resumoSoma(PAISES, visitados, 'populacao');
-  const ufs = resumoUFs(cidades, UFS);
-  const pct = formatarPercentual;
+  const { visitados, cidades, ufs: ufsMarcadas } = useVisitados();
+  const r = calcularRelatorio(PAISES, visitados, cidades, ufsMarcadas);
+  const { mundo, continentes, territorio, populacao, ufs, bercos, maravilhas, hemisferios } = r;
+  const titulo = (t: string) => <Text style={[estilo.titulo, { marginTop: 24 }]}>{t}</Text>;
 
   return (
     <ScrollView style={estilo.tela} contentContainerStyle={{ paddingBottom: 32 }}>
@@ -28,34 +36,53 @@ export default function RelatorioScreen() {
       <Text style={[estilo.texto, { marginTop: 8 }]}>
         No Brasil, você esteve em {ufs.visitados} dos {ufs.base} estados (contando o Distrito Federal).
       </Text>
+      <View style={{ marginTop: 16 }}>
+        <Botao texto="📤 Compartilhar relatório" onPress={() => compartilharTexto(textoRelatorio(r))} />
+      </View>
 
-      <Text style={[estilo.titulo, { marginTop: 24 }]}>Resumo em barras</Text>
+      {titulo('Resumo em barras')}
       <Barra rotulo="Países" percentual={mundo.percentual} valor={pct(mundo.percentual)} />
       <Barra rotulo="Território" percentual={territorio.percentual} valor={pct(territorio.percentual)} />
       <Barra rotulo="População" percentual={populacao.percentual} valor={pct(populacao.percentual)} />
       <Barra rotulo="Estados do Brasil" percentual={ufs.percentual} valor={pct(ufs.percentual)} />
+      <Barra rotulo="Berços da civilização" percentual={bercos.percentual} valor={pct(bercos.percentual)} />
+      <Barra rotulo="Maravilhas do mundo" percentual={maravilhas.percentual} valor={pct(maravilhas.percentual)} />
 
-      <Text style={[estilo.titulo, { marginTop: 24 }]}>Por continente</Text>
+      {titulo('Por continente')}
       {continentes.map((c) => (
-        <Barra
-          key={c.continente}
-          rotulo={c.continente}
-          percentual={c.percentual}
-          valor={`${c.visitados} de ${c.base} (${pct(c.percentual)})`}
-        />
+        <Barra key={c.continente} rotulo={c.continente} percentual={c.percentual} valor={`${c.visitados} de ${c.base} (${pct(c.percentual)})`} />
       ))}
 
-      <Text style={[estilo.titulo, { marginTop: 24 }]}>Estados do Brasil que faltam</Text>
+      {titulo(`Berços da civilização: ${bercos.visitados} de ${bercos.base}`)}
+      <Text style={[estilo.textoPequeno, { marginBottom: 8 }]}>Conta quando você esteve em pelo menos um país da região.</Text>
+      <Conferencia itens={bercos.itens} />
+
+      {titulo(`Maravilhas do mundo: ${maravilhas.visitados} de ${maravilhas.base}`)}
+      <Text style={[estilo.textoPequeno, { marginBottom: 8 }]}>Conta quando há uma cidade sua a até 50 km da maravilha.</Text>
+      <Conferencia itens={maravilhas.itens} />
+
+      {titulo(`Hemisférios: ${hemisferios.visitados} de 4`)}
+      <Conferencia
+        itens={[
+          { nome: 'Norte', conta: hemisferios.norte },
+          { nome: 'Sul', conta: hemisferios.sul },
+          { nome: 'Leste', conta: hemisferios.leste },
+          { nome: 'Oeste', conta: hemisferios.oeste },
+        ]}
+      />
+      <Text style={estilo.textoPequeno}>Calculado pelas cidades que você marcou.</Text>
+
+      {titulo('Estados do Brasil que faltam')}
       <Text style={estilo.texto}>
         {ufs.faltam.length ? ufs.faltam.map((u) => u.nome).join(', ') + '.' : 'Nenhum! Você já esteve em todos os estados.'}
       </Text>
 
-      <Text style={[estilo.titulo, { marginTop: 24 }]}>De onde vêm os números</Text>
+      {titulo('De onde vêm os números')}
       <Text style={estilo.textoPequeno}>
         Base: {mundo.base} países (193 membros da ONU + Vaticano e Palestina). Territórios, como a Groenlândia, podem ser
         marcados no mapa, mas não entram nas contas. Área: {formatarNumero(territorio.visitados)} de{' '}
         {formatarNumero(territorio.base)} km², calculada a partir do mapa do Natural Earth. População: estimativa do Natural
-        Earth (POP_EST). Estados: contam as cidades do Brasil com UF.
+        Earth (POP_EST). Estados: marcados no mapa ou com cidade do Brasil. Distâncias: fórmula de Haversine.
       </Text>
     </ScrollView>
   );

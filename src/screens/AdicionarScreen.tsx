@@ -12,7 +12,7 @@ import { Cidade, ErroLinha } from '../types';
 import { useVisitados } from '../VisitadosContext';
 
 export default function AdicionarScreen() {
-  const { adicionarCidades, adicionarPaises } = useVisitados();
+  const { adicionarCidades, adicionarPaises, adicionarUFs } = useVisitados();
   const [texto, setTexto] = useState('');
   const [resultados, setResultados] = useState<Lugar[]>([]);
   const [ocupado, setOcupado] = useState('');
@@ -69,9 +69,11 @@ export default function AdicionarScreen() {
         }
       }
       adicionarPaises(r.paises);
+      adicionarUFs(r.ufs);
       adicionarCidades(cidades);
       erros.sort((a, b) => a.linha - b.linha);
-      const resumo = `Importados: ${r.paises.length} país(es) e ${cidades.length} cidade(s).`;
+      const estados = r.ufs.length ? `, ${r.ufs.length} estado(s)` : '';
+      const resumo = `Importados: ${r.paises.length} país(es)${estados} e ${cidades.length} cidade(s).`;
       setMensagem([resumo, descreverErros(erros)].filter(Boolean).join('\n\n'));
       Alert.alert('Importação concluída', resumo + (erros.length ? `\n${erros.length} linha(s) com problema: veja na tela.` : ''));
     } catch {

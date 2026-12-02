@@ -1,14 +1,15 @@
 import Papa from 'papaparse';
-import { Pais, ResultadoCsv, UF } from './types';
+import { Cidade, Pais, ResultadoCsv, UF } from './types';
 
 export const CABECALHO = ['tipo', 'pais_iso3', 'cidade', 'uf_estado', 'ano', 'latitude', 'longitude'];
 
 /**
  * Lê o texto do CSV e separa linhas válidas e inválidas (função pura, sem rede).
  * Formato: tipo,pais_iso3,cidade,uf_estado,ano,latitude,longitude
+ * tipo = pais | cidade | estado ("estado" é uma extensão do app para UFs marcadas por toque: estado,BRA,,SP,,,)
  */
 export function interpretarCsv(texto: string, paises: Pais[], ufs: UF[]): ResultadoCsv {
-  const resultado: ResultadoCsv = { paises: [], cidades: [], erros: [] };
+  const resultado: ResultadoCsv = { paises: [], ufs: [], cidades: [], erros: [] };
   const conhecidos = new Set(paises.map((p) => p.iso));
   const siglas = new Set(ufs.map((u) => u.sigla));
   const anoAtual = new Date().getFullYear();
@@ -31,7 +32,7 @@ export function interpretarCsv(texto: string, paises: Pais[], ufs: UF[]): Result
 
     const tipo = v('tipo').toLowerCase();
     const iso = v('pais_iso3').toUpperCase();
-    if (tipo !== 'pais' && tipo !== 'cidade') return erro('tipo deve ser "pais" ou "cidade"');
+    if (tipo !== 'pais' && tipo !== 'cidade' && tipo !== 'estado') return erro('tipo deve ser "pais", "cidade" ou "estado"');
     if (!conhecidos.has(iso)) return erro(`país desconhecido (${iso || 'vazio'})`);
 
     let ano: number | undefined;
@@ -41,6 +42,13 @@ export function interpretarCsv(texto: string, paises: Pais[], ufs: UF[]): Result
     }
     if (tipo === 'pais') {
       resultado.paises.push(iso);
+      return;
+    }
+    if (tipo === 'estado') {
+      const sigla = v('uf_estado').toUpperCase();
+      if (iso !== 'BRA') return erro('tipo "estado" só vale para o Brasil (BRA)');
+      if (!siglas.has(sigla)) return erro(`UF desconhecida (${sigla || 'vazia'})`);
+      resultado.ufs.push(sigla);
       return;
     }
 
@@ -70,4 +78,14 @@ export function descreverErros(erros: { linha: number; motivo: string }[]): stri
   const n = erros.length;
   const lista = erros.map((e) => `linha ${e.linha} – ${e.motivo}`).join('\n');
   return `${n} ${n === 1 ? 'linha não pôde ser importada' : 'linhas não puderam ser importadas'}:\n${lista}`;
+}
+
+/** Gera o CSV (mesmo formato da importação) com os países, estados e cidades marcados. */
+export function gerarCsv(visitados: string[], ufsMarcadas: string[], cidades: Cidade[]): string {
+  const linhas: (string | number)[][] = [
+    ...[...visitados].sort().map((iso) => ['pais', iso, '', '', '', '', '']),
+    ...[...ufsMarcadas].sort().map((uf) => ['estado', 'BRA', '', uf, '', '', '']),
+    ...cidades.map((c) => ['cidade', c.paisIso, c.nome, c.uf ?? '', c.ano ?? '', c.lat.toFixed(5), c.lon.toFixed(5)]),
+  ];
+  return Papa.unparse({ fields: CABECALHO, data: linhas }, { newline: '\n' }) + '\n';
 }

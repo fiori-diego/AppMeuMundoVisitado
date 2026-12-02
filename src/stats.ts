@@ -1,4 +1,15 @@
-import { Cidade, Pais, Resumo, ResumoContinente, ResumoUFs, UF } from './types';
+import {
+  Berco,
+  Cidade,
+  Maravilha,
+  Pais,
+  Resumo,
+  ResumoContinente,
+  ResumoHemisferios,
+  ResumoLista,
+  ResumoUFs,
+  UF,
+} from './types';
 
 /** Nomes dos continentes do Natural Earth em português. */
 export const CONTINENTES_PT: Record<string, string> = {
@@ -66,9 +77,15 @@ export function resumoSoma(paises: Pais[], visitados: string[], campo: 'area' | 
   return { visitados: v, base: total, percentual: percentual(v, total) };
 }
 
-/** % dos estados do Brasil: UFs com ao menos uma cidade visitada ÷ 27 × 100, e quais faltam. */
-export function resumoUFs(cidades: Cidade[], ufs: UF[]): ResumoUFs {
-  const comCidade = new Set(cidades.filter((c) => c.paisIso === 'BRA' && c.uf).map((c) => c.uf));
+/** UFs que contam como visitadas: marcadas por toque ou com ao menos uma cidade do Brasil. */
+export function ufsVisitadas(cidades: Cidade[], ufsMarcadas: string[] = []): string[] {
+  const deCidades = cidades.filter((c) => c.paisIso === 'BRA' && c.uf).map((c) => c.uf as string);
+  return [...new Set([...ufsMarcadas, ...deCidades])];
+}
+
+/** % dos estados do Brasil: UFs visitadas (por toque ou por cidade) ÷ 27 × 100, e quais faltam. */
+export function resumoUFs(cidades: Cidade[], ufs: UF[], ufsMarcadas: string[] = []): ResumoUFs {
+  const comCidade = new Set(ufsVisitadas(cidades, ufsMarcadas));
   const visitadas = ufs.filter((u) => comCidade.has(u.sigla)).length;
   return {
     visitados: visitadas,
@@ -91,4 +108,52 @@ export function juntarPaises(visitados: string[], novos: string[]): string[] {
 /** "8.499.361" */
 export function formatarNumero(n: number): string {
   return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+
+/** Distância em km entre dois pontos pela fórmula de Haversine (raio médio da Terra 6371 km). */
+export function haversine(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const R = 6371;
+  const rad = (g: number) => (g * Math.PI) / 180;
+  const dLat = rad(lat2 - lat1);
+  const dLon = rad(lon2 - lon1);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
+
+/** Berços da civilização: conta se a pessoa esteve em pelo menos um país associado. ÷ 6 × 100. */
+export function resumoBercos(bercos: Berco[], visitados: string[], nomeDoPais: (iso: string) => string = (i) => i): ResumoLista {
+  const marcados = new Set(visitados);
+  const itens = bercos.map((b) => {
+    const achou = b.paises.filter((iso) => marcados.has(iso));
+    return { nome: b.nome, conta: achou.length > 0, motivo: achou.length ? achou.map(nomeDoPais).join(', ') : undefined };
+  });
+  const v = itens.filter((i) => i.conta).length;
+  return { visitados: v, base: bercos.length, percentual: percentual(v, bercos.length), itens };
+}
+
+/** Maravilhas: conta se há uma cidade marcada a até `raioKm` (50 km) da maravilha. ÷ 7 × 100. */
+export function resumoMaravilhas(maravilhas: Maravilha[], cidades: Cidade[], raioKm = 50): ResumoLista {
+  const itens = maravilhas.map((m) => {
+    let melhor: { nome: string; km: number } | undefined;
+    for (const c of cidades) {
+      const km = haversine(m.lat, m.lon, c.lat, c.lon);
+      if (km <= raioKm && (!melhor || km < melhor.km)) melhor = { nome: c.nome, km };
+    }
+    return { nome: m.nome, conta: !!melhor, motivo: melhor ? `${melhor.nome}, a ${Math.round(melhor.km)} km` : undefined };
+  });
+  const v = itens.filter((i) => i.conta).length;
+  return { visitados: v, base: maravilhas.length, percentual: percentual(v, maravilhas.length), itens };
+}
+
+/**
+ * Indicador livre – hemisférios: em quantos dos 4 hemisférios (Norte, Sul, Leste, Oeste)
+ * há ao menos uma cidade visitada. Latitude 0 e longitude 0 contam para os dois lados.
+ */
+export function resumoHemisferios(cidades: Cidade[]): ResumoHemisferios {
+  const norte = cidades.some((c) => c.lat >= 0);
+  const sul = cidades.some((c) => c.lat <= 0);
+  const leste = cidades.some((c) => c.lon >= 0);
+  const oeste = cidades.some((c) => c.lon <= 0);
+  const v = [norte, sul, leste, oeste].filter(Boolean).length;
+  return { visitados: v, base: 4, percentual: percentual(v, 4), norte, sul, leste, oeste };
 }

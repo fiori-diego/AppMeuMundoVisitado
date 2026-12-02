@@ -1,6 +1,9 @@
-import { SectionList, Text, View } from 'react-native';
+import { Alert, SectionList, Text, View } from 'react-native';
 import { Botao } from '../componentes';
+import { gerarCsv } from '../csv';
+import UFS from '../data/ufs.json';
 import { COR, estilo } from '../estilo';
+import { exportarCsv } from '../exportar';
 import { confirmar, confirmarRemocao, nomeDoPais } from '../paises';
 import { useVisitados } from '../VisitadosContext';
 
@@ -11,7 +14,7 @@ interface Item {
 }
 
 export default function ViagensScreen() {
-  const { visitados, cidades, alternar, removerCidade } = useVisitados();
+  const { visitados, cidades, ufs, alternar, alternarUF, removerCidade } = useVisitados();
   const porNome = (a: Item, b: Item) => a.titulo.localeCompare(b.titulo, 'pt');
 
   const paises: Item[] = visitados
@@ -20,6 +23,13 @@ export default function ViagensScreen() {
       titulo: nomeDoPais(iso),
       remover: () => confirmarRemocao(iso, cidades.filter((c) => c.paisIso === iso).length, () => alternar(iso)),
     }))
+    .sort(porNome);
+  // Só os estados marcados por toque; os que contam por causa de uma cidade aparecem na lista de cidades.
+  const estados: Item[] = ufs
+    .map((sigla) => {
+      const nome = UFS.find((u) => u.sigla === sigla)?.nome ?? sigla;
+      return { chave: `UF-${sigla}`, titulo: nome, remover: () => confirmar('Desmarcar estado', `Você quer tirar ${nome} da sua lista?`, () => alternarUF(sigla)) };
+    })
     .sort(porNome);
   const listaCidades: Item[] = cidades
     .map((c) => {
@@ -32,12 +42,29 @@ export default function ViagensScreen() {
     })
     .sort(porNome);
 
+  async function exportar() {
+    try {
+      await exportarCsv(gerarCsv(visitados, ufs, cidades));
+    } catch {
+      Alert.alert('Não foi possível exportar', 'Tente de novo daqui a pouco.');
+    }
+  }
+
   return (
     <SectionList
       style={estilo.tela}
       contentContainerStyle={{ paddingBottom: 32 }}
+      ListHeaderComponent={
+        <View style={{ marginBottom: 8 }}>
+          <Text style={estilo.texto}>Guarde uma cópia ou envie suas viagens em um arquivo CSV.</Text>
+          <View style={{ marginTop: 8 }}>
+            <Botao texto="📤 Exportar CSV" onPress={exportar} desabilitado={!visitados.length} dica="Exportar minhas viagens em CSV" />
+          </View>
+        </View>
+      }
       sections={[
         { titulo: `Países (${paises.length})`, data: paises },
+        { titulo: `Estados do Brasil (${estados.length})`, data: estados },
         { titulo: `Cidades (${listaCidades.length})`, data: listaCidades },
       ]}
       keyExtractor={(i) => i.chave}

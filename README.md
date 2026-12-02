@@ -1,11 +1,11 @@
-# Meu Mundo Visitado — nível Prata (implementação de referência)
+# Meu Mundo Visitado — nível Ouro (implementação de referência)
 
 App em React Native + TypeScript (Expo) em que a pessoa marca no mapa os países e as cidades que já visitou e vê quanto do mundo conhece.
 Atividade desafio de Desenvolvimento de Aplicativos (EGC181), FHO/UNIARARAS.
 
-**Integrantes:** _(nome e R.A.)_ · **Nível alcançado:** Prata
+**Integrantes:** _(nome e R.A.)_ · **Nível alcançado:** Ouro
 
-A versão só com o Bronze está na tag `bronze` (`git checkout bronze`).
+As versões de cada nível estão nas tags `bronze` e `prata` (ex.: `git checkout bronze`).
 
 ## O que já funciona
 
@@ -15,9 +15,13 @@ A versão só com o Bronze está na tag `bronze` (`git checkout bronze`).
 | RF02 — tocar marca o país (laranja); tocar de novo desmarca, com confirmação | `MapaScreen.tsx`, `src/paises.ts` |
 | RF03 — busca de cidade pelo nome na Nominatim; a cidade vira um marcador azul e o país dela é marcado | `src/nominatim.ts`, `src/screens/AdicionarScreen.tsx` |
 | RF04 — importação de CSV com validação; linhas inválidas são ignoradas e listadas | `src/csv.ts`, `AdicionarScreen.tsx` |
-| RF05 — países e cidades salvos no AsyncStorage | `src/VisitadosContext.tsx` |
-| RF06 — lista de países e cidades com remoção (com confirmação) | `src/screens/ViagensScreen.tsx` |
-| Relatório — % de países (base 195), % por continente, % do território, % da população, % dos estados do Brasil (e quais faltam), gráfico de barras | `src/screens/RelatorioScreen.tsx`, `src/stats.ts` |
+| Estados do Brasil por toque: botão **🇧🇷 Estados** no Mapa mostra as 27 UFs (malha do IBGE); tocar marca o estado (e o Brasil), tocar de novo desmarca com confirmação | `MapaScreen.tsx`, `src/mapaHtml.ts` |
+| RF05 — países, estados e cidades salvos no AsyncStorage | `src/VisitadosContext.tsx` |
+| RF06 — lista de países, estados e cidades com remoção (com confirmação) | `src/screens/ViagensScreen.tsx` |
+| Exportar CSV: botão **📤 Exportar CSV** em Minhas viagens gera `minhas_viagens.csv` (mesmo formato da importação) e abre o compartilhamento | `gerarCsv()` em `src/csv.ts`, `src/exportar.ts` |
+| Relatório — % de países (base 195), % por continente, % do território, % da população, % dos estados do Brasil (e quais faltam), gráfico de barras | `src/screens/RelatorioScreen.tsx`, `src/stats.ts`, `src/relatorio.ts` |
+| Ouro — berços da civilização, maravilhas do mundo (Haversine, 50 km), indicador livre (hemisférios) | `src/stats.ts`, `src/data/bercos.json`, `src/data/maravilhas.json` |
+| Ouro — compartilhar o relatório como texto (botão **📤 Compartilhar relatório**) | `textoRelatorio()` em `src/relatorio.ts` |
 | 4 telas em abas: Mapa, Adicionar (cidade/CSV), Minhas viagens, Relatório | `App.tsx` |
 | RF08 — fonte ≥ 18, botões ≥ 48 dp, alto contraste, ícones sempre com texto, frases simples, confirmação antes de excluir | `src/estilo.ts`, `src/componentes.tsx` |
 
@@ -29,7 +33,7 @@ Pré-requisitos: Node.js 20+ e o app **Expo Go** no celular (mesma rede Wi-Fi do
 npm install
 npx expo start        # leia o QR code com o Expo Go
 npx tsc --noEmit      # checagem de tipos
-npm test              # testes unitários de src/stats.ts e src/csv.ts (Jest)
+npm test              # testes unitários de stats.ts, csv.ts e relatorio.ts (Jest)
 ```
 
 O mapa e a busca de cidades precisam de internet (tiles do OpenStreetMap, Leaflet e Nominatim vêm da rede).
@@ -49,7 +53,9 @@ Para testar a importação, copie `exemplo_viagens.csv` para o celular (Drive, e
 - Regras da política de uso: no máximo 1 requisição por segundo (`esperarVez()` em `nominatim.ts`), `User-Agent` identificando o app e busca só quando a pessoa toca em **Buscar**, nunca a cada letra.
 - CSV: `expo-document-picker` escolhe o arquivo, `File.text()` do `expo-file-system` lê e o `papaparse` interpreta. A validação fica em `interpretarCsv()`, uma função pura testada. Ela recusa tipo inválido, país desconhecido, cidade sem nome, UF inexistente, ano fora de 1900–ano atual e coordenadas incompletas ou fora do intervalo. Cidades sem coordenadas são procuradas na Nominatim, uma por segundo.
 - `exemplo_viagens.csv` tem 19 linhas de dados: 3 países, 14 cidades (2 sem coordenadas: Cusco e Porto) e 2 linhas com erro de propósito (linha 19: país `XYZ`; linha 20: UF `ZZ`), para mostrar a mensagem de linhas ignoradas.
-- Desmarcar um país também tira as cidades dele (o alerta avisa). Tirar uma cidade não desmarca o país.
+- Extensão do formato: `tipo = estado` guarda um estado marcado por toque, ex.: `estado,BRA,,SP,,,`. Assim o CSV exportado volta inteiro na importação (há teste de ida e volta).
+- O CSV exportado tem uma linha `pais` por país marcado, uma `estado` por UF tocada e uma `cidade` por cidade (com coordenadas, 5 casas). O ano dos países do CSV importado não é guardado.
+- Desmarcar um país também tira as cidades dele (o alerta avisa); desmarcar o Brasil tira também os estados. Desmarcar um estado tira as cidades daquele estado. Tirar uma cidade não desmarca o país.
 
 ## Dados (GeoJSON)
 
@@ -66,7 +72,13 @@ Para testar a importação, copie `exemplo_viagens.csv` para o celular (Drive, e
 - Área: o Natural Earth não traz um campo de área, então o script calcula a área geodésica de cada país a partir dos polígonos originais (mesma fórmula do `@turf/area`, raio médio da Terra 6.371.008,8 m; os buracos são descontados). Ex.: Brasil ≈ 8,50 milhões de km².
 - Código ISO: usa `ISO_A3`; quando vem `-99` (França, Noruega…) usa `ISO_A3_EH` e depois `ADM0_A3`.
 - Continente: campo `CONTINENT`. Os países que o Natural Earth coloca em "Seven seas (open ocean)" (Maldivas, Maurício, Seicheles…) recebem o continente pelo campo `REGION_UN`.
-- `src/data/ufs.json`: lista das 27 UFs (26 estados + DF), usada como base do indicador de estados.
+- `src/data/ufs.json`: lista das 27 UFs (26 estados + DF) com o código do IBGE, base do indicador de estados.
+- `src/data/ufs-mapa.json`: polígonos das UFs da **API de malhas do IBGE** (qualidade mínima, ~87 KB), gerados por `scripts/gerar-ufs.js`:
+  ```bash
+  # baixe: https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo%2Bjson&qualidade=minima&intrarregiao=UF
+  node scripts/gerar-ufs.js caminho/ufs.geojson
+  ```
+- `src/data/bercos.json` e `src/data/maravilhas.json`: as listas de referência do enunciado.
 - `scripts/base195.json` lista os 195 códigos da base (193 membros da ONU + Vaticano e Palestina). O script confere que os 195 existem no GeoJSON. Resultado: África 54, Ásia 48, Europa 44, América do Norte 23, Oceania 14, América do Sul 12.
 
 ## Fórmulas (`src/stats.ts`, funções puras e testadas)
@@ -75,7 +87,11 @@ Para testar a importação, copie `exemplo_viagens.csv` para o celular (Drive, e
 - **% por continente** = países visitados da base no continente ÷ países da base no continente × 100.
 - **% do território mundial** = soma da área dos países visitados da base ÷ soma da área dos 195 países × 100.
 - **% da população mundial** = soma do POP_EST dos países visitados da base ÷ soma do POP_EST dos 195 países × 100 ("lá vivem X% das pessoas do mundo").
-- **% dos estados do Brasil** = UFs com ao menos uma cidade visitada ÷ 27 × 100. A tela também lista as UFs que faltam.
+- **% dos estados do Brasil** = UFs visitadas ÷ 27 × 100. Uma UF conta se foi marcada por toque **ou** se tem ao menos uma cidade visitada. A tela também lista as UFs que faltam.
+- **Berços da civilização** = berços com pelo menos um país associado visitado ÷ 6 × 100.
+- **Maravilhas do Mundo Moderno** = maravilhas com uma cidade marcada a até 50 km ÷ 7 × 100. Distância pela fórmula de Haversine (R = 6371 km):
+  `d = 2R · asin( √( sin²(Δφ/2) + cos φ1 · cos φ2 · sin²(Δλ/2) ) )`, com φ = latitude e λ = longitude em radianos. A tela mostra a cidade mais próxima (ex.: "Rio de Janeiro, a 6 km").
+- **Indicador livre – hemisférios** = quantos dos 4 hemisférios (Norte, Sul, Leste, Oeste) têm ao menos uma cidade visitada ÷ 4 × 100. Latitude/longitude 0 contam para os dois lados.
 - Percentuais com 1 casa decimal e vírgula (ex.: "Você conhece 14 dos 195 países do mundo (7,2%).").
 - Territórios que não são países da base (Groenlândia, Porto Rico, Antártida…) podem ser marcados no mapa, mas não entram em nenhuma das contas.
 - Gráfico: barras horizontais feitas com `View` (componente `Barra`), sem biblioteca de gráficos.
@@ -86,10 +102,12 @@ Para testar a importação, copie `exemplo_viagens.csv` para o celular (Drive, e
 App.tsx                    navegação por abas
 src/types.ts               tipos (Pais, Cidade, UF, Resumo, ResultadoCsv...)
 src/stats.ts               cálculos puros
-src/csv.ts                 leitura e validação do CSV (pura)
+src/csv.ts                 leitura/validação e geração do CSV (puras)
+src/relatorio.ts           junta todos os indicadores e gera o texto para compartilhar
+src/exportar.ts            salvar/compartilhar CSV (expo-sharing) e texto (Share)
 src/nominatim.ts           serviço da API Nominatim
 src/componentes.tsx        Botao e Barra (gráfico)
-src/__tests__/             testes de stats.ts e csv.ts
+src/__tests__/             testes de stats.ts, csv.ts e relatorio.ts
 src/VisitadosContext.tsx   estado + AsyncStorage
 src/paises.ts              dados dos países + confirmação de remoção
 src/mapaHtml.ts            página do Leaflet
@@ -102,4 +120,5 @@ scripts/                   processamento do GeoJSON
 
 - Países muito pequenos (Vaticano, Mônaco, San Marino) exigem bastante zoom para tocar.
 - A cidade é adicionada pela busca; o toque longo com geocodificação reversa não foi feito (o enunciado pede uma das duas formas).
-- Ouro (berços da civilização, maravilhas com Haversine, indicador livre, exportar o relatório) ainda não foi feito.
+- O relatório é compartilhado como texto (não como imagem ou PDF).
+- O indicador de hemisférios usa só as cidades; países marcados sem cidade não entram nele.
