@@ -2,6 +2,7 @@
  "id": "cumes",
  "titulo": "Sete Cumes",
  "icone": "⛰️",
+ "cor": "#56B4E9",
  "descricao": "A montanha mais alta de cada continente. Conta quando você marca que visitou a região (não precisa ter escalado!).",
  "adicionaCidade": false,
  "fonte": "Lista de Dick Bass (com o Kosciuszko na Oceania); coordenadas aproximadas",

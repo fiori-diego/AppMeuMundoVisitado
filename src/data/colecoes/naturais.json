@@ -2,6 +2,7 @@
  "id": "naturais",
  "titulo": "Maravilhas da Natureza",
  "icone": "🌿",
+ "cor": "#009E73",
  "descricao": "As 7 Maravilhas da Natureza escolhidas em 2011. Conta quando você marca o lugar.",
  "adicionaCidade": false,
  "fonte": "Lista oficial da votação de 2011; coordenadas aproximadas",

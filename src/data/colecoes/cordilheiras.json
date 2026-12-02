@@ -2,6 +2,7 @@
  "id": "cordilheiras",
  "titulo": "Cordilheiras",
  "icone": "🏔️",
+ "cor": "#8C6D31",
  "descricao": "Grandes cadeias de montanhas do mundo. Conta quando você marca que esteve na região.",
  "fonte": "Lista do projeto; coordenadas aproximadas de um ponto central",
  "adicionaCidade": false,

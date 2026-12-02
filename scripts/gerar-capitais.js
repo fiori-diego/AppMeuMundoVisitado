@@ -45,6 +45,7 @@ const colecao = {
   id: 'capitais',
   titulo: 'Capitais',
   icone: '🏙️',
+  cor: '#6A3D9A', // cor do marcador no mapa
   descricao: 'As capitais dos 195 países (alguns têm mais de uma, como Bolívia e África do Sul). Conta quando você marca a capital ou tem uma cidade a até 20 km.',
   fonte: 'Wikidata (CC0), propriedade P36 – capital',
   raioKm: 20,

@@ -2,6 +2,7 @@
  "id": "museus",
  "titulo": "Museus",
  "icone": "🖼️",
+ "cor": "#CC79A7",
  "descricao": "50 museus importantes do mundo. Ao marcar, a cidade do museu entra nas suas cidades. Também conta se você tem uma cidade a até 5 km.",
  "fonte": "Seleção do projeto (critério: acervo e visitação); coordenadas aproximadas",
  "raioKm": 5,

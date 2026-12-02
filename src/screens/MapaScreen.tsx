@@ -25,13 +25,13 @@ export default function MapaScreen() {
   const [aviso, setAviso] = useState('Toque em um país para marcar que você já esteve lá.');
   const ufsContadas = ufsVisitadas(cidades, ufs);
 
-  // Sempre que as listas mudam, pinta países e estados e põe os marcadores das cidades (azuis) e dos lugares (roxos).
+  // Sempre que as listas mudam, pinta países e estados e põe os marcadores das cidades e dos lugares (cor e emoji de cada coleção).
   useEffect(() => {
     if (!pronto) return;
     const pontos = cidades.map((c) => ({ nome: c.nome, lat: c.lat, lon: c.lon }));
     const pontosLugares = lugares.flatMap((ch) => {
       const l = lugarPorChave(ch);
-      return l ? [{ nome: `${l.colecao.icone} ${l.item.nome}`, lat: l.item.lat, lon: l.item.lon }] : [];
+      return l ? [{ nome: l.item.nome, lat: l.item.lat, lon: l.item.lon, colecao: l.colecao.id }] : [];
     });
     const js = `window.pintar(${JSON.stringify(visitados)}, ${JSON.stringify(pontos)}, ${JSON.stringify(ufsContadas)}, ${JSON.stringify(pontosLugares)}); true;`;
     web.current?.injectJavaScript(js);

@@ -2,6 +2,7 @@
  "id": "maravilhas",
  "titulo": "Maravilhas do Mundo Moderno",
  "icone": "🗿",
+ "cor": "#D55E00",
  "descricao": "As 7 maravilhas escolhidas em 2007. Conta quando você marca o lugar ou tem uma cidade a até 50 km dele.",
  "fonte": "Lista do enunciado da atividade",
  "raioKm": 50,

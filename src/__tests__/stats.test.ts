@@ -143,7 +143,7 @@ describe('berços e maravilhas', () => {
 describe('coleções', () => {
   const c = (nome: string, lat: number, lon: number): Cidade => ({ id: nome, nome, paisIso: 'BRA', lat, lon });
   const maravilhas: Colecao = {
-    id: 'maravilhas', titulo: 'Maravilhas', icone: '🗿', descricao: '', fonte: '', raioKm: 50,
+    id: 'maravilhas', titulo: 'Maravilhas', icone: '🗿', cor: '#D55E00', descricao: '', fonte: '', raioKm: 50,
     itens: [
       { id: 'cristo', nome: 'Cristo Redentor', lat: -22.9519, lon: -43.2105, paises: ['BRA'] },
       { id: 'coliseu', nome: 'Coliseu', lat: 41.8902, lon: 12.4922, paises: ['ITA'] },
@@ -193,7 +193,7 @@ describe('separarBase', () => {
 });
 
 describe('planoMarcacao', () => {
-  const col = (extra: Partial<Colecao>): Colecao => ({ id: 'x', titulo: '', icone: '', descricao: '', fonte: '', itens: [], ...extra });
+  const col = (extra: Partial<Colecao>): Colecao => ({ id: 'x', titulo: '', icone: '', cor: '#000', descricao: '', fonte: '', itens: [], ...extra });
   it('museu: usa a cidade do JSON, sem internet', () => {
     const masp = { id: 'masp', nome: 'MASP', cidade: 'São Paulo', uf: 'SP', lat: -23.56, lon: -46.65, paises: ['BRA'] };
     expect(planoMarcacao(col({ raioKm: 5 }), masp)).toEqual({
@@ -234,7 +234,7 @@ describe('Minha casa e extremos', () => {
 
   it('expande a coleção só quando pedido', () => {
     const item = (id: string) => ({ id, nome: id, lat: 0, lon: 0, paises: ['BRA'] });
-    const museus: Colecao = { id: 'm', titulo: '', icone: '', descricao: '', fonte: '', itens: [item('a')], extra: { rotulo: '', descricao: '', itens: [item('b')] } };
+    const museus: Colecao = { id: 'm', titulo: '', icone: '', cor: '#000', descricao: '', fonte: '', itens: [item('a')], extra: { rotulo: '', descricao: '', itens: [item('b')] } };
     expect(colecaoAtiva(museus, false).itens.map((i) => i.id)).toEqual(['a']);
     expect(colecaoAtiva(museus, true).itens.map((i) => i.id)).toEqual(['a', 'b']);
   });

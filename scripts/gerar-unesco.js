@@ -54,6 +54,7 @@ const colecao = {
   id: 'unesco',
   titulo: 'Patrimônios da UNESCO',
   icone: '🏛️',
+  cor: '#0072B2', // cor do marcador no mapa
   descricao: 'Patrimônios Mundiais da UNESCO. Conta quando você marca o lugar ou tem uma cidade a até 10 km dele.',
   fonte: 'Wikidata (CC0), propriedade P757 – World Heritage Site ID',
   raioKm: 10,

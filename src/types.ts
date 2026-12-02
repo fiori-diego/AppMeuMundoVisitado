@@ -48,6 +48,7 @@ export interface Colecao {
   id: string;
   titulo: string;
   icone: string;
+  cor: string; // cor do marcador no mapa e na legenda
   descricao: string;
   fonte: string;
   raioKm?: number; // se existir, uma cidade a até raioKm do lugar também faz ele contar

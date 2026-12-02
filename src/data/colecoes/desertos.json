@@ -2,6 +2,7 @@
  "id": "desertos",
  "titulo": "Desertos",
  "icone": "🏜️",
+ "cor": "#E6AB02",
  "descricao": "Grandes desertos do mundo, quentes e frios. Conta quando você marca que esteve lá.",
  "fonte": "Lista do projeto; coordenadas aproximadas de um ponto central",
  "adicionaCidade": false,
