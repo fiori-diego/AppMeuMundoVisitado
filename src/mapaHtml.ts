@@ -3,7 +3,7 @@ import ufsMapa from './data/ufs-mapa.json';
 import { COR } from './estilo';
 
 // Página com Leaflet + tiles do OpenStreetMap + polígonos do Natural Earth.
-// A página avisa o app com postMessage; o app chama window.pintar(paises, cidades, ufs) e window.modo('pais' | 'uf').
+// A página avisa o app com postMessage; o app chama window.pintar(paises, cidades, ufs, lugares) e window.modo('pais' | 'uf').
 export const MAPA_HTML = `<!DOCTYPE html>
 <html><head>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -63,8 +63,15 @@ export const MAPA_HTML = `<!DOCTYPE html>
 
   var marcadores = L.layerGroup().addTo(mapa);
 
-  // lista = países visitados (ISO alfa-3); cidades = [{ nome, lat, lon }]; ufs = siglas visitadas
-  window.pintar = function (lista, cidades, ufs) {
+  var marcadoresLugares = L.layerGroup().addTo(mapa);
+
+  // lista = países visitados (ISO alfa-3); cidades e lugares = [{ nome, lat, lon }]; ufs = siglas visitadas
+  window.pintar = function (lista, cidades, ufs, lugares) {
+    marcadoresLugares.clearLayers();
+    (lugares || []).forEach(function (l) {
+      L.circleMarker([l.lat, l.lon], { radius: 9, color: '#FFFFFF', weight: 2, fillColor: '#8E24AA', fillOpacity: 1 })
+        .bindTooltip(l.nome).addTo(marcadoresLugares);
+    });
     ufsVisitadas = {};
     (ufs || []).forEach(function (s) { ufsVisitadas[s] = true; });
     camadaUF.setStyle(function (f) { return corUF(f.properties.sigla); });

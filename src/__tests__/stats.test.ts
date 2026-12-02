@@ -10,11 +10,13 @@ import {
   resumoSoma,
   resumoBercos,
   resumoHemisferios,
-  resumoMaravilhas,
+  resumoColecao,
+  cidadeProxima,
+  chaveLugar,
   resumoUFs,
   haversine,
 } from '../stats';
-import { Cidade, Pais } from '../types';
+import { Cidade, Colecao, Pais } from '../types';
 import paisesReais from '../data/paises.json';
 
 const p = (iso: string, continente: string, base195 = true, area = 10, populacao = 100): Pais => ({
@@ -130,15 +132,38 @@ describe('berços e maravilhas', () => {
     expect(r.percentual).toBe(50);
     expect(r.itens[0]).toEqual({ nome: 'Mesopotâmia', conta: true, motivo: 'SYR' });
   });
-  const maravilhas = [{ nome: 'Cristo Redentor', local: 'Rio', lat: -22.9519, lon: -43.2105 }];
+});
+
+describe('coleções', () => {
   const c = (nome: string, lat: number, lon: number): Cidade => ({ id: nome, nome, paisIso: 'BRA', lat, lon });
-  it('maravilha conta com cidade a até 50 km', () => {
-    const r = resumoMaravilhas(maravilhas, [c('Niterói', -22.8832, -43.1034), c('Rio de Janeiro', -22.9068, -43.1729)]);
+  const maravilhas: Colecao = {
+    id: 'maravilhas', titulo: 'Maravilhas', icone: '🗿', descricao: '', fonte: '', raioKm: 50,
+    itens: [
+      { id: 'cristo', nome: 'Cristo Redentor', lat: -22.9519, lon: -43.2105, paises: ['BRA'] },
+      { id: 'coliseu', nome: 'Coliseu', lat: 41.8902, lon: 12.4922, paises: ['ITA'] },
+    ],
+  };
+  it('item conta com cidade a até raioKm (Haversine)', () => {
+    const r = resumoColecao(maravilhas, [], [c('Niterói', -22.8832, -43.1034), c('Rio de Janeiro', -22.9068, -43.1729)]);
     expect(r.visitados).toBe(1);
     expect(r.itens[0].motivo).toBe('Rio de Janeiro, a 6 km');
   });
-  it('maravilha não conta com cidade longe', () => {
-    expect(resumoMaravilhas(maravilhas, [c('São Paulo', -23.55, -46.63)]).visitados).toBe(0);
+  it('item não conta com cidade longe', () => {
+    expect(resumoColecao(maravilhas, [], [c('São Paulo', -23.55, -46.63)]).visitados).toBe(0);
+  });
+  it('item marcado pela pessoa conta, mesmo sem cidade', () => {
+    const r = resumoColecao(maravilhas, [chaveLugar('maravilhas', 'coliseu'), 'outra:coliseu'], []);
+    expect(r).toMatchObject({ visitados: 1, base: 2, percentual: 50 });
+    expect(r.itens[1].motivo).toBe('marcado por você');
+  });
+  it('sem raioKm, só conta o que foi marcado', () => {
+    const semRaio = { ...maravilhas, raioKm: undefined };
+    expect(resumoColecao(semRaio, [], [c('Rio de Janeiro', -22.9068, -43.1729)]).visitados).toBe(0);
+  });
+  it('acha a cidade mais próxima dentro do raio', () => {
+    const cs = [c('A', 0, 0.05), c('B', 0, 0.01)];
+    expect(cidadeProxima(cs, 0, 0, 10)?.cidade.nome).toBe('B');
+    expect(cidadeProxima(cs, 10, 10, 10)).toBeUndefined();
   });
 });
 

@@ -5,19 +5,25 @@ import { Cidade, Pais } from '../types';
 
 describe('relatório completo', () => {
   const rio: Cidade = { id: '1', nome: 'Rio de Janeiro', paisIso: 'BRA', uf: 'RJ', lat: -22.9068, lon: -43.1729 };
-  const r = calcularRelatorio(paises as Pais[], ['BRA', 'EGY'], [rio], ['SP']);
+  const r = calcularRelatorio(paises as Pais[], ['BRA', 'EGY'], [rio], ['SP'], ['unesco:89', 'cumes:everest']);
 
   it('usa as listas de referência do projeto', () => {
     expect(r.bercos.base).toBe(6);
     expect(r.bercos.itens.find((b) => b.conta)?.motivo).toBe('Egito');
-    expect(r.maravilhas.base).toBe(7);
-    expect(r.maravilhas.visitados).toBe(1); // Cristo Redentor
+    const col = (id: string) => r.colecoes.find((c) => c.id === id)!;
+    expect(col('maravilhas')).toMatchObject({ base: 7, visitados: 1 }); // Cristo Redentor, pela cidade do Rio
+    expect(col('cumes').visitados).toBe(1);
+    expect(col('naturais').base).toBe(7);
+    expect(col('unesco').base).toBeGreaterThan(1200);
+    // Cairo histórico (marcado) + Cais do Valongo e Floresta da Tijuca (a menos de 10 km do Rio)
+    expect(col('unesco').itens.filter((i) => i.conta).map((i) => i.nome).sort()).toEqual(['Cairo histórico', 'Cais do Valongo', 'Floresta da Tijuca']);
     expect(r.ufs.visitados).toBe(2); // SP (toque) + RJ (cidade)
   });
 
   it('gera um texto para compartilhar', () => {
     const t = textoRelatorio(r);
     expect(t).toContain('Conheço 2 dos 195 países do mundo (1,0%).');
-    expect(t).toContain('Maravilhas do mundo: 1 de 7 – Cristo Redentor.');
+    expect(t).toContain('Maravilhas do Mundo Moderno: 1 de 7 – Cristo Redentor.');
+    expect(t).toMatch(/Patrimônios da UNESCO: 3 de \d+ \(0,2%\)\./);
   });
 });

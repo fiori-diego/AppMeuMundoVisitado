@@ -1,0 +1,17 @@
+{
+ "id": "cumes",
+ "titulo": "Sete Cumes",
+ "icone": "⛰️",
+ "descricao": "A montanha mais alta de cada continente. Conta quando você marca que visitou a região (não precisa ter escalado!).",
+ "adicionaCidade": false,
+ "fonte": "Lista de Dick Bass (com o Kosciuszko na Oceania); coordenadas aproximadas",
+ "itens": [
+  {"id":"everest","nome":"Monte Everest (8.849 m)","local":"Ásia – Nepal/China","lat":27.9881,"lon":86.925,"paises":["NPL","CHN"]},
+  {"id":"aconcagua","nome":"Aconcágua (6.961 m)","local":"América do Sul – Argentina","lat":-32.6532,"lon":-70.0109,"paises":["ARG"]},
+  {"id":"denali","nome":"Denali (6.190 m)","local":"América do Norte – Alasca, EUA","lat":63.0692,"lon":-151.007,"paises":["USA"]},
+  {"id":"kilimanjaro","nome":"Kilimanjaro (5.895 m)","local":"África – Tanzânia","lat":-3.0674,"lon":37.3556,"paises":["TZA"]},
+  {"id":"elbrus","nome":"Monte Elbrus (5.642 m)","local":"Europa – Rússia","lat":43.3499,"lon":42.4453,"paises":["RUS"]},
+  {"id":"vinson","nome":"Maciço Vinson (4.892 m)","local":"Antártida","lat":-78.5254,"lon":-85.6171,"paises":["ATA"]},
+  {"id":"kosciuszko","nome":"Monte Kosciuszko (2.228 m)","local":"Oceania – Austrália","lat":-36.4559,"lon":148.2636,"paises":["AUS"]}
+ ]
+}

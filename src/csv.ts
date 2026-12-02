@@ -6,10 +6,12 @@ export const CABECALHO = ['tipo', 'pais_iso3', 'cidade', 'uf_estado', 'ano', 'la
 /**
  * Lê o texto do CSV e separa linhas válidas e inválidas (função pura, sem rede).
  * Formato: tipo,pais_iso3,cidade,uf_estado,ano,latitude,longitude
- * tipo = pais | cidade | estado ("estado" é uma extensão do app para UFs marcadas por toque: estado,BRA,,SP,,,)
+ * tipo = pais | cidade | estado | lugar. Extensões do app:
+ *   estado,BRA,,SP,,,          UF marcada por toque
+ *   lugar,EGY,unesco:89,,,,    lugar de uma coleção (a chave vai na coluna "cidade")
  */
-export function interpretarCsv(texto: string, paises: Pais[], ufs: UF[]): ResultadoCsv {
-  const resultado: ResultadoCsv = { paises: [], ufs: [], cidades: [], erros: [] };
+export function interpretarCsv(texto: string, paises: Pais[], ufs: UF[], lugaresValidos: Set<string> = new Set()): ResultadoCsv {
+  const resultado: ResultadoCsv = { paises: [], ufs: [], lugares: [], cidades: [], erros: [] };
   const conhecidos = new Set(paises.map((p) => p.iso));
   const siglas = new Set(ufs.map((u) => u.sigla));
   const anoAtual = new Date().getFullYear();
@@ -32,7 +34,7 @@ export function interpretarCsv(texto: string, paises: Pais[], ufs: UF[]): Result
 
     const tipo = v('tipo').toLowerCase();
     const iso = v('pais_iso3').toUpperCase();
-    if (tipo !== 'pais' && tipo !== 'cidade' && tipo !== 'estado') return erro('tipo deve ser "pais", "cidade" ou "estado"');
+    if (!['pais', 'cidade', 'estado', 'lugar'].includes(tipo)) return erro('tipo deve ser "pais", "cidade", "estado" ou "lugar"');
     if (!conhecidos.has(iso)) return erro(`país desconhecido (${iso || 'vazio'})`);
 
     let ano: number | undefined;
@@ -41,6 +43,13 @@ export function interpretarCsv(texto: string, paises: Pais[], ufs: UF[]): Result
       if (!Number.isInteger(ano) || ano < 1900 || ano > anoAtual) return erro(`ano inválido (${v('ano')})`);
     }
     if (tipo === 'pais') {
+      resultado.paises.push(iso);
+      return;
+    }
+    if (tipo === 'lugar') {
+      const chave = v('cidade');
+      if (!lugaresValidos.has(chave)) return erro(`lugar desconhecido (${chave || 'vazio'})`);
+      resultado.lugares.push(chave);
       resultado.paises.push(iso);
       return;
     }
@@ -80,11 +89,17 @@ export function descreverErros(erros: { linha: number; motivo: string }[]): stri
   return `${n} ${n === 1 ? 'linha não pôde ser importada' : 'linhas não puderam ser importadas'}:\n${lista}`;
 }
 
-/** Gera o CSV (mesmo formato da importação) com os países, estados e cidades marcados. */
-export function gerarCsv(visitados: string[], ufsMarcadas: string[], cidades: Cidade[]): string {
+/** Gera o CSV (mesmo formato da importação) com os países, estados, lugares e cidades marcados. */
+export function gerarCsv(
+  visitados: string[],
+  ufsMarcadas: string[],
+  cidades: Cidade[],
+  lugares: { chave: string; paisIso: string }[] = [],
+): string {
   const linhas: (string | number)[][] = [
     ...[...visitados].sort().map((iso) => ['pais', iso, '', '', '', '', '']),
     ...[...ufsMarcadas].sort().map((uf) => ['estado', 'BRA', '', uf, '', '', '']),
+    ...lugares.map((l) => ['lugar', l.paisIso, l.chave, '', '', '', '']),
     ...cidades.map((c) => ['cidade', c.paisIso, c.nome, c.uf ?? '', c.ano ?? '', c.lat.toFixed(5), c.lon.toFixed(5)]),
   ];
   return Papa.unparse({ fields: CABECALHO, data: linhas }, { newline: '\n' }) + '\n';

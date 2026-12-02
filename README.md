@@ -1,13 +1,13 @@
-# Meu Mundo Visitado — nível Ouro (implementação de referência)
+# Meu Mundo Visitado — nível Ouro v2 (implementação de referência)
 
 App React Native contendo níveis de acesso para determinação de cidades/países que você já visitou apresentando % de visita ao mundo.
 
 Em React Native + TypeScript (Expo), a pessoa marca no mapa os países e as cidades que já visitou e vê quanto do mundo conhece.
 Atividade desafio de Desenvolvimento de Aplicativos (EGC181), FHO/UNIARARAS.
 
-**Integrantes:** _(nome e R.A.)_ · **Nível alcançado:** Ouro
+**Integrantes:** _(nome e R.A.)_ · **Nível alcançado:** Ouro (v2, com Coleções de lugares)
 
-As versões de cada nível estão nas tags `bronze` e `prata` (ex.: `git checkout bronze`).
+As versões de cada nível estão nas tags `bronze`, `prata` e `ouro` (ex.: `git checkout bronze`).
 
 ## O que já funciona
 
@@ -15,16 +15,17 @@ As versões de cada nível estão nas tags `bronze` e `prata` (ex.: `git checkou
 |---|---|
 | RF01 — mapa-múndi OSM com zoom, arraste e atribuição "© OpenStreetMap contributors" | `src/mapaHtml.ts`, `src/screens/MapaScreen.tsx` |
 | RF02 — tocar marca o país (laranja); tocar de novo desmarca, com confirmação | `MapaScreen.tsx`, `src/paises.ts` |
-| RF03 — busca de cidade pelo nome na Nominatim; a cidade vira um marcador azul e o país dela é marcado | `src/nominatim.ts`, `src/screens/AdicionarScreen.tsx` |
-| RF04 — importação de CSV com validação; linhas inválidas são ignoradas e listadas | `src/csv.ts`, `AdicionarScreen.tsx` |
+| RF03 — busca de cidade pelo nome na Nominatim; a cidade vira um marcador azul e o país dela é marcado | `src/nominatim.ts`, `src/screens/BuscaCidade.tsx` |
+| RF04 — importação de CSV com validação; linhas inválidas são ignoradas e listadas | `src/csv.ts`, `src/screens/ImportarExportar.tsx` |
 | Estados do Brasil por toque: botão **🇧🇷 Estados** no Mapa mostra as 27 UFs (malha do IBGE); tocar marca o estado (e o Brasil), tocar de novo desmarca com confirmação | `MapaScreen.tsx`, `src/mapaHtml.ts` |
 | RF05 — países, estados e cidades salvos no AsyncStorage | `src/VisitadosContext.tsx` |
 | RF06 — lista de países, estados e cidades com remoção (com confirmação) | `src/screens/ViagensScreen.tsx` |
-| Exportar CSV: botão **📤 Exportar CSV** em Minhas viagens gera `minhas_viagens.csv` (mesmo formato da importação) e abre o compartilhamento | `gerarCsv()` em `src/csv.ts`, `src/exportar.ts` |
+| Exportar CSV: botão **📤 Exportar** em Minhas viagens gera `minhas_viagens.csv` (mesmo formato da importação) e abre o compartilhamento | `gerarCsv()` em `src/csv.ts`, `src/exportar.ts` |
 | Relatório — % de países (base 195), % por continente, % do território, % da população, % dos estados do Brasil (e quais faltam), gráfico de barras | `src/screens/RelatorioScreen.tsx`, `src/stats.ts`, `src/relatorio.ts` |
-| Ouro — berços da civilização, maravilhas do mundo (Haversine, 50 km), indicador livre (hemisférios) | `src/stats.ts`, `src/data/bercos.json`, `src/data/maravilhas.json` |
+| Ouro — berços da civilização, maravilhas do mundo (Haversine, 50 km), indicador livre (hemisférios) | `src/stats.ts`, `src/data/bercos.json`, `src/data/colecoes/maravilhas.json` |
+| **v2 — Coleções de lugares**: Maravilhas do Mundo Moderno, Maravilhas da Natureza, Sete Cumes e 1.273 Patrimônios da UNESCO. Na aba **Lugares**, o botão **📍 Já estive aqui** marca o lugar, o país e (em patrimônios e maravilhas) a cidade | `src/colecoes.ts`, `src/data/colecoes/`, `src/screens/ColecoesView.tsx` |
 | Ouro — compartilhar o relatório como texto (botão **📤 Compartilhar relatório**) | `textoRelatorio()` em `src/relatorio.ts` |
-| 4 telas em abas: Mapa, Adicionar (cidade/CSV), Minhas viagens, Relatório | `App.tsx` |
+| 4 telas em abas: Mapa, Lugares (coleções e busca de cidade), Minhas viagens (com importar/exportar CSV), Relatório | `App.tsx` |
 | RF08 — fonte ≥ 18, botões ≥ 48 dp, alto contraste, ícones sempre com texto, frases simples, confirmação antes de excluir | `src/estilo.ts`, `src/componentes.tsx` |
 
 ## Como executar
@@ -40,7 +41,7 @@ npm test              # testes unitários de stats.ts, csv.ts e relatorio.ts (Je
 
 O mapa e a busca de cidades precisam de internet (tiles do OpenStreetMap, Leaflet e Nominatim vêm da rede).
 
-Para testar a importação, copie `exemplo_viagens.csv` para o celular (Drive, e-mail, WhatsApp...) e use **Adicionar → Escolher arquivo CSV**.
+Para testar a importação, copie `exemplo_viagens.csv` para o celular (Drive, e-mail, WhatsApp...) e use **Minhas viagens → 📂 Importar**.
 
 ## Abordagem de mapa: Leaflet dentro de WebView
 
@@ -49,14 +50,39 @@ Para testar a importação, copie `exemplo_viagens.csv` para o celular (Drive, e
 - Por que essa abordagem: funciona no Expo Go sem chave de API nem código nativo, e o Leaflet já traz zoom, arraste, toque em polígonos e a caixa de atribuição.
 - O WebView se identifica com `applicationNameForUserAgent`, como pede a política de uso dos tiles do OSM. Nada é baixado em massa nem guardado offline.
 
+## Coleções de lugares (v2)
+
+Patrimônios, maravilhas e montanhas usam **um único mecanismo**. Cada coleção é um JSON em `src/data/colecoes/`:
+
+```json
+{ "id": "cumes", "titulo": "Sete Cumes", "icone": "⛰️", "descricao": "...", "fonte": "...",
+  "raioKm": 50, "adicionaCidade": false,
+  "itens": [ { "id": "everest", "nome": "Monte Everest (8.849 m)", "local": "...", "lat": 27.98, "lon": 86.92, "paises": ["NPL", "CHN"] } ] }
+```
+
+Para criar uma coleção nova, basta um JSON nesse formato e uma linha em `src/colecoes.ts`. Toda a conta é feita por `resumoColecao()` em `stats.ts`.
+
+| Coleção | Itens | Conta quando… | Fonte |
+|---|---|---|---|
+| 🗿 Maravilhas do Mundo Moderno | 7 | marcada, ou cidade a até 50 km | lista do enunciado |
+| 🌿 Maravilhas da Natureza (2011) | 7 | marcada | lista oficial; coordenadas aproximadas |
+| ⛰️ Sete Cumes | 7 | marcado ("visitei a região", não precisa ter escalado) | lista de Dick Bass (Kosciuszko na Oceania) |
+| 🏛️ Patrimônios da UNESCO | 1.273 | marcado, ou cidade a até 10 km | **Wikidata (CC0)** |
+
+- **Já estive aqui:** o app faz uma geocodificação reversa na Nominatim (`/reverse`, `zoom=10`, nível de cidade) para descobrir a cidade e o país do lugar. A cidade é adicionada com o ponto do próprio lugar, porque a Nominatim devolve o centro do município, que pode ficar a dezenas de km. Se já existir uma cidade marcada a até 10 km, nada é duplicado. Sem internet, marca só o lugar e o país.
+- Nos **Sete Cumes** e nas **Maravilhas da Natureza** (`adicionaCidade: false`) não se cria cidade: a "cidade" de uma montanha ou de uma floresta não faz sentido e às vezes nem tem nome em português.
+- Desmarcar um lugar não tira cidades nem países.
+- No mapa, os lugares marcados aparecem como marcadores **roxos**; as cidades continuam **azuis**.
+- **Por que Wikidata e não a planilha da UNESCO:** os termos do site da UNESCO (whc.unesco.org) só permitem uso pessoal e não comercial, com autorização, e proíbem redistribuir. O Wikidata é domínio público (CC0) e traz nomes em português. O script `scripts/gerar-unesco.js` (a consulta SPARQL está no topo dele) junta as extensões ("1133bis" → 1133), usa as coordenadas das partes quando o sítio não tem a sua e exclui os sítios retirados da lista (ex.: Dresden, Liverpool). O resultado cobre os 1.273 sítios da lista atual (~120 KB). Os nomes sem tradução ficam em inglês.
+
 ## Cidades (Nominatim) e CSV
 
 - A busca usa `https://nominatim.openstreetmap.org/search` com `addressdetails=1` e `accept-language=pt-BR`. Do resultado vêm as coordenadas, o país (`country_code`, ligado ao `ISO_A2` do Natural Earth) e, no Brasil, a UF (`ISO3166-2-lvl4`, ex.: `BR-SP`).
 - Regras da política de uso: no máximo 1 requisição por segundo (`esperarVez()` em `nominatim.ts`), `User-Agent` identificando o app e busca só quando a pessoa toca em **Buscar**, nunca a cada letra.
 - CSV: `expo-document-picker` escolhe o arquivo, `File.text()` do `expo-file-system` lê e o `papaparse` interpreta. A validação fica em `interpretarCsv()`, uma função pura testada. Ela recusa tipo inválido, país desconhecido, cidade sem nome, UF inexistente, ano fora de 1900–ano atual e coordenadas incompletas ou fora do intervalo. Cidades sem coordenadas são procuradas na Nominatim, uma por segundo.
 - `exemplo_viagens.csv` tem 19 linhas de dados: 3 países, 14 cidades (2 sem coordenadas: Cusco e Porto) e 2 linhas com erro de propósito (linha 19: país `XYZ`; linha 20: UF `ZZ`), para mostrar a mensagem de linhas ignoradas.
-- Extensão do formato: `tipo = estado` guarda um estado marcado por toque, ex.: `estado,BRA,,SP,,,`. Assim o CSV exportado volta inteiro na importação (há teste de ida e volta).
-- O CSV exportado tem uma linha `pais` por país marcado, uma `estado` por UF tocada e uma `cidade` por cidade (com coordenadas, 5 casas). O ano dos países do CSV importado não é guardado.
+- Extensões do formato: `tipo = estado` guarda um estado marcado por toque (`estado,BRA,,SP,,,`) e `tipo = lugar` guarda um lugar de coleção, com a chave na coluna `cidade` (`lugar,EGY,unesco:89,,,,`). Assim o CSV exportado volta inteiro na importação (há teste de ida e volta).
+- O CSV exportado tem uma linha `pais` por país marcado, uma `estado` por UF tocada, uma `lugar` por lugar de coleção e uma `cidade` por cidade (com coordenadas, 5 casas). O ano dos países do CSV importado não é guardado.
 - Desmarcar um país também tira as cidades dele (o alerta avisa); desmarcar o Brasil tira também os estados. Desmarcar um estado tira as cidades daquele estado. Tirar uma cidade não desmarca o país.
 
 ## Dados (GeoJSON)
@@ -91,7 +117,7 @@ Para testar a importação, copie `exemplo_viagens.csv` para o celular (Drive, e
 - **% da população mundial** = soma do POP_EST dos países visitados da base ÷ soma do POP_EST dos 195 países × 100 ("lá vivem X% das pessoas do mundo").
 - **% dos estados do Brasil** = UFs visitadas ÷ 27 × 100. Uma UF conta se foi marcada por toque **ou** se tem ao menos uma cidade visitada. A tela também lista as UFs que faltam.
 - **Berços da civilização** = berços com pelo menos um país associado visitado ÷ 6 × 100.
-- **Maravilhas do Mundo Moderno** = maravilhas com uma cidade marcada a até 50 km ÷ 7 × 100. Distância pela fórmula de Haversine (R = 6371 km):
+- **Coleções** (maravilhas, natureza, cumes, UNESCO) = lugares que contam ÷ lugares da coleção × 100. Um lugar conta se foi marcado, ou, quando a coleção tem `raioKm`, se há uma cidade visitada a até essa distância. As **Maravilhas do Mundo Moderno** usam 50 km, como pede o enunciado. Distância pela fórmula de Haversine (R = 6371 km):
   `d = 2R · asin( √( sin²(Δφ/2) + cos φ1 · cos φ2 · sin²(Δλ/2) ) )`, com φ = latitude e λ = longitude em radianos. A tela mostra a cidade mais próxima (ex.: "Rio de Janeiro, a 6 km").
 - **Indicador livre – hemisférios** = quantos dos 4 hemisférios (Norte, Sul, Leste, Oeste) têm ao menos uma cidade visitada ÷ 4 × 100. Latitude/longitude 0 contam para os dois lados.
 - Percentuais com 1 casa decimal e vírgula (ex.: "Você conhece 14 dos 195 países do mundo (7,2%).").
@@ -106,6 +132,7 @@ src/types.ts               tipos (Pais, Cidade, UF, Resumo, ResultadoCsv...)
 src/stats.ts               cálculos puros
 src/csv.ts                 leitura/validação e geração do CSV (puras)
 src/relatorio.ts           junta todos os indicadores e gera o texto para compartilhar
+src/colecoes.ts            lista das coleções (src/data/colecoes/*.json)
 src/exportar.ts            salvar/compartilhar CSV (expo-sharing) e texto (Share)
 src/nominatim.ts           serviço da API Nominatim
 src/componentes.tsx        Botao e Barra (gráfico)
@@ -113,9 +140,9 @@ src/__tests__/             testes de stats.ts, csv.ts e relatorio.ts
 src/VisitadosContext.tsx   estado + AsyncStorage
 src/paises.ts              dados dos países + confirmação de remoção
 src/mapaHtml.ts            página do Leaflet
-src/screens/               Mapa, Adicionar, Minhas viagens, Relatório
+src/screens/               Mapa, Lugares (ColecoesView, BuscaCidade), Minhas viagens (ImportarExportar), Relatório
 exemplo_viagens.csv        CSV de exemplo para a importação
-scripts/                   processamento do GeoJSON
+scripts/                   processamento dos dados (países, UFs, UNESCO)
 ```
 
 ## Limitações conhecidas

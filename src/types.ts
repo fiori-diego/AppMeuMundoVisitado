@@ -31,11 +31,26 @@ export interface Berco {
   paises: string[]; // ISO alfa-3 dos países associados
 }
 
-export interface Maravilha {
+/** Um lugar de uma coleção (patrimônio, maravilha, montanha...). */
+export interface ItemColecao {
+  id: string;
   nome: string;
-  local: string;
+  local?: string;
   lat: number;
   lon: number;
+  paises: string[]; // ISO alfa-3
+}
+
+/** Uma coleção de lugares, lida de src/data/colecoes/*.json. */
+export interface Colecao {
+  id: string;
+  titulo: string;
+  icone: string;
+  descricao: string;
+  fonte: string;
+  raioKm?: number; // se existir, uma cidade a até raioKm do lugar também faz ele contar
+  adicionaCidade?: boolean; // false = marcar o lugar não cria cidade (montanhas, florestas...)
+  itens: ItemColecao[];
 }
 
 /** Item de uma lista de conferência (berço ou maravilha), com o que fez contar. */
@@ -47,6 +62,12 @@ export interface ItemConferido {
 
 export interface ResumoLista extends Resumo {
   itens: ItemConferido[];
+}
+
+export interface ResumoColecao extends ResumoLista {
+  id: string;
+  titulo: string;
+  icone: string;
 }
 
 export interface ResumoHemisferios extends Resumo {
@@ -82,6 +103,7 @@ export type CidadeCsv = Omit<Cidade, 'id' | 'lat' | 'lon'> & { linha: number; la
 export interface ResultadoCsv {
   paises: string[];
   ufs: string[]; // linhas tipo "estado" (UFs marcadas por toque)
+  lugares: string[]; // linhas tipo "lugar" (chave "colecao:id")
   cidades: CidadeCsv[];
   erros: ErroLinha[];
 }

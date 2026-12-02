@@ -27,7 +27,7 @@ export default function App() {
             }}
           >
             <Abas.Screen name="Mapa" component={MapaScreen} options={{ tabBarIcon: icone('🗺️') }} />
-            <Abas.Screen name="Adicionar" component={AdicionarScreen} options={{ title: 'Adicionar', tabBarIcon: icone('➕') }} />
+            <Abas.Screen name="Lugares" component={AdicionarScreen} options={{ title: 'Adicionar lugares', tabBarLabel: 'Lugares', tabBarIcon: icone('📍') }} />
             <Abas.Screen name="Viagens" component={ViagensScreen} options={{ title: 'Minhas viagens', tabBarLabel: 'Viagens', tabBarIcon: icone('📋') }} />
             <Abas.Screen name="Relatorio" component={RelatorioScreen} options={{ title: 'Relatório', tabBarIcon: icone('📊') }} />
           </Abas.Navigator>

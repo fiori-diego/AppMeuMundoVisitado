@@ -73,15 +73,23 @@ describe('estados e exportação', () => {
       { id: '1', nome: 'Araras', paisIso: 'BRA', uf: 'SP', ano: 1975, lat: -22.3572, lon: -47.3842 },
       { id: '2', nome: 'Roma, a eterna', paisIso: 'ITA', lat: 41.9028, lon: 12.4964 },
     ];
-    const csv = gerarCsv(['PRT', 'BRA'], ['RJ'], cidades);
+    const csv = gerarCsv(['PRT', 'BRA'], ['RJ'], cidades, [{ chave: 'unesco:1100', paisIso: 'BRA' }]);
     expect(csv.split('\n')[0]).toBe('tipo,pais_iso3,cidade,uf_estado,ano,latitude,longitude');
-    const r = interpretarCsv(csv, paises, ufs);
+    const r = interpretarCsv(csv, paises, ufs, new Set(['unesco:1100']));
     expect(r.erros).toEqual([]);
-    expect(r.paises).toEqual(['BRA', 'PRT']);
+    expect(r.paises).toEqual(['BRA', 'PRT', 'BRA']);
     expect(r.ufs).toEqual(['RJ']);
+    expect(r.lugares).toEqual(['unesco:1100']);
     expect(r.cidades.map((c) => [c.nome, c.uf, c.ano, c.lat, c.lon])).toEqual([
       ['Araras', 'SP', 1975, -22.3572, -47.3842],
       ['Roma, a eterna', undefined, undefined, 41.9028, 12.4964],
     ]);
+  });
+});
+
+describe('lugares de coleções no CSV', () => {
+  it('recusa lugar desconhecido', () => {
+    const r = interpretarCsv(CAB + 'lugar,BRA,unesco:999999,,,,\n', paises, ufs, new Set(['unesco:1100']));
+    expect(r.erros).toEqual([{ linha: 2, motivo: 'lugar desconhecido (unesco:999999)' }]);
   });
 });

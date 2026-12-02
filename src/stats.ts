@@ -1,9 +1,10 @@
 import {
   Berco,
   Cidade,
-  Maravilha,
+  Colecao,
   Pais,
   Resumo,
+  ResumoColecao,
   ResumoContinente,
   ResumoHemisferios,
   ResumoLista,
@@ -131,18 +132,34 @@ export function resumoBercos(bercos: Berco[], visitados: string[], nomeDoPais: (
   return { visitados: v, base: bercos.length, percentual: percentual(v, bercos.length), itens };
 }
 
-/** Maravilhas: conta se há uma cidade marcada a até `raioKm` (50 km) da maravilha. ÷ 7 × 100. */
-export function resumoMaravilhas(maravilhas: Maravilha[], cidades: Cidade[], raioKm = 50): ResumoLista {
-  const itens = maravilhas.map((m) => {
-    let melhor: { nome: string; km: number } | undefined;
-    for (const c of cidades) {
-      const km = haversine(m.lat, m.lon, c.lat, c.lon);
-      if (km <= raioKm && (!melhor || km < melhor.km)) melhor = { nome: c.nome, km };
-    }
-    return { nome: m.nome, conta: !!melhor, motivo: melhor ? `${melhor.nome}, a ${Math.round(melhor.km)} km` : undefined };
+/** Chave de um lugar de coleção, ex.: "unesco:89". */
+export const chaveLugar = (colecaoId: string, itemId: string) => `${colecaoId}:${itemId}`;
+
+/** Cidade mais próxima do ponto, se estiver a até `raioKm`. */
+export function cidadeProxima(cidades: Cidade[], lat: number, lon: number, raioKm: number): { cidade: Cidade; km: number } | undefined {
+  let melhor: { cidade: Cidade; km: number } | undefined;
+  for (const c of cidades) {
+    const km = haversine(lat, lon, c.lat, c.lon);
+    if (km <= raioKm && (!melhor || km < melhor.km)) melhor = { cidade: c, km };
+  }
+  return melhor;
+}
+
+/**
+ * Coleção (patrimônios, maravilhas, cumes...): itens visitados ÷ itens da coleção × 100.
+ * Um item conta se a pessoa o marcou, ou, quando a coleção tem raioKm, se há uma cidade
+ * visitada a até raioKm dele (distância de Haversine). Ex.: maravilhas com raio de 50 km.
+ */
+export function resumoColecao(colecao: Colecao, lugares: string[], cidades: Cidade[]): ResumoColecao {
+  const marcados = new Set(lugares);
+  const itens = colecao.itens.map((item) => {
+    if (marcados.has(chaveLugar(colecao.id, item.id))) return { nome: item.nome, conta: true, motivo: 'marcado por você' };
+    const perto = colecao.raioKm ? cidadeProxima(cidades, item.lat, item.lon, colecao.raioKm) : undefined;
+    return { nome: item.nome, conta: !!perto, motivo: perto ? `${perto.cidade.nome}, a ${Math.round(perto.km)} km` : undefined };
   });
   const v = itens.filter((i) => i.conta).length;
-  return { visitados: v, base: maravilhas.length, percentual: percentual(v, maravilhas.length), itens };
+  const base = colecao.itens.length;
+  return { id: colecao.id, titulo: colecao.titulo, icone: colecao.icone, visitados: v, base, percentual: percentual(v, base), itens };
 }
 
 /**

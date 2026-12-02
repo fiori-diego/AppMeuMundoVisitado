@@ -18,9 +18,9 @@ function Conferencia({ itens }: { itens: ItemConferido[] }) {
 }
 
 export default function RelatorioScreen() {
-  const { visitados, cidades, ufs: ufsMarcadas } = useVisitados();
-  const r = calcularRelatorio(PAISES, visitados, cidades, ufsMarcadas);
-  const { mundo, continentes, territorio, populacao, ufs, bercos, maravilhas, hemisferios } = r;
+  const { visitados, cidades, ufs: ufsMarcadas, lugares } = useVisitados();
+  const r = calcularRelatorio(PAISES, visitados, cidades, ufsMarcadas, lugares);
+  const { mundo, continentes, territorio, populacao, ufs, bercos, colecoes, hemisferios } = r;
   const titulo = (t: string) => <Text style={[estilo.titulo, { marginTop: 24 }]}>{t}</Text>;
 
   return (
@@ -46,7 +46,9 @@ export default function RelatorioScreen() {
       <Barra rotulo="População" percentual={populacao.percentual} valor={pct(populacao.percentual)} />
       <Barra rotulo="Estados do Brasil" percentual={ufs.percentual} valor={pct(ufs.percentual)} />
       <Barra rotulo="Berços da civilização" percentual={bercos.percentual} valor={pct(bercos.percentual)} />
-      <Barra rotulo="Maravilhas do mundo" percentual={maravilhas.percentual} valor={pct(maravilhas.percentual)} />
+      {colecoes.map((c) => (
+        <Barra key={c.id} rotulo={`${c.icone} ${c.titulo}`} percentual={c.percentual} valor={`${c.visitados} de ${c.base}`} />
+      ))}
 
       {titulo('Por continente')}
       {continentes.map((c) => (
@@ -57,9 +59,20 @@ export default function RelatorioScreen() {
       <Text style={[estilo.textoPequeno, { marginBottom: 8 }]}>Conta quando você esteve em pelo menos um país da região.</Text>
       <Conferencia itens={bercos.itens} />
 
-      {titulo(`Maravilhas do mundo: ${maravilhas.visitados} de ${maravilhas.base}`)}
-      <Text style={[estilo.textoPequeno, { marginBottom: 8 }]}>Conta quando há uma cidade sua a até 50 km da maravilha.</Text>
-      <Conferencia itens={maravilhas.itens} />
+      {colecoes.map((c) => (
+        <View key={c.id}>
+          {titulo(`${c.icone} ${c.titulo}: ${c.visitados} de ${c.base}`)}
+          {c.base <= 20 ? (
+            <Conferencia itens={c.itens} />
+          ) : (
+            <>
+              <Text style={[estilo.textoPequeno, { marginBottom: 8 }]}>Você conhece {pct(c.percentual)} desta lista.</Text>
+              <Conferencia itens={c.itens.filter((i) => i.conta)} />
+            </>
+          )}
+        </View>
+      ))}
+      <Text style={estilo.textoPequeno}>Marque lugares na aba Lugares. Algumas listas também contam cidades próximas.</Text>
 
       {titulo(`Hemisférios: ${hemisferios.visitados} de 4`)}
       <Conferencia
@@ -82,7 +95,7 @@ export default function RelatorioScreen() {
         Base: {mundo.base} países (193 membros da ONU + Vaticano e Palestina). Territórios, como a Groenlândia, podem ser
         marcados no mapa, mas não entram nas contas. Área: {formatarNumero(territorio.visitados)} de{' '}
         {formatarNumero(territorio.base)} km², calculada a partir do mapa do Natural Earth. População: estimativa do Natural
-        Earth (POP_EST). Estados: marcados no mapa ou com cidade do Brasil. Distâncias: fórmula de Haversine.
+        Earth (POP_EST). Estados: marcados no mapa ou com cidade do Brasil. Distâncias: fórmula de Haversine. Patrimônios da UNESCO: Wikidata.
       </Text>
     </ScrollView>
   );

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Text, View } from 'react-native';
 import WebView, { WebViewMessageEvent } from 'react-native-webview';
+import { lugarPorChave } from '../colecoes';
 import { Botao } from '../componentes';
 import UFS from '../data/ufs.json';
 import { COR, estilo } from '../estilo';
@@ -15,20 +16,24 @@ const Mapa = WebView<object>;
 const nomeDaUF = (sigla: string) => UFS.find((u) => u.sigla === sigla)?.nome ?? sigla;
 
 export default function MapaScreen() {
-  const { visitados, cidades, ufs, alternar, alternarUF } = useVisitados();
+  const { visitados, cidades, ufs, lugares, alternar, alternarUF } = useVisitados();
   const web = useRef<WebView<object>>(null);
   const [pronto, setPronto] = useState(false);
   const [modo, setModo] = useState<'pais' | 'uf'>('pais');
   const [aviso, setAviso] = useState('Toque em um país para marcar que você já esteve lá.');
   const ufsContadas = ufsVisitadas(cidades, ufs);
 
-  // Sempre que as listas mudam, pinta países e estados e põe os marcadores das cidades.
+  // Sempre que as listas mudam, pinta países e estados e põe os marcadores das cidades (azuis) e dos lugares (roxos).
   useEffect(() => {
     if (!pronto) return;
     const pontos = cidades.map((c) => ({ nome: c.nome, lat: c.lat, lon: c.lon }));
-    const js = `window.pintar(${JSON.stringify(visitados)}, ${JSON.stringify(pontos)}, ${JSON.stringify(ufsContadas)}); true;`;
+    const pontosLugares = lugares.flatMap((ch) => {
+      const l = lugarPorChave(ch);
+      return l ? [{ nome: `${l.colecao.icone} ${l.item.nome}`, lat: l.item.lat, lon: l.item.lon }] : [];
+    });
+    const js = `window.pintar(${JSON.stringify(visitados)}, ${JSON.stringify(pontos)}, ${JSON.stringify(ufsContadas)}, ${JSON.stringify(pontosLugares)}); true;`;
     web.current?.injectJavaScript(js);
-  }, [visitados, cidades, ufs, pronto]);
+  }, [visitados, cidades, ufs, lugares, pronto]);
 
   function trocarModo(m: 'pais' | 'uf') {
     setModo(m);

@@ -1,11 +1,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
-import { alternarVisitado, juntarPaises, ufsVisitadas } from './stats';
+import { alternarVisitado, cidadeProxima, juntarPaises, ufsVisitadas } from './stats';
 import { Cidade } from './types';
 
 const CHAVE_PAISES = '@meumundo/visitados'; // mesma chave do nível Bronze
 const CHAVE_CIDADES = '@meumundo/cidades';
 const CHAVE_UFS = '@meumundo/ufs';
+const CHAVE_LUGARES = '@meumundo/lugares';
 
 interface Valor {
   visitados: string[]; // códigos ISO alfa-3
@@ -14,6 +15,10 @@ interface Valor {
   alternar: (iso: string) => void; // desmarcar um país também tira as cidades dele
   alternarUF: (sigla: string) => void; // desmarcar uma UF também tira as cidades dela
   adicionarUFs: (siglas: string[]) => void; // marca o Brasil
+  lugares: string[]; // lugares de coleções marcados, chave "colecao:id"
+  marcarLugar: (chave: string, paisIso: string, cidade?: Omit<Cidade, 'id'>) => boolean; // true se a cidade foi adicionada
+  desmarcarLugar: (chave: string) => void; // não mexe em cidades nem países
+  adicionarLugares: (chaves: string[]) => void;
   adicionarPaises: (isos: string[]) => void;
   adicionarCidades: (novas: Omit<Cidade, 'id'>[]) => void; // marca o país de cada cidade
   removerCidade: (id: string) => void;
@@ -28,11 +33,13 @@ export function VisitadosProvider({ children }: { children: ReactNode }) {
   const [visitados, setVisitados] = useState<string[]>([]);
   const [cidades, setCidades] = useState<Cidade[]>([]);
   const [ufs, setUfs] = useState<string[]>([]);
+  const [lugares, setLugares] = useState<string[]>([]);
   const [carregado, setCarregado] = useState(false);
 
   useEffect(() => {
-    AsyncStorage.multiGet([CHAVE_PAISES, CHAVE_CIDADES, CHAVE_UFS])
-      .then(([[, p], [, c], [, u]]) => {
+    AsyncStorage.multiGet([CHAVE_PAISES, CHAVE_CIDADES, CHAVE_UFS, CHAVE_LUGARES])
+      .then(([[, p], [, c], [, u], [, l]]) => {
+        if (l) setLugares(JSON.parse(l));
         if (p) setVisitados(JSON.parse(p));
         if (c) setCidades(JSON.parse(c));
         if (u) setUfs(JSON.parse(u));
@@ -51,6 +58,10 @@ export function VisitadosProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (carregado) AsyncStorage.setItem(CHAVE_UFS, JSON.stringify(ufs));
   }, [ufs, carregado]);
+
+  useEffect(() => {
+    if (carregado) AsyncStorage.setItem(CHAVE_LUGARES, JSON.stringify(lugares));
+  }, [lugares, carregado]);
 
   const valor: Valor = {
     visitados,
@@ -83,6 +94,17 @@ export function VisitadosProvider({ children }: { children: ReactNode }) {
       setVisitados((v) => juntarPaises(v, novas.map((n) => n.paisIso)));
     },
     removerCidade: (id) => setCidades((c) => c.filter((x) => x.id !== id)),
+    lugares,
+    marcarLugar: (chave, paisIso, cidade) => {
+      setLugares((l) => [...new Set([...l, chave])]);
+      setVisitados((v) => juntarPaises(v, [paisIso]));
+      // Só adiciona a cidade se ainda não houver uma cidade marcada a até 10 km.
+      if (!cidade || cidadeProxima(cidades, cidade.lat, cidade.lon, 10)) return false;
+      valor.adicionarCidades([cidade]);
+      return true;
+    },
+    desmarcarLugar: (chave) => setLugares((l) => l.filter((x) => x !== chave)),
+    adicionarLugares: (chaves) => setLugares((l) => [...new Set([...l, ...chaves])]),
   };
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;
 }

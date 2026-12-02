@@ -1,11 +1,11 @@
-import { Alert, SectionList, Text, View } from 'react-native';
+import { SectionList, Text, View } from 'react-native';
+import { lugarPorChave } from '../colecoes';
 import { Botao } from '../componentes';
-import { gerarCsv } from '../csv';
 import UFS from '../data/ufs.json';
 import { COR, estilo } from '../estilo';
-import { exportarCsv } from '../exportar';
 import { confirmar, confirmarRemocao, nomeDoPais } from '../paises';
 import { useVisitados } from '../VisitadosContext';
+import ImportarExportar from './ImportarExportar';
 
 interface Item {
   chave: string;
@@ -14,7 +14,7 @@ interface Item {
 }
 
 export default function ViagensScreen() {
-  const { visitados, cidades, ufs, alternar, alternarUF, removerCidade } = useVisitados();
+  const { visitados, cidades, ufs, lugares, alternar, alternarUF, removerCidade, desmarcarLugar } = useVisitados();
   const porNome = (a: Item, b: Item) => a.titulo.localeCompare(b.titulo, 'pt');
 
   const paises: Item[] = visitados
@@ -42,35 +42,29 @@ export default function ViagensScreen() {
     })
     .sort(porNome);
 
-  async function exportar() {
-    try {
-      await exportarCsv(gerarCsv(visitados, ufs, cidades));
-    } catch {
-      Alert.alert('Não foi possível exportar', 'Tente de novo daqui a pouco.');
-    }
-  }
+  const listaLugares: Item[] = lugares
+    .map((chave) => {
+      const l = lugarPorChave(chave);
+      const titulo = l ? `${l.colecao.icone} ${l.item.nome}` : chave;
+      return { chave, titulo, remover: () => confirmar('Desmarcar lugar', `Você quer tirar ${l?.item.nome ?? chave} da sua lista?`, () => desmarcarLugar(chave)) };
+    })
+    .sort(porNome);
 
   return (
     <SectionList
       style={estilo.tela}
       contentContainerStyle={{ paddingBottom: 32 }}
-      ListHeaderComponent={
-        <View style={{ marginBottom: 8 }}>
-          <Text style={estilo.texto}>Guarde uma cópia ou envie suas viagens em um arquivo CSV.</Text>
-          <View style={{ marginTop: 8 }}>
-            <Botao texto="📤 Exportar CSV" onPress={exportar} desabilitado={!visitados.length} dica="Exportar minhas viagens em CSV" />
-          </View>
-        </View>
-      }
+      ListHeaderComponent={<ImportarExportar />}
       sections={[
         { titulo: `Países (${paises.length})`, data: paises },
         { titulo: `Estados do Brasil (${estados.length})`, data: estados },
         { titulo: `Cidades (${listaCidades.length})`, data: listaCidades },
+        { titulo: `Lugares das coleções (${listaLugares.length})`, data: listaLugares },
       ]}
       keyExtractor={(i) => i.chave}
       renderSectionHeader={({ section }) => <Text style={[estilo.titulo, { marginTop: 12, backgroundColor: COR.fundo }]}>{section.titulo}</Text>}
       renderSectionFooter={({ section }) =>
-        section.data.length ? null : <Text style={estilo.textoPequeno}>Nada aqui ainda. Use o Mapa ou a aba Adicionar.</Text>
+        section.data.length ? null : <Text style={estilo.textoPequeno}>Nada aqui ainda. Use o Mapa ou a aba Lugares.</Text>
       }
       renderItem={({ item }) => (
         <View style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderBottomWidth: 1, borderColor: '#DDD' }}>

@@ -1,11 +1,11 @@
+import { COLECOES } from './colecoes';
 import BERCOS from './data/bercos.json';
-import MARAVILHAS from './data/maravilhas.json';
 import UFS from './data/ufs.json';
 import {
   formatarPercentual as pct,
   resumoBercos,
   resumoHemisferios,
-  resumoMaravilhas,
+  resumoColecao,
   resumoMundo,
   resumoPorContinente,
   resumoSoma,
@@ -14,7 +14,7 @@ import {
 import { Cidade, Pais } from './types';
 
 /** Calcula todos os indicadores do relatório de uma vez (função pura). */
-export function calcularRelatorio(paises: Pais[], visitados: string[], cidades: Cidade[], ufsMarcadas: string[]) {
+export function calcularRelatorio(paises: Pais[], visitados: string[], cidades: Cidade[], ufsMarcadas: string[], lugares: string[] = []) {
   const nome = new Map(paises.map((p) => [p.iso, p.nome]));
   return {
     mundo: resumoMundo(paises, visitados),
@@ -23,7 +23,7 @@ export function calcularRelatorio(paises: Pais[], visitados: string[], cidades: 
     populacao: resumoSoma(paises, visitados, 'populacao'),
     ufs: resumoUFs(cidades, UFS, ufsMarcadas),
     bercos: resumoBercos(BERCOS, visitados, (iso) => nome.get(iso) ?? iso),
-    maravilhas: resumoMaravilhas(MARAVILHAS, cidades),
+    colecoes: COLECOES.map((c) => resumoColecao(c, lugares, cidades)),
     hemisferios: resumoHemisferios(cidades),
   };
 }
@@ -45,7 +45,11 @@ export function textoRelatorio(r: Relatorio): string {
     ...r.continentes.map((c) => `• ${c.continente}: ${c.visitados} de ${c.base} (${pct(c.percentual)})`),
     '',
     `Berços da civilização: ${r.bercos.visitados} de ${r.bercos.base} – ${lista(r.bercos.itens)}.`,
-    `Maravilhas do mundo: ${r.maravilhas.visitados} de ${r.maravilhas.base} – ${lista(r.maravilhas.itens)}.`,
+    ...r.colecoes.map((c) =>
+      c.base <= 20
+        ? `${c.titulo}: ${c.visitados} de ${c.base} – ${lista(c.itens)}.`
+        : `${c.titulo}: ${c.visitados} de ${c.base} (${pct(c.percentual)}).`,
+    ),
     `Hemisférios: ${r.hemisferios.visitados} de 4.`,
     '',
     'Base: 195 países (193 da ONU + Vaticano e Palestina). Mapa © OpenStreetMap contributors.',

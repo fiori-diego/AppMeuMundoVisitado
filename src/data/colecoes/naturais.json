@@ -1,0 +1,17 @@
+{
+ "id": "naturais",
+ "titulo": "Maravilhas da Natureza",
+ "icone": "🌿",
+ "descricao": "As 7 Maravilhas da Natureza escolhidas em 2011. Conta quando você marca o lugar.",
+ "adicionaCidade": false,
+ "fonte": "Lista oficial da votação de 2011; coordenadas aproximadas",
+ "itens": [
+  {"id":"amazonia","nome":"Floresta Amazônica","local":"Amazonas – Brasil","lat":-3.4653,"lon":-62.2159,"paises":["BRA"]},
+  {"id":"iguacu","nome":"Cataratas do Iguaçu","local":"Foz do Iguaçu – Brasil/Argentina","lat":-25.6953,"lon":-54.4367,"paises":["BRA","ARG"]},
+  {"id":"ha-long","nome":"Baía de Ha Long","local":"Quang Ninh – Vietnã","lat":20.9101,"lon":107.1839,"paises":["VNM"]},
+  {"id":"jeju","nome":"Ilha de Jeju","local":"Coreia do Sul","lat":33.3846,"lon":126.5535,"paises":["KOR"]},
+  {"id":"komodo","nome":"Ilha de Komodo","local":"Indonésia","lat":-8.55,"lon":119.4833,"paises":["IDN"]},
+  {"id":"puerto-princesa","nome":"Rio Subterrâneo de Puerto Princesa","local":"Palawan – Filipinas","lat":10.1925,"lon":118.9264,"paises":["PHL"]},
+  {"id":"table-mountain","nome":"Montanha da Mesa","local":"Cidade do Cabo – África do Sul","lat":-33.9628,"lon":18.4098,"paises":["ZAF"]}
+ ]
+}
