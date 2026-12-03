@@ -24,11 +24,13 @@
     "react-native-webview": "14.0.1"
   },
   "devDependencies": {
+    "@testing-library/react-native": "^14.1.1",
     "@types/jest": "^30.0.0",
     "@types/papaparse": "^5.5.2",
     "@types/react": "~19.3.0",
     "jest": "^30.5.2",
     "jest-expo": "^58.0.16",
+    "test-renderer": "^1.3.2",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -37,10 +39,15 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "test": "jest",
+    "test:unidade": "jest src/__tests__/unidade",
+    "test:dados": "jest src/__tests__/dados",
+    "test:componentes": "jest src/__tests__/componentes",
+    "test:e2e": "maestro test .maestro",
     "gerar-dados": "node scripts/gerar-dados.js"
   },
   "private": true,
   "jest": {
-    "preset": "jest-expo"
+    "preset": "jest-expo",
+    "testTimeout": 20000
   }
 }

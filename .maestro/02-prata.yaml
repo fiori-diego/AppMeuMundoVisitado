@@ -1,0 +1,25 @@
+# PRATA – buscar uma cidade pelo nome (precisa de internet: Nominatim) e ver que ela continua
+# salva depois de fechar e abrir o app de novo (AsyncStorage).
+appId: io.github.fioridiego.meumundovisitado
+name: Prata – busca de cidade e dados salvos
+tags: [prata, internet]
+---
+- runFlow: comum/abrir-limpo.yaml
+- tapOn: "Lugares"
+- tapOn: "Buscar cidade"
+- tapOn: "Nome da cidade"
+- inputText: "Araras"
+- hideKeyboard
+- tapOn: "🔍 Buscar"
+- extendedWaitUntil:
+    visible: "Adicionar Araras.*"
+    timeout: 15000
+- tapOn: "Adicionar Araras.*"
+- assertVisible: 'Araras foi adicionada\. Brasil ficou marcado como visitado\.'
+# Fecha e abre de novo, SEM apagar os dados:
+- stopApp
+- launchApp
+- tapOn: "Viagens"
+- assertVisible: 'Araras \(SP\).*'
+- tapOn: "Relatório"
+- assertVisible: "Você conhece 1 dos 195 países do mundo.*"

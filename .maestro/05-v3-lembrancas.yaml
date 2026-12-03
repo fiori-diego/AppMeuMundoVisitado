@@ -1,0 +1,22 @@
+# v3 – lembrança com ano, linha do tempo e letras maiores (A+).
+appId: io.github.fioridiego.meumundovisitado
+name: v3 – lembranças, linha do tempo e A+
+tags: [v3]
+---
+- runFlow: comum/abrir-limpo.yaml
+- runFlow: comum/marcar-cristo.yaml
+- tapOn: "Viagens"
+- tapOn: "Lembrança de Brasil"
+- tapOn: "Frase da lembrança"
+- inputText: "Primeira viagem com a família"
+- tapOn: "Ano da viagem"
+- inputText: "1975"
+- hideKeyboard
+- tapOn: "✅ Salvar"
+- assertVisible: "📷 Ver lembrança"
+- tapOn: "🕰️ Linha do tempo"
+- assertVisible: ".*1975.*"
+- tapOn: "Aumentar as letras"
+- assertVisible:
+    text: "Diminuir as letras"
+    enabled: true

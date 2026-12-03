@@ -16,5 +16,6 @@ Cada arquivo registra uma decisão: o contexto, o que foi decidido, as alternati
 | [0010](0010-lembrancas-midia-local.md) | Lembranças, acessibilidade e mídia local | v3, v4 |
 | [0011](0011-album-pdf-cache.md) | Álbum em PDF em base64 no cache | v4, v5 |
 | [0012](0012-apk-eas-icone.md) | APK pelo EAS e ícone gerado por script | v5 |
+| [0013](0013-estrategia-de-testes.md) | Estratégia de testes em camadas | todas |
 
 Para uma nova decisão, copie um ADR, use o próximo número e, se ela substituir outra, marque a antiga como "substituída por ADR 00XX".

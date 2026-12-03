@@ -1,0 +1,8 @@
+# Abre o app do zero (apaga o que estava salvo) e espera a tela do mapa.
+appId: io.github.fioridiego.meumundovisitado
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Toque em um país para marcar que você já esteve lá."
+    timeout: 20000

@@ -1,0 +1,21 @@
+# v4 – Minha casa e a janela de estilo do álbum (gerar o PDF abre o compartilhar do sistema;
+# isso fica no roteiro manual).
+appId: io.github.fioridiego.meumundovisitado
+name: v4 – Minha casa e álbum
+tags: [v4, internet]
+---
+- runFlow: comum/abrir-limpo.yaml
+- runFlow: comum/marcar-cristo.yaml # com internet, o Rio entra nas cidades
+- tapOn: "Relatório"
+- scrollUntilVisible:
+    element: "🏠 Escolher minha casa"
+- tapOn: "🏠 Escolher minha casa"
+- tapOn: "Rio de Janeiro.*"
+- assertVisible: "🏠 Trocar minha casa"
+- scrollUntilVisible:
+    element: "Escolher o estilo e criar o álbum em PDF"
+    direction: UP
+- tapOn: "Escolher o estilo e criar o álbum em PDF"
+- assertVisible: "Escolha o estilo do álbum"
+- assertVisible: "📕 Criar álbum: Clássico"
+- tapOn: "Fechar"

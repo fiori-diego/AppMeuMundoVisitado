@@ -1,8 +1,8 @@
 import { describe, expect, it } from '@jest/globals';
-import { albumHtml, escaparHtml, mapaSvg, TEMAS_ALBUM } from '../album';
-import paises from '../data/paises.json';
-import { calcularRelatorio } from '../relatorio';
-import { Pais } from '../types';
+import { albumHtml, escaparHtml, mapaSvg, TEMAS_ALBUM } from '../../album';
+import paises from '../../data/paises.json';
+import { calcularRelatorio } from '../../relatorio';
+import { Pais } from '../../types';
 
 const geo = {
   features: [

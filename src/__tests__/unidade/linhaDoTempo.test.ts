@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
-import { agruparPorDecada, entradasDaLinhaDoTempo, rotuloDecada } from '../linhaDoTempo';
-import { Cidade } from '../types';
+import { agruparPorDecada, entradasDaLinhaDoTempo, rotuloDecada } from '../../linhaDoTempo';
+import { Cidade } from '../../types';
 
 describe('linha do tempo', () => {
   it('rótulos das décadas', () => {

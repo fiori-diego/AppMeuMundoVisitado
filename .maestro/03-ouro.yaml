@@ -1,0 +1,18 @@
+# OURO – modo de estados do Brasil e exportação do CSV.
+appId: io.github.fioridiego.meumundovisitado
+name: Ouro – estados por toque e CSV
+tags: [ouro]
+---
+- runFlow: comum/abrir-limpo.yaml
+- tapOn: "Marcar estados do Brasil"
+- assertVisible: "Toque nos estados do Brasil que você já visitou."
+- tapOn: "Países"
+- assertVisible: "Toque em um país para marcar que você já esteve lá."
+# Exportar precisa de algo marcado; o Brasil vem pelo Cristo Redentor.
+- runFlow: comum/marcar-cristo.yaml
+- tapOn: "Viagens"
+- assertVisible: "📂 Importar"
+- tapOn: "Exportar minhas viagens em CSV"
+# Abre a janela de compartilhar do Android (fora do app): basta que ela apareça e voltar.
+- waitForAnimationToEnd
+- back

@@ -14,6 +14,7 @@ As versões anteriores estão nas tags `bronze`, `prata`, `ouro`, `v2`, `v3` e `
 - [Nível Bronze](tutoriais/Tutorial_MeuMundoVisitado_Bronze.md): mapa em WebView, toque, contexto, cache e Expo, passo a passo.
 - [Nível Ouro](tutoriais/Tutorial_MeuMundoVisitado_Ouro.md): coleções, CSV, lembranças, álbum em PDF e APK, construído sobre o Bronze.
 - [Decisões de arquitetura (ADRs)](docs/adr/README.md): por que cada escolha foi feita, versão a versão, e o que foi descartado.
+- [Testes](docs/testes/README.md): unidade, dados, componentes, E2E com Maestro e roteiro manual, organizados por versão.
 
 ## O que já funciona
 
@@ -52,7 +53,7 @@ Pré-requisitos: Node.js 20+ e o app **Expo Go** no celular (mesma rede Wi-Fi do
 npm install
 npx expo start        # leia o QR code com o Expo Go
 npx tsc --noEmit      # checagem de tipos
-npm test              # testes unitários de stats.ts, csv.ts, relatorio.ts, linhaDoTempo.ts e album.ts (Jest)
+npm test              # unidade + dados + componentes (Jest, 94 testes; veja docs/testes)
 ```
 
 O mapa e a busca de cidades precisam de internet (tiles do OpenStreetMap, Leaflet e Nominatim vêm da rede).
@@ -211,7 +212,8 @@ src/album.ts               HTML do álbum em PDF, mapa em SVG e temas (puras)
 src/exportar.ts            salvar/compartilhar CSV (expo-sharing) e texto (Share)
 src/nominatim.ts           serviço da API Nominatim
 src/componentes.tsx        Botao e Barra (gráfico)
-src/__tests__/             testes de stats.ts, csv.ts, relatorio.ts, linhaDoTempo.ts e album.ts
+src/__tests__/             unidade/, dados/ e componentes/ (Jest + Testing Library)
+.maestro/                  fluxos E2E (Maestro), um por versão
 src/VisitadosContext.tsx   estado + AsyncStorage
 src/paises.ts              dados dos países + confirmação de remoção
 src/mapaHtml.ts            página do Leaflet

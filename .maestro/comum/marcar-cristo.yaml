@@ -1,0 +1,13 @@
+# Marca o Cristo Redentor pela coleção de maravilhas: o Brasil fica visitado sem tocar no mapa.
+# (Com internet, o Rio de Janeiro também entra nas cidades.)
+appId: io.github.fioridiego.meumundovisitado
+---
+- tapOn: "Lugares"
+- tapOn: "🏛️ Coleções"
+- tapOn: "🗿 Maravilhas do Mundo Moderno"
+- scrollUntilVisible:
+    element: "Já estive em Cristo Redentor"
+- tapOn: "Já estive em Cristo Redentor"
+- extendedWaitUntil:
+    visible: "Cristo Redentor foi marcado.*"
+    timeout: 15000

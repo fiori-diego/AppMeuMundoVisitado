@@ -1,0 +1,11 @@
+# v2 – coleções: marcar um lugar conta na coleção e marca o país.
+appId: io.github.fioridiego.meumundovisitado
+name: v2 – coleções (maravilhas)
+tags: [v2]
+---
+- runFlow: comum/abrir-limpo.yaml
+- runFlow: comum/marcar-cristo.yaml
+- assertVisible: "🗿 Maravilhas do Mundo Moderno: 1 de 7"
+- assertVisible: ".*Brasil ficou como visitado.*"
+- tapOn: "Relatório"
+- assertVisible: "Você conhece 1 dos 195 países do mundo.*"

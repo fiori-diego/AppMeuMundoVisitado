@@ -1,0 +1,21 @@
+# v5 – pontos turísticos (busca por país) e escolha do tema do álbum.
+appId: io.github.fioridiego.meumundovisitado
+name: v5 – pontos turísticos e temas
+tags: [v5]
+---
+- runFlow: comum/abrir-limpo.yaml
+- tapOn: "Lugares"
+- tapOn: "📸 Pontos turísticos"
+- tapOn: "Procurar lugar por nome ou país"
+- inputText: "Brasil"
+- hideKeyboard
+- assertVisible: "Cataratas do Iguaçu"
+- tapOn: "Já estive em Cataratas do Iguaçu"
+- extendedWaitUntil:
+    visible: "Cataratas do Iguaçu foi marcado.*"
+    timeout: 15000
+- tapOn: "Relatório"
+- tapOn: "Escolher o estilo e criar o álbum em PDF"
+- tapOn: "Oceano.*"
+- assertVisible: "📕 Criar álbum: Oceano"
+- tapOn: "Fechar"

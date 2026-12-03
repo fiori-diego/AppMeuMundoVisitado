@@ -1,7 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
-import paises from '../data/paises.json';
-import { calcularRelatorio, paraFala, textoRelatorio } from '../relatorio';
-import { Cidade, Pais } from '../types';
+import paises from '../../data/paises.json';
+import { calcularRelatorio, paraFala, textoRelatorio } from '../../relatorio';
+import { Cidade, Pais } from '../../types';
 
 describe('relatório completo', () => {
   const rio: Cidade = { id: '1', nome: 'Rio de Janeiro', paisIso: 'BRA', uf: 'RJ', lat: -22.9068, lon: -43.1729 };
@@ -37,16 +37,5 @@ describe('paraFala', () => {
     expect(paraFala('🌍 Meu Mundo Visitado\n\nPor continente:\n• Europa: 3 de 44 (6,8%)\nMaravilhas: 1 de 7 – Cristo.')).toBe(
       'Meu Mundo Visitado. Por continente: Europa: 3 de 44 (6,8 por cento). Maravilhas: 1 de 7: Cristo.',
     );
-  });
-});
-
-describe('pontos turísticos', () => {
-  it('todos os 195 países têm ao menos um ponto turístico e os ids são únicos', () => {
-    const turismo = require('../data/colecoes/turismo.json') as { itens: { id: string; paises: string[] }[] };
-    const base = (paises as Pais[]).filter((p) => p.base195).map((p) => p.iso);
-    const comLugar = new Set(turismo.itens.map((i) => i.paises[0]));
-    expect(base.filter((iso) => !comLugar.has(iso))).toEqual([]);
-    expect(new Set(turismo.itens.map((i) => i.id)).size).toBe(turismo.itens.length);
-    expect(Math.max(...base.map((iso) => turismo.itens.filter((i) => i.paises[0] === iso).length))).toBeLessThanOrEqual(20);
   });
 });

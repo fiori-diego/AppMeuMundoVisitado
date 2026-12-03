@@ -21,9 +21,9 @@ import {
   resumoCasa,
   resumoUFs,
   haversine,
-} from '../stats';
-import { Cidade, Colecao, Pais } from '../types';
-import paisesReais from '../data/paises.json';
+} from '../../stats';
+import { Cidade, Colecao, Pais } from '../../types';
+import paisesReais from '../../data/paises.json';
 
 const p = (iso: string, continente: string, base195 = true, area = 10, populacao = 100): Pais => ({
   iso,
@@ -69,19 +69,6 @@ describe('alternarVisitado', () => {
   it('marca e desmarca', () => {
     expect(alternarVisitado(['BRA'], 'PRT')).toEqual(['BRA', 'PRT']);
     expect(alternarVisitado(['BRA', 'PRT'], 'BRA')).toEqual(['PRT']);
-  });
-});
-
-describe('dados reais do GeoJSON', () => {
-  it('a base tem 195 países em 6 continentes', () => {
-    const r = resumoPorContinente(paisesReais as Pais[], []);
-    expect(resumoMundo(paisesReais as Pais[], []).base).toBe(195);
-    expect(r).toHaveLength(6);
-    expect(r.reduce((s, c) => s + c.base, 0)).toBe(195);
-  });
-  it('todo país da base tem área, população e código alfa-2', () => {
-    const base = (paisesReais as Pais[]).filter((p) => p.base195);
-    expect(base.every((p) => p.area > 0 && p.populacao > 0 && p.iso2)).toBe(true);
   });
 });
 

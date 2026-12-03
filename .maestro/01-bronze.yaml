@@ -1,0 +1,13 @@
+# BRONZE – o app abre, tem as 4 abas e o relatório começa zerado.
+# O toque num país dentro do mapa (WebView) fica no roteiro manual: no Maestro ele dependeria
+# de coordenadas da tela (ver docs/testes/README.md). A ponte página -> app é testada no Jest.
+appId: io.github.fioridiego.meumundovisitado
+name: Bronze – abertura, abas e relatório zerado
+tags: [bronze]
+---
+- runFlow: comum/abrir-limpo.yaml
+- assertVisible: "Mapa"
+- assertVisible: "Lugares"
+- assertVisible: "Viagens"
+- tapOn: "Relatório"
+- assertVisible: 'Você conhece 0 dos 195 países do mundo \(0,0%\)\.'

@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
-import { descreverErros, gerarCsv, interpretarCsv } from '../csv';
-import { Cidade, Pais } from '../types';
+import { descreverErros, gerarCsv, interpretarCsv } from '../../csv';
+import { Cidade, Pais } from '../../types';
 
 const p = (iso: string): Pais => ({ iso, iso2: null, nome: iso, continente: 'X', area: 1, populacao: 1, base195: true });
 const paises = [p('BRA'), p('PRT'), p('ITA'), p('PER')];
@@ -48,9 +48,9 @@ describe('interpretarCsv', () => {
 describe('arquivo exemplo_viagens.csv', () => {
   it('tem 19 linhas de dados, 2 delas com erro de propósito', () => {
     const fs = require('fs') as typeof import('fs');
-    const paisesReais = require('../data/paises.json') as Pais[];
-    const ufsReais = require('../data/ufs.json');
-    const r = interpretarCsv(fs.readFileSync(`${__dirname}/../../exemplo_viagens.csv`, 'utf8'), paisesReais, ufsReais);
+    const paisesReais = require('../../data/paises.json') as Pais[];
+    const ufsReais = require('../../data/ufs.json');
+    const r = interpretarCsv(fs.readFileSync(`${__dirname}/../../../exemplo_viagens.csv`, 'utf8'), paisesReais, ufsReais);
     expect(r.paises).toEqual(['PRT', 'ARG', 'CHL']);
     expect(r.cidades).toHaveLength(14);
     expect(r.cidades.filter((c) => c.lat === undefined).map((c) => c.nome)).toEqual(['Cusco', 'Porto']);
