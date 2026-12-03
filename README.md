@@ -13,6 +13,7 @@ As versões anteriores estão nas tags `bronze`, `prata`, `ouro`, `v2`, `v3` e `
 
 - [Nível Bronze](tutoriais/Tutorial_MeuMundoVisitado_Bronze.md): mapa em WebView, toque, contexto, cache e Expo, passo a passo.
 - [Nível Ouro](tutoriais/Tutorial_MeuMundoVisitado_Ouro.md): coleções, CSV, lembranças, álbum em PDF e APK, construído sobre o Bronze.
+- [Decisões de arquitetura (ADRs)](docs/adr/README.md): por que cada escolha foi feita, versão a versão, e o que foi descartado.
 
 ## O que já funciona
 
