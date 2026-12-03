@@ -1,13 +1,13 @@
-# Meu Mundo Visitado — nível Ouro v4 (implementação de referência)
+# Meu Mundo Visitado — nível Ouro v5 (implementação de referência)
 
 App React Native contendo níveis de acesso para determinação de cidades/países que você já visitou apresentando % de visita ao mundo.
 
 Em React Native + TypeScript (Expo), a pessoa marca no mapa os países e as cidades que já visitou e vê quanto do mundo conhece.
 Atividade desafio de Desenvolvimento de Aplicativos (EGC181), FHO/UNIARARAS.
 
-**Integrantes:** _(nome e R.A.)_ · **Nível alcançado:** Ouro (v4: coleções, lembranças, linha do tempo, acessibilidade, álbum em PDF e Minha casa)
+**Integrantes:** _(nome e R.A.)_ · **Nível alcançado:** Ouro (v5: coleções com pontos turísticos, lembranças, linha do tempo, acessibilidade, álbum em PDF com temas, Minha casa e ícone próprio)
 
-As versões anteriores estão nas tags `bronze`, `prata`, `ouro`, `v2` e `v3` (ex.: `git checkout bronze`).
+As versões anteriores estão nas tags `bronze`, `prata`, `ouro`, `v2`, `v3` e `v4` (ex.: `git checkout bronze`).
 
 ## O que já funciona
 
@@ -32,6 +32,9 @@ As versões anteriores estão nas tags `bronze`, `prata`, `ouro`, `v2` e `v3` (e
 | **v4 — Álbum em PDF**: **📕 Álbum em PDF** no Relatório gera um PDF com o mapa (SVG feito dos polígonos), os números, os extremos e a linha do tempo com fotos, para imprimir ou enviar | `src/album.ts`, `exportarAlbum()` em `src/exportar.ts` |
 | **v4 — Minha casa e extremos**: a pessoa escolhe a cidade onde mora; o relatório mostra a viagem mais longe de casa, os km de ida e volta e as cidades mais ao norte, sul, leste e oeste | `resumoCasa()` e `extremos()` em `src/stats.ts` |
 | **v4 — Capitais** (202, dos 195 países) e **Museus com opção de 100** (`museus.json` + `museus-extra.json`) | `src/data/colecoes/` |
+| **v5 — Pontos turísticos**: coleção com até 20 lugares mais conhecidos de cada país (3.046 no total, todos os 195 países), do Wikidata | `scripts/gerar-turismo.js`, `src/data/colecoes/turismo.json` |
+| **v5 — Temas do álbum**: antes de gerar o PDF, a pessoa escolhe entre Clássico, Diário de viagem, Oceano, Natureza e Alto contraste | `TEMAS_ALBUM` em `src/album.ts`, `RelatorioScreen.tsx` |
+| **v5 — Ícone e app instalável**: ícone gerado do próprio mapa, nome "Meu Mundo Visitado", tela de abertura e identificador Android para gerar o APK | `scripts/gerar-icone.py`, `app.json`, `eas.json` |
 | 4 telas em abas: Mapa, Lugares (coleções e busca de cidade), Minhas viagens (com importar/exportar CSV), Relatório | `App.tsx` |
 | RF08 — fonte ≥ 18, botões ≥ 48 dp, alto contraste, ícones sempre com texto, frases simples, confirmação antes de excluir | `src/estilo.ts`, `src/componentes.tsx` |
 
@@ -78,6 +81,7 @@ Para criar uma coleção nova, basta um JSON nesse formato e uma linha em `src/c
 | 🏜️ Desertos (v3) | 17 | marcado | lista do projeto; coordenadas aproximadas |
 | 🖼️ Museus (v3/v4) | 50, ou 100 com **➕ Ver os 100 museus** | marcado, ou cidade a até 5 km | seleção do projeto; a **cidade vem no próprio JSON** |
 | 🏙️ Capitais (v4) | 202 | marcada, ou cidade a até 20 km | **Wikidata (CC0)**; a cidade vem no JSON |
+| 📸 Pontos turísticos (v5) | 3.046 (até 20 por país) | marcado, ou cidade a até 3 km | **Wikidata (CC0)** via QLever |
 | 🏛️ Patrimônios da UNESCO | 1.273 | marcado, ou cidade a até 10 km | **Wikidata (CC0)** |
 
 - **Já estive aqui:** o app faz uma geocodificação reversa na Nominatim (`/reverse`, `zoom=10`, nível de cidade) para descobrir a cidade e o país do lugar. A cidade é adicionada com o ponto do próprio lugar, porque a Nominatim devolve o centro do município, que pode ficar a dezenas de km. Se já existir uma cidade marcada a até 10 km, nada é duplicado. Sem internet, marca só o lugar e o país.
@@ -100,6 +104,15 @@ Para criar uma coleção nova, basta um JSON nesse formato e uma linha em `src/c
 - As funções `agruparPorDecada()` e `entradasDaLinhaDoTempo()` são puras e testadas.
 - Limitação: as fotos não vão no CSV exportado (o CSV leva só texto).
 
+## Pontos turísticos (v5)
+
+- **Por que não TripAdvisor:** o conteúdo do TripAdvisor é protegido por direitos autorais e os termos de uso proíbem copiar ou extrair os dados. O Wikidata é domínio público (CC0).
+- **O que é "importante":** o número de Wikipédias, em idiomas diferentes, que têm artigo sobre o lugar (`wikibase:sitelinks`). É objetivo e reproduzível: a Torre Eiffel e o Cristo Redentor aparecem no topo dos seus países.
+- **Tipos considerados:** museu, castelo, palácio, fortaleza, catedral, igreja, mesquita, templo, parque nacional, parque, jardim, cachoeira, praia, ilha, montanha, lago, caverna, mirante, monumento, estátua, sítio arqueológico, local histórico, praça, ponte, torre, teatro.
+- **Regras do script:** até 20 por país; no máximo 5 do mesmo tipo (para não serem só igrejas) e no máximo 2 ilhas, 2 lagos e 3 montanhas (ilhas como Kyushu são regiões inteiras, não pontos turísticos). Um lugar de fronteira aparece nos dois países (Cataratas do Iguaçu no Brasil e na Argentina).
+- **Resultado:** os 195 países têm ao menos um lugar; 122 têm 15 ou mais. Países pequenos (ex.: Tuvalu) têm poucos lugares conhecidos no Wikidata.
+- **Por que QLever:** a consulta no serviço oficial (query.wikidata.org) passa do tempo limite. O [QLever](https://qlever.dev/wikidata), da Universidade de Freiburg, responde em segundos sobre os mesmos dados. A consulta completa está no topo de `scripts/gerar-turismo.js`.
+
 ## Álbum em PDF e Minha casa (v4)
 
 - O álbum é HTML montado por `albumHtml()` (função pura e testada) e convertido em PDF pelo `expo-print`. Textos digitados pela pessoa passam por `escaparHtml()`.
@@ -107,9 +120,16 @@ Para criar uma coleção nova, basta um JSON nesse formato e uma linha em `src/c
 - O PDF é gravado no cache do app (`Paths.cache`) antes de compartilhar: no Expo Go o `expo-sharing` não tem permissão para ler a pasta onde o `expo-print` salva o arquivo (erro "Not allowed to read file under given URL").
 - As fotos são reduzidas para 800 px (`expo-image-manipulator`) e entram em base64, no máximo 20. Fotos de celular têm vários MB e deixariam o PDF enorme. Se mesmo assim o PDF falhar, o app gera o álbum sem as fotos e avisa. Em caso de erro, o alerta mostra o "detalhe técnico".
 - As fotos novas das lembranças já são guardadas com no máximo 1600 px de largura.
+- **Temas (v5)**: `TEMAS_ALBUM` define, para cada tema, a letra, o tamanho, as cores do texto e dos títulos e as cores do mapa (mar, terra, visitados). O mesmo tema pinta o HTML e o SVG do mapa. "Alto contraste" usa letra maior (21 pt) e só preto, branco e cinza, para imprimir sem cor.
 - **Minha casa**: a cidade escolhida fica salva em `@meumundo/preferencias`. Distâncias em linha reta (Haversine); "ida e volta" = 2 × distância de casa até cada cidade visitada.
 
 ## Instalar no celular sem o Expo Go (APK)
+
+O app já está configurado para ser instalado como qualquer outro, com ícone próprio:
+
+- **Ícone:** `scripts/gerar-icone.py` (Python + Pillow) desenha um globo com o próprio `mapa.json` e gera `assets/icon.png`, os três arquivos do ícone adaptativo do Android (frente, fundo e monocromático) e a imagem da tela de abertura.
+- **`app.json`:** nome "Meu Mundo Visitado", identificador Android `io.github.fioridiego.meumundovisitado` (troque antes do primeiro build, se quiser outro; depois de publicado na loja ele não pode mudar) e tela de abertura pelo plugin `expo-splash-screen`.
+- **Internet:** o app instalado continua precisando de internet para o mapa (tiles e Leaflet) e para buscar cidades. Os dados marcados ficam no celular.
 
 O `eas.json` já tem o perfil `preview`, que gera um **APK** para instalar direto no Android:
 
@@ -181,7 +201,7 @@ src/colecoes.ts            lista das coleções (src/data/colecoes/*.json)
 src/linhaDoTempo.ts        linha do tempo por década (pura)
 src/fotos.ts               escolher e guardar fotos das lembranças
 src/fonte.tsx              tamanho de letra (A+/A-) e useEstilo()
-src/album.ts               HTML do álbum em PDF e mapa em SVG (puras)
+src/album.ts               HTML do álbum em PDF, mapa em SVG e temas (puras)
 src/exportar.ts            salvar/compartilhar CSV (expo-sharing) e texto (Share)
 src/nominatim.ts           serviço da API Nominatim
 src/componentes.tsx        Botao e Barra (gráfico)
@@ -191,7 +211,7 @@ src/paises.ts              dados dos países + confirmação de remoção
 src/mapaHtml.ts            página do Leaflet
 src/screens/               Mapa, Lugares (ColecoesView, BuscaCidade), Minhas viagens (ImportarExportar, LembrancaModal, LinhaDoTempo), Relatório
 exemplo_viagens.csv        CSV de exemplo para a importação
-scripts/                   processamento dos dados (países, UFs, UNESCO, capitais)
+scripts/                   processamento dos dados (países, UFs, UNESCO, capitais, turismo) e ícone
 ```
 
 ## Limitações conhecidas

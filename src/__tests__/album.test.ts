@@ -1,5 +1,5 @@
 import { describe, expect, it } from '@jest/globals';
-import { albumHtml, escaparHtml, mapaSvg } from '../album';
+import { albumHtml, escaparHtml, mapaSvg, TEMAS_ALBUM } from '../album';
 import paises from '../data/paises.json';
 import { calcularRelatorio } from '../relatorio';
 import { Pais } from '../types';
@@ -36,5 +36,17 @@ describe('álbum em PDF', () => {
     expect(html).toContain('<h3>Anos 70</h3>');
     expect(html).toContain('"Lua &lt;de&gt; mel"');
     expect(html).toContain('<img src="data:image/jpeg;base64,AAA"/>');
+  });
+
+  it('cada tema muda as cores do mapa e do texto', () => {
+    const r = calcularRelatorio(paises as Pais[], ['BRA'], [], []);
+    const ids = TEMAS_ALBUM.map((t) => t.id);
+    expect(new Set(ids).size).toBe(ids.length); // ids únicos
+    for (const tema of TEMAS_ALBUM) {
+      expect(mapaSvg(geo, ['BRA'], 360, tema)).toContain(`fill="${tema.visitado}"`);
+      const html = albumHtml({ relatorio: r, mapa: '', data: 'hoje', decadas: [], fotos: {}, tema });
+      expect(html).toContain(`font-family: ${tema.fonte}`);
+      expect(html).toContain(`background: ${tema.fundo}`);
+    }
   });
 });

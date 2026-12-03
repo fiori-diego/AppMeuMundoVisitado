@@ -6,6 +6,7 @@ import capitais from './data/colecoes/capitais.json';
 import museusExtra from './data/colecoes/museus-extra.json';
 import museus from './data/colecoes/museus.json';
 import naturais from './data/colecoes/naturais.json';
+import turismo from './data/colecoes/turismo.json';
 import unesco from './data/colecoes/unesco.json';
 import { chaveLugar } from './stats';
 import { Colecao, ItemColecao } from './types';
@@ -19,6 +20,7 @@ export const COLECOES = [
   desertos,
   { ...museus, extra: museusExtra }, // "Ver os 100 museus": os 50 extras ficam em outro JSON
   capitais,
+  turismo, // até 20 pontos turísticos por país (Wikidata)
   unesco,
 ] as Colecao[];
 

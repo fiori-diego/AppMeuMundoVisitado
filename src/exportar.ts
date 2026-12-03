@@ -2,7 +2,7 @@ import { File, Paths } from 'expo-file-system';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 import { Share } from 'react-native';
-import { albumHtml, mapaSvg } from './album';
+import { albumHtml, mapaSvg, TemaAlbum, TEMAS_ALBUM } from './album';
 import mapa from './data/mapa.json';
 import { Relatorio } from './relatorio';
 import { fotoParaAlbum } from './fotos';
@@ -29,7 +29,12 @@ export async function compartilharTexto(texto: string): Promise<void> {
  * gera o PDF com expo-print e abre o compartilhar (imprimir, WhatsApp, e-mail...).
  * Se o PDF falhar com as fotos, tenta de novo sem elas. Devolve se as fotos ficaram de fora.
  */
-export async function exportarAlbum(relatorio: Relatorio, visitados: string[], decadas: Decada[]): Promise<{ semFotos: boolean }> {
+export async function exportarAlbum(
+  relatorio: Relatorio,
+  visitados: string[],
+  decadas: Decada[],
+  tema: TemaAlbum = TEMAS_ALBUM[0],
+): Promise<{ semFotos: boolean }> {
   const fotos: Record<string, string> = {};
   const comFoto = decadas.flatMap((d) => d.itens).filter((i) => i.foto).slice(0, MAX_FOTOS);
   for (const i of comFoto) {
@@ -40,10 +45,10 @@ export async function exportarAlbum(relatorio: Relatorio, visitados: string[], d
     }
   }
   const data = new Date().toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
-  const svg = mapaSvg(mapa, visitados);
+  const svg = mapaSvg(mapa, visitados, 1000, tema);
   // base64: true devolve o conteúdo do PDF; assim gravamos uma cópia na pasta do app (ver abaixo).
   const gerar = (f: Record<string, string>) =>
-    Print.printToFileAsync({ html: albumHtml({ relatorio, mapa: svg, decadas, fotos: f, data }), base64: true });
+    Print.printToFileAsync({ html: albumHtml({ relatorio, mapa: svg, decadas, fotos: f, data, tema }), base64: true });
 
   let semFotos = false;
   let pdf;

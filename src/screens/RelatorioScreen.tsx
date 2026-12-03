@@ -1,6 +1,7 @@
 import * as Speech from 'expo-speech';
 import { useEffect, useState } from 'react';
-import { Alert, Modal, ScrollView, Text, View } from 'react-native';
+import { Alert, Modal, Pressable, ScrollView, Text, View } from 'react-native';
+import { TemaAlbum, TEMAS_ALBUM } from '../album';
 import { Barra, Botao } from '../componentes';
 import { COR } from '../estilo';
 import { useEstilo } from '../fonte';
@@ -30,13 +31,16 @@ export default function RelatorioScreen() {
   const r = calcularRelatorio(PAISES, visitados, cidades, ufsMarcadas, lugares, expandidas, casaId);
   const [escolhendoCasa, setEscolhendoCasa] = useState(false);
   const [gerando, setGerando] = useState(false);
+  const [escolhendoTema, setEscolhendoTema] = useState(false);
+  const [tema, setTema] = useState<TemaAlbum>(TEMAS_ALBUM[0]);
 
   async function album() {
+    setEscolhendoTema(false);
     setGerando(true);
     try {
       const nomeDoLugar = (ch: string) => lugarPorChave(ch)?.item.nome ?? ch;
       const { decadas } = agruparPorDecada(entradasDaLinhaDoTempo(visitados, cidades, lugares, lembrancas, nomeDoPais, nomeDoLugar));
-      const { semFotos } = await exportarAlbum(r, visitados, decadas);
+      const { semFotos } = await exportarAlbum(r, visitados, decadas, tema);
       if (semFotos) Alert.alert('Álbum criado sem as fotos', 'As fotos deixaram o arquivo grande demais, então o álbum foi criado só com o mapa e os textos.');
     } catch (e) {
       // Mostra o motivo real: ajuda a descobrir o problema (e os alunos a depurar).
@@ -86,7 +90,7 @@ export default function RelatorioScreen() {
         <Botao texto="📤 Compartilhar relatório" onPress={() => compartilharTexto(textoRelatorio(r))} />
       </View>
       <View style={{ marginTop: 8 }}>
-        <Botao texto={gerando ? 'Criando o álbum...' : '📕 Álbum em PDF'} onPress={album} desabilitado={gerando} dica="Criar álbum em PDF para imprimir ou enviar" />
+        <Botao texto={gerando ? 'Criando o álbum...' : '📕 Álbum em PDF'} onPress={() => setEscolhendoTema(true)} desabilitado={gerando} dica="Escolher o estilo e criar o álbum em PDF" />
       </View>
       <View style={{ marginTop: 8 }}>
         <Botao texto={falando ? '⏹️ Parar de ler' : '🔊 Ouvir relatório'} onPress={ouvir} cor={falando ? COR.perigo : COR.visitado} dica={falando ? 'Parar a leitura' : 'Ouvir o relatório em voz alta'} />
@@ -169,6 +173,38 @@ export default function RelatorioScreen() {
               />
             ))}
           <Botao texto="Fechar" cor="#777" onPress={() => setEscolhendoCasa(false)} />
+        </ScrollView>
+      </Modal>
+
+      <Modal visible={escolhendoTema} animationType="slide" onRequestClose={() => setEscolhendoTema(false)}>
+        <ScrollView style={estilo.tela} contentContainerStyle={{ gap: 12, paddingBottom: 40 }}>
+          <Text style={estilo.titulo}>Escolha o estilo do álbum</Text>
+          {TEMAS_ALBUM.map((t) => {
+            const escolhido = t.id === tema.id;
+            return (
+              <Pressable
+                key={t.id}
+                accessibilityRole="radio"
+                accessibilityState={{ checked: escolhido }}
+                accessibilityLabel={`${t.nome}: ${t.descricao}`}
+                onPress={() => setTema(t)}
+                style={{ borderWidth: escolhido ? 4 : 1, borderColor: escolhido ? COR.principal : '#999', borderRadius: 10, padding: 14, backgroundColor: t.fundo, minHeight: 48 }}
+              >
+                {/* Amostra: título na letra e na cor do tema, e as cores do mapa */}
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: t.titulo, fontFamily: t.fonte.includes('Georgia') ? 'serif' : undefined }}>
+                  {escolhido ? '✅ ' : ''}{t.nome}
+                </Text>
+                <Text style={{ fontSize: 18, color: t.texto, marginTop: 4 }}>{t.descricao}</Text>
+                <View style={{ flexDirection: 'row', gap: 6, marginTop: 10 }}>
+                  {[t.mar, t.terra, t.visitado, t.destaque].map((cor, i) => (
+                    <View key={i} style={{ width: 40, height: 24, borderRadius: 4, backgroundColor: cor, borderWidth: 1, borderColor: '#999' }} />
+                  ))}
+                </View>
+              </Pressable>
+            );
+          })}
+          <Botao texto={`📕 Criar álbum: ${tema.nome}`} onPress={album} cor={COR.visitado} />
+          <Botao texto="Fechar" cor="#777" onPress={() => setEscolhendoTema(false)} />
         </ScrollView>
       </Modal>
 

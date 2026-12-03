@@ -39,3 +39,14 @@ describe('paraFala', () => {
     );
   });
 });
+
+describe('pontos turísticos', () => {
+  it('todos os 195 países têm ao menos um ponto turístico e os ids são únicos', () => {
+    const turismo = require('../data/colecoes/turismo.json') as { itens: { id: string; paises: string[] }[] };
+    const base = (paises as Pais[]).filter((p) => p.base195).map((p) => p.iso);
+    const comLugar = new Set(turismo.itens.map((i) => i.paises[0]));
+    expect(base.filter((iso) => !comLugar.has(iso))).toEqual([]);
+    expect(new Set(turismo.itens.map((i) => i.id)).size).toBe(turismo.itens.length);
+    expect(Math.max(...base.map((iso) => turismo.itens.filter((i) => i.paises[0] === iso).length))).toBeLessThanOrEqual(20);
+  });
+});
