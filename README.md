@@ -9,6 +9,11 @@ Atividade desafio de Desenvolvimento de Aplicativos (EGC181), FHO/UNIARARAS.
 
 As versões anteriores estão nas tags `bronze`, `prata`, `ouro`, `v2`, `v3` e `v4` (ex.: `git checkout bronze`).
 
+## Tutoriais (estudo de caso)
+
+- [Nível Bronze](tutoriais/Tutorial_MeuMundoVisitado_Bronze.md): mapa em WebView, toque, contexto, cache e Expo, passo a passo.
+- [Nível Ouro](tutoriais/Tutorial_MeuMundoVisitado_Ouro.md): coleções, CSV, lembranças, álbum em PDF e APK, construído sobre o Bronze.
+
 ## O que já funciona
 
 | Requisito | Onde |
